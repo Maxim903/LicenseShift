@@ -1,12 +1,37 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import ComingSoon from '../../components/ComingSoon.astro';
+import AiSimulator, { type VendorView } from '../../components/simulator/AiSimulator.tsx';
+import { getSiteData, metricUrl, offerUrl, toChangeItem } from '../../lib/data/site';
+import { AI_VENDORS, resolveVendor } from '../../lib/simulator/ai-vendors';
+import { AI_PRESETS } from '../../lib/simulator/presets';
+import { todayIso } from '../../lib/format';
+import { href } from '../../lib/url';
+
+const site = await getSiteData();
+const vendors: VendorView[] = AI_VENDORS.map((m) => {
+  const rule = m.pricingRule ? site.pricingRules.get(m.pricingRule) : undefined;
+  if (m.pricingRule && !rule) throw new Error(`Missing pricing_rules entry "${m.pricingRule}"`);
+  const resolved = resolveVendor(m, rule?.parameters ?? null);
+  const metric = m.unitMetric ? site.metrics.get(m.unitMetric) : undefined;
+  return {
+    ...resolved,
+    offerUrl: m.offer ? offerUrl(m.offer) : null,
+    unitInfo: metric
+      ? { url: metricUrl(metric.id), name: metric.name, whatIsCounted: metric.what_is_counted, expiry: metric.expiry ?? null, fungibility: metric.fungibility ?? null, agents: metric.ai_and_agents }
+      : null,
+    changes: m.offer ? site.changes.filter((c) => c.offers.includes(m.offer!)).map((c) => toChangeItem(site, c)) : [],
+  };
+});
 ---
 
-<BaseLayout title="AI Cost Simulator" description="Estimate and compare the cost of an AI rollout: per user, prepaid credits, pay-as-you-go or hybrid.">
+<BaseLayout title="AI Cost Simulator" description="Estimate and compare the cost of an AI rollout: per-user licences, prepaid credits, pay-as-you-go or hybrid, with break-even, expiring credits and sensitivity.">
   <PageHeader title="AI Cost Simulator" eyebrow="Simulators" accent="ai">
-    <p>How much will this AI rollout cost, and which licensing model is cheapest for you?</p>
+    <p>How much will this AI rollout cost, and which licensing model is cheapest for you? Defaults come from public, sourced list prices; replace them with your own quote.</p>
+    <p class="text-sm"><strong>Your inputs never leave your browser.</strong> The scenario is stored only in the page address, so you can share it. <a href={href('simulators/methodology')} class="link">How it is calculated</a></p>
   </PageHeader>
-  <ComingSoon accent="ai">The AI Cost Simulator is being built: per-user licences, prepaid credit pools, pay-as-you-go and hybrid models side by side, with break-even point, expiring credits and sensitivity.</ComingSoon>
+  <div class="mx-auto max-w-7xl px-4 py-8">
+    <noscript><p class="mb-4 rounded-md bg-amber-50 p-3 text-sm text-amber-900">The simulator needs JavaScript to calculate results in your browser.</p></noscript>
+    <AiSimulator client:load vendors={vendors} presets={AI_PRESETS} today={todayIso()} />
+  </div>
 </BaseLayout>

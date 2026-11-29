@@ -65,6 +65,11 @@
     @apply mt-3;
   }
 
+  /* Simulator action buttons */
+  .btn-sim {
+    @apply rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800;
+  }
+
   /* Section heading used across pages */
   .section-title {
     @apply text-2xl font-bold tracking-tight;
@@ -113,4 +118,33 @@
       grid-column: 2;
     }
   }
+}
+
+/* Data visualisation roles (categorical slots validated for light and dark surfaces). */
+.viz-root {
+  --viz-surface: #ffffff;
+  --viz-grid: #e5e7eb;
+  --viz-text: #191919;
+  --viz-text-2: #666666;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    --viz-surface: #0f172a;
+    --viz-grid: #334155;
+    --viz-text: #efefef;
+    --viz-text-2: #9c9c9c;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+  }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  .print-break-avoid { break-inside: avoid; }
 }
