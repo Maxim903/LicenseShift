@@ -8,6 +8,7 @@ type: price-increase
 severity: high
 announced_on: 2025-06-17
 effective_on: 2025-08-01
+price_change_pct: 0.06
 summary: On August 1, 2025, list prices of Enterprise and Unlimited Editions for Sales Cloud,
   Service Cloud, Field Service and select Industries Clouds increased by an average of 6%.
 buyer_impact: Renewals and additional licences after the effective date are priced on the new list.

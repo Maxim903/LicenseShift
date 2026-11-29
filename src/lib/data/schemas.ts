@@ -228,6 +228,11 @@ export const changeSchema = z
     announced_on: isoDate.nullable(),
     effective_on: isoDate,
     metric_change: metricChangeSchema.nullable().optional(),
+    /**
+     * Single price change stated by the vendor (fraction, 0.06 = +6%). Only when the vendor
+     * publishes one figure (e.g. an average); never derived from prices. Price changes only.
+     */
+    price_change_pct: z.number().min(-1).max(5).nullable().optional(),
     summary: text,
     buyer_impact: text,
     sources: sourcesSchema,
@@ -241,6 +246,13 @@ export const changeSchema = z
         path: ['metric_change'],
         message: 'a change of type new-metric must have a metric_change (from / to)',
       });
+    }
+    if (c.price_change_pct != null) {
+      if (c.type !== 'price-increase' && c.type !== 'price-decrease') {
+        ctx.addIssue({ code: 'custom', path: ['price_change_pct'], message: 'price_change_pct is only allowed on price-increase or price-decrease changes' });
+      } else if ((c.type === 'price-increase') !== c.price_change_pct > 0) {
+        ctx.addIssue({ code: 'custom', path: ['price_change_pct'], message: 'price_change_pct must be positive for a price-increase and negative for a price-decrease' });
+      }
     }
     const prefix = `${c.effective_on}-${c.vendor}-`;
     if (!c.id.startsWith(prefix)) {

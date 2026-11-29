@@ -11,6 +11,8 @@ export interface ChangeLike {
   track: 'ai' | 'software';
   type: string;
   offers: string[];
+  /** Single price change stated by the vendor (fraction), if any. */
+  price_change_pct?: number | null;
 }
 
 export interface AiVendorRef {
@@ -49,8 +51,15 @@ export function simulationForChange(change: ChangeLike, ai: AiVendorRef[], softw
     software.find((p) => p.module === fallback.module && p.offers.some((o) => change.offers.includes(o))) ??
     software.find((p) => p.module === fallback.module && p.id === fallback.preset);
   const presetId = preset?.id ?? null;
+  const params = new URLSearchParams();
+  if (presetId) params.set('preset', presetId);
+  // A stated increase only overrides the generic preset (vendor presets already hold sourced prices).
+  if (change.type === 'price-increase' && change.price_change_pct != null && presetId === fallback.preset) {
+    params.set('increase', String(change.price_change_pct));
+  }
+  const query = params.toString();
   return {
-    path: `simulators/software${presetId ? `?preset=${encodeURIComponent(presetId)}` : ''}#${fallback.module}`,
+    path: `simulators/software${query ? `?${query}` : ''}#${fallback.module}`,
     simulator: 'software',
     presetId,
   };

@@ -296,6 +296,15 @@ describe('validateDataset', () => {
     expect(errs).toContain('changes/summary: contains a TODO placeholder');
   });
 
+  it('accepts price_change_pct on a price increase, rejects it elsewhere or with the wrong sign', () => {
+    const inc = mutate('changes', '2026-01-01-acme-credits', (d) => { d.type = 'price-increase'; d.metric_change = null; d.price_change_pct = 0.06; });
+    expect(messages(inc)).toEqual([]);
+    const wrongType = mutate('changes', '2026-01-01-acme-credits', (d) => (d.price_change_pct = 0.06));
+    expect(messages(wrongType)).toContainEqual(expect.stringContaining('only allowed on price-increase'));
+    const wrongSign = mutate('changes', '2026-01-01-acme-credits', (d) => { d.type = 'price-increase'; d.price_change_pct = -0.1; });
+    expect(messages(wrongSign)).toContainEqual(expect.stringContaining('must be positive'));
+  });
+
   it('reports a YAML parse error', () => {
     const ds = validDataset();
     ds.vendors.push({ file: 'broken.yaml', basename: 'broken', data: undefined, parseError: 'bad indent' });

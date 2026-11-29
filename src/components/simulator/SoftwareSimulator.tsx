@@ -131,6 +131,10 @@ export default function SoftwareSimulator({ presets, metrics }: Props) {
             if (p) {
               const key = m === 'metric-change' ? 'metric' : m;
               base = { ...base, tab: m, presetIds: { ...base.presetIds, [m]: p.id }, [key]: p.input };
+              const inc = Number(params.get('increase'));
+              if (m === 'renewal' && params.has('increase') && Number.isFinite(inc)) {
+                base = { ...base, renewal: { ...base.renewal, increase: { type: 'percent', value: inc } } };
+              }
               break;
             }
           }

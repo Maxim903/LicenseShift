@@ -123,9 +123,9 @@ export function buildSoftwarePresets(rules: Rules): SoftwarePresets {
         defs: { currentUnitPrice: e3Now, newUnitPrice: e3New },
       },
       {
-        id: 'generic-8pct', label: 'Any renewal with an 8% increase (enter your price)',
+        id: 'generic-8pct', label: 'Any renewal with a price increase (enter your price)',
         offers: [],
-        description: '500 licences, 8% increase, 1-year term. Enter your current unit price.',
+        description: '500 licences, example increase of 8% (or the increase announced in the change), 1-year term. Enter your current unit price.',
         input: {
           quantity: 500, currentUnitPrice: null, increase: { type: 'percent', value: 0.08 },
           volumeChange: 0, discount: 0, termYears: 1, annualIndexation: 0, increaseCap: null,

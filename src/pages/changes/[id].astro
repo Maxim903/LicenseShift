@@ -66,6 +66,12 @@ const sim = simulationLink(site, c);
             <dt class="font-semibold text-slate-600 dark:text-slate-400">Effective</dt>
             <dd><time datetime={c.effective_on}>{formatDate(c.effective_on)}</time></dd>
           </div>
+          {c.price_change_pct != null && (
+            <div>
+              <dt class="font-semibold text-slate-600 dark:text-slate-400">Stated change</dt>
+              <dd>{c.price_change_pct > 0 ? '+' : ''}{Math.round(c.price_change_pct * 1000) / 10}%</dd>
+            </div>
+          )}
           <div>
             <dt class="font-semibold text-slate-600 dark:text-slate-400">Last verified</dt>
             <dd><time datetime={c.verified_on}>{formatDate(c.verified_on)}</time></dd>

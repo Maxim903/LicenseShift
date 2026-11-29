@@ -10,6 +10,7 @@ type: __TYPE__                      # price-increase | price-decrease | new-metr
 severity: __SEVERITY__              # low | medium | high (impact for the buyer)
 announced_on: __ANNOUNCED_ON__      # YYYY-MM-DD, or null if unknown
 effective_on: __EFFECTIVE_ON__      # YYYY-MM-DD
+price_change_pct: null              # price-increase/decrease only: single % stated by the vendor (0.06 = +6%), else null
 metric_change: null                 # required if type = new-metric:
 #  from: [metric-id]
 #  to: [metric-id]

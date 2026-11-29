@@ -35,6 +35,14 @@ describe('simulationForChange', () => {
       .toBe('simulators/software?preset=generic-8pct#renewal');
   });
 
+  it('a stated increase is passed to the generic renewal preset (6% → increase=0.06)', () => {
+    expect(simulationForChange({ track: 'software', type: 'price-increase', offers: ['salesforce-sales-cloud'], price_change_pct: 0.06 }, ai, sw)?.path)
+      .toBe('simulators/software?preset=generic-8pct&increase=0.06#renewal');
+    // but not to a vendor preset, which already holds sourced prices
+    expect(simulationForChange({ track: 'software', type: 'price-increase', offers: ['microsoft-365-e3'], price_change_pct: 0.08 }, ai, sw)?.path)
+      .toBe('simulators/software?preset=m365-e3#renewal');
+  });
+
   it('billing-model change without a matching preset opens the generic perpetual vs subscription preset', () => {
     expect(simulationForChange({ track: 'software', type: 'billing-model-change', offers: ['vmware-cloud-foundation'] }, ai, sw)?.path)
       .toBe('simulators/software?preset=perpetual-generic#metric-change');
