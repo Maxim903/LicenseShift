@@ -1,0 +1,28 @@
+---
+/** Compact metric summary used in the "Before / After" box of a change. */
+import type { Metric } from '../lib/data/schemas';
+import { metricUrl } from '../lib/data/site';
+interface Props {
+  metric: Metric | undefined;
+  id: string;
+}
+const { metric, id } = Astro.props;
+---
+
+<li class="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+  {
+    metric ? (
+      <>
+        <a href={metricUrl(metric.id)} class="link font-semibold">{metric.name}</a>
+        <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">{metric.definition}</p>
+        {metric.counting_rules.length > 0 && (
+          <ul class="mt-2 list-disc pl-5 text-xs text-slate-600 dark:text-slate-400">
+            {metric.counting_rules.map((r) => <li>{r.rule}</li>)}
+          </ul>
+        )}
+      </>
+    ) : (
+      <span>{id}</span>
+    )
+  }
+</li>

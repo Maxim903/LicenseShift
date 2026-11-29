@@ -1,0 +1,24 @@
+---
+import { hostname } from '../lib/format';
+interface Props {
+  sources: string[];
+  title?: string;
+}
+const { sources, title = 'Sources' } = Astro.props;
+---
+
+<section aria-label={title}>
+  <h2 class="text-lg font-semibold">{title}</h2>
+  <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
+    {
+      sources.map((url) => (
+        <li>
+          <a href={url} class="link break-words" rel="noopener" target="_blank">
+            {hostname(url)}
+          </a>
+          <span class="block break-all text-xs text-slate-500 dark:text-slate-400">{url}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ChangeGrid from '../../components/ChangeGrid.astro';
+import { TrackBadge, VerificationBadge } from '../../components/ui/Badges.tsx';
+import { getSiteData, metricUrl, offerUrl, toChangeItem } from '../../lib/data/site';
+import type { Vendor } from '../../lib/data/schemas';
+import { CATEGORY_LABELS } from '../../lib/data/labels';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const site = await getSiteData();
+  return [...site.vendors.values()].map((vendor) => ({ params: { id: vendor.id }, props: { vendor } }));
+}
+
+const { vendor } = Astro.props as { vendor: Vendor };
+const site = await getSiteData();
+const offers = [...site.offers.values()].filter((o) => o.vendor === vendor.id);
+const groups = [
+  { track: 'ai' as const, title: 'AI offers', offers: offers.filter((o) => o.track === 'ai') },
+  { track: 'software' as const, title: 'Software offers', offers: offers.filter((o) => o.track === 'software') },
+].filter((g) => g.offers.length > 0);
+const metrics = [...site.metrics.values()].filter((m) => m.vendor === vendor.id);
+const changes = site.changes.filter((c) => c.vendor === vendor.id).map((c) => toChangeItem(site, c));
+---
+
+<BaseLayout title={`${vendor.name} licensing`} description={vendor.summary.trim()}>
+  <PageHeader title={vendor.name} eyebrow="Vendor">
+    <p>{vendor.summary}</p>
+    <p class="flex flex-wrap items-center gap-2 text-sm">
+      {vendor.tracks.map((t) => <TrackBadge track={t} />)}
+      <a href={vendor.website} class="link" rel="noopener">{new URL(vendor.website).hostname}</a>
+    </p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-6xl space-y-12 px-4 py-10">
+    {groups.map((g) => (
+      <section aria-labelledby={`offers-${g.track}`}>
+        <h2 id={`offers-${g.track}`} class="section-title mb-4">{g.title}</h2>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {g.offers.map((o) => (
+            <li class="relative rounded-lg border border-slate-200 bg-white p-4 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+              <h3 class="font-semibold"><a href={offerUrl(o.id)} class="after:absolute after:inset-0 hover:underline">{o.name}</a></h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">{CATEGORY_LABELS[o.category]}</p>
+              <p class="mt-2"><VerificationBadge show={o.needs_verification} /></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    {metrics.length > 0 && (
+      <section aria-labelledby="metrics">
+        <h2 id="metrics" class="section-title mb-4">Licensing metrics</h2>
+        <ul class="flex flex-wrap gap-2">
+          {metrics.map((m) => (
+            <li><a href={metricUrl(m.id)} class="inline-block rounded-full border border-slate-300 px-3 py-1 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">{m.name}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="timeline">
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+        <h2 id="timeline" class="section-title">{vendor.name} timeline</h2>
+        <a href={href(`timeline?vendor=${vendor.id}`)} class="link text-sm">Filter in the timeline →</a>
+      </div>
+      <ChangeGrid items={changes} />
+    </section>
+  </div>
+</BaseLayout>

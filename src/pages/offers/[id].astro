@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SourceList from '../../components/SourceList.astro';
+import ChangeGrid from '../../components/ChangeGrid.astro';
+import { TrackBadge, VerificationBadge } from '../../components/ui/Badges.tsx';
+import { getSiteData, metricUrl, toChangeItem, vendorUrl } from '../../lib/data/site';
+import type { Offer } from '../../lib/data/schemas';
+import { CATEGORY_LABELS, MODEL_LABELS, ROLE_LABELS } from '../../lib/data/labels';
+import { formatDate, formatMoney, hostname } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const site = await getSiteData();
+  return [...site.offers.values()].map((offer) => ({ params: { id: offer.id }, props: { offer } }));
+}
+
+const { offer: o } = Astro.props as { offer: Offer };
+const site = await getSiteData();
+const vendor = site.vendors.get(o.vendor)!;
+const changes = site.changes.filter((c) => c.offers.includes(o.id)).map((c) => toChangeItem(site, c));
+---
+
+<BaseLayout title={`${o.name} licensing`} description={`Licensing model, metrics, public list prices and changes for ${o.name}.`}>
+  <PageHeader title={o.name} eyebrow={`${vendor.name} · ${CATEGORY_LABELS[o.category]}`} accent={o.track}>
+    <p class="flex flex-wrap items-center gap-2 text-sm">
+      <TrackBadge track={o.track} />
+      <VerificationBadge show={o.needs_verification} />
+      <span>Licensing models: {o.licensing_models.map((m) => MODEL_LABELS[m]).join(', ')}</span>
+    </p>
+    <p class="text-sm">
+      <a href={vendorUrl(o.vendor)} class="link">{vendor.name}</a> · Last verified <time datetime={o.verified_on}>{formatDate(o.verified_on)}</time>
+    </p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-4xl space-y-10 px-4 py-10">
+    <section aria-labelledby="metrics">
+      <h2 id="metrics" class="section-title">Licensing metrics</h2>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+        {o.metrics.map((m) => {
+          const metric = site.metrics.get(m.metric);
+          return (
+            <li class="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">{ROLE_LABELS[m.role]}</p>
+              <a href={metricUrl(m.metric)} class="link font-semibold">{metric?.name ?? m.metric}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section aria-labelledby="prices">
+      <h2 id="prices" class="section-title">Public list prices</h2>
+      {o.list_prices.length === 0 ? (
+        <p class="mt-2 text-slate-600 dark:text-slate-400">No public list price recorded.</p>
+      ) : (
+        <table class="rtable mt-3 w-full text-left text-sm">
+          <thead class="border-b border-slate-300 text-xs uppercase text-slate-600 dark:border-slate-700 dark:text-slate-400">
+            <tr>
+              <th scope="col" class="px-3 py-2">Price</th>
+              <th scope="col" class="px-3 py-2">Amount</th>
+              <th scope="col" class="px-3 py-2">Metric</th>
+              <th scope="col" class="px-3 py-2">As of</th>
+              <th scope="col" class="px-3 py-2">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {o.list_prices.map((p) => (
+              <tr class="border-b border-slate-200 align-top dark:border-slate-800">
+                <td data-label="Price" class="px-3 py-3">{p.label}{p.note && <span class="block text-xs text-slate-500 dark:text-slate-400">{p.note}</span>}</td>
+                <td data-label="Amount" class="px-3 py-3 font-semibold">{formatMoney(p.amount, p.currency)}</td>
+                <td data-label="Metric" class="px-3 py-3"><a href={metricUrl(p.metric)} class="link">{site.metrics.get(p.metric)?.name ?? p.metric}</a></td>
+                <td data-label="As of" class="px-3 py-3">{p.as_of ? formatDate(p.as_of) : '—'}</td>
+                <td data-label="Source" class="px-3 py-3">{p.source ? <a href={p.source} class="link" rel="noopener">{hostname(p.source)}</a> : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+
+    {o.key_terms.length > 0 && (
+      <section aria-labelledby="terms">
+        <h2 id="terms" class="section-title">Key terms</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">{o.key_terms.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+
+    {o.buyer_risks.length > 0 && (
+      <section aria-labelledby="risks" class="rounded-xl border-l-4 border-orange-500 bg-orange-50 p-5 dark:bg-orange-950">
+        <h2 id="risks" class="section-title">What buyers should watch</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">{o.buyer_risks.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+
+    <section aria-labelledby="changes">
+      <h2 id="changes" class="section-title mb-4">Changes affecting this offer</h2>
+      <ChangeGrid items={changes} columns={2} />
+    </section>
+
+    <SourceList sources={o.sources} />
+  </div>
+</BaseLayout>

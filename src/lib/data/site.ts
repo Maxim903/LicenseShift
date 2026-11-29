@@ -1,0 +1,218 @@
+/**
+ * Build-time data access for pages. Loads every collection once and exposes
+ * lookups and the light "view models" passed to Preact islands.
+ */
+import { getCollection } from 'astro:content';
+import type { Change, GlossaryTerm, Metric, Offer, PricingRule, Vendor } from './schemas.ts';
+import type { ChangeType, Severity, Track, TrackOrBoth, MetricFamily } from './enums.ts';
+import { href } from '../url.ts';
+
+export interface SiteData {
+  vendors: Map<string, Vendor>;
+  metrics: Map<string, Metric>;
+  offers: Map<string, Offer>;
+  /** Most recent effective date first. */
+  changes: Change[];
+  glossary: GlossaryTerm[];
+  pricingRules: Map<string, PricingRule>;
+}
+
+let cache: Promise<SiteData> | undefined;
+
+async function load(): Promise<SiteData> {
+  const [vendors, metrics, offers, changes, glossary, pricingRules] = await Promise.all([
+    getCollection('vendors'),
+    getCollection('metrics'),
+    getCollection('offers'),
+    getCollection('changes'),
+    getCollection('glossary'),
+    getCollection('pricing_rules'),
+  ]);
+  const byName = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name);
+  return {
+    vendors: new Map(vendors.map((e) => e.data).sort(byName).map((v) => [v.id, v])),
+    metrics: new Map(metrics.map((e) => e.data).sort(byName).map((m) => [m.id, m])),
+    offers: new Map(offers.map((e) => e.data).sort(byName).map((o) => [o.id, o])),
+    changes: changes
+      .map((e) => e.data)
+      .sort((a, b) => b.effective_on.localeCompare(a.effective_on) || a.title.localeCompare(b.title)),
+    glossary: glossary.map((e) => e.data).sort((a, b) => a.term.localeCompare(b.term)),
+    pricingRules: new Map(pricingRules.map((e) => [e.data.id, e.data])),
+  };
+}
+
+export function getSiteData(): Promise<SiteData> {
+  cache ??= load();
+  return cache;
+}
+
+export const vendorName = (site: SiteData, id: string | null) =>
+  id ? (site.vendors.get(id)?.name ?? id) : 'Generic';
+
+// --- URLs -------------------------------------------------------------------
+
+export const changeUrl = (id: string) => href(`changes/${id}`);
+export const vendorUrl = (id: string) => href(`vendors/${id}`);
+export const offerUrl = (id: string) => href(`offers/${id}`);
+export const metricUrl = (id: string) => href(`metrics/${id}`);
+export const glossaryUrl = (id: string) => href(`glossary#${id}`);
+
+// --- View models for islands --------------------------------------------------
+
+export interface ChangeItem {
+  id: string;
+  title: string;
+  vendor: string;
+  vendorName: string;
+  track: Track;
+  type: ChangeType;
+  severity: Severity;
+  effective_on: string;
+  announced_on: string | null;
+  needs_verification: boolean;
+  url: string;
+}
+
+export function toChangeItem(site: SiteData, c: Change): ChangeItem {
+  return {
+    id: c.id,
+    title: c.title,
+    vendor: c.vendor,
+    vendorName: vendorName(site, c.vendor),
+    track: c.track,
+    type: c.type,
+    severity: c.severity,
+    effective_on: c.effective_on,
+    announced_on: c.announced_on,
+    needs_verification: c.needs_verification,
+    url: changeUrl(c.id),
+  };
+}
+
+export interface OfferItem {
+  id: string;
+  name: string;
+  vendor: string;
+  vendorName: string;
+  category: Offer['category'];
+  licensing_models: Offer['licensing_models'];
+  /** Name of the primary (or first) metric, i.e. the billing unit. */
+  unit: string;
+  unitUrl: string | null;
+  /** Main list price, already formatted, or null when no price is listed. */
+  price: { amount: number | null; currency: string | null; label: string } | null;
+  verified_on: string;
+  needs_verification: boolean;
+  url: string;
+}
+
+export function toOfferItem(site: SiteData, o: Offer): OfferItem {
+  const main = o.metrics.find((m) => m.role === 'primary') ?? o.metrics[0];
+  const metric = site.metrics.get(main.metric);
+  const p = o.list_prices[0];
+  return {
+    id: o.id,
+    name: o.name,
+    vendor: o.vendor,
+    vendorName: vendorName(site, o.vendor),
+    category: o.category,
+    licensing_models: o.licensing_models,
+    unit: metric?.name ?? main.metric,
+    unitUrl: metric ? metricUrl(metric.id) : null,
+    price: p ? { amount: p.amount, currency: p.currency ?? null, label: p.label } : null,
+    verified_on: o.verified_on,
+    needs_verification: o.needs_verification,
+    url: offerUrl(o.id),
+  };
+}
+
+export interface MetricItem {
+  id: string;
+  name: string;
+  vendor: string | null;
+  vendorName: string;
+  track: TrackOrBoth;
+  family: MetricFamily;
+  generic: boolean;
+  definition: string;
+  needs_verification: boolean;
+  url: string;
+  /** Fields shown in the side-by-side comparator. */
+  compare: Record<string, string | null>;
+}
+
+export const METRIC_COMPARE_FIELDS: { key: string; label: string }[] = [
+  { key: 'definition', label: 'Definition' },
+  { key: 'what_is_counted', label: 'What is counted' },
+  { key: 'counting_rules', label: 'Counting rules' },
+  { key: 'minimums', label: 'Minimums' },
+  { key: 'virtualization_rules', label: 'Virtualization' },
+  { key: 'multiplexing_indirect_access', label: 'Indirect access' },
+  { key: 'ai_and_agents', label: 'AI agents' },
+  { key: 'measurement', label: 'Measurement' },
+  { key: 'audit_risks', label: 'Audit risks' },
+];
+
+export function toMetricItem(site: SiteData, m: Metric): MetricItem {
+  const list = (xs: string[]) => (xs.length ? xs.map((x) => `• ${x}`).join('\n') : null);
+  return {
+    id: m.id,
+    name: m.name,
+    vendor: m.vendor,
+    vendorName: vendorName(site, m.vendor),
+    track: m.track,
+    family: m.family,
+    generic: m.vendor === null,
+    definition: m.definition,
+    needs_verification: m.needs_verification,
+    url: metricUrl(m.id),
+    compare: {
+      definition: m.definition,
+      what_is_counted: m.what_is_counted,
+      counting_rules: list(m.counting_rules.map((r) => r.rule)),
+      minimums: list(
+        m.minimums.map((r) => (r.value === null ? r.rule : `${r.rule} (${r.value}${r.unit ? ` ${r.unit}` : ''})`)),
+      ),
+      virtualization_rules: m.virtualization_rules,
+      multiplexing_indirect_access: m.multiplexing_indirect_access,
+      ai_and_agents: m.ai_and_agents,
+      measurement: m.measurement,
+      audit_risks: list(m.audit_risks),
+    },
+  };
+}
+
+/** Changes that reference a metric, either in its history or in a metric_change. */
+export function changesForMetric(site: SiteData, metricId: string): Change[] {
+  const metric = site.metrics.get(metricId);
+  const fromHistory = new Set(metric?.history.map((h) => h.change).filter(Boolean));
+  return site.changes.filter(
+    (c) =>
+      fromHistory.has(c.id) ||
+      c.metric_change?.from.includes(metricId) ||
+      c.metric_change?.to.includes(metricId),
+  );
+}
+
+export function offersForMetric(site: SiteData, metricId: string): Offer[] {
+  return [...site.offers.values()].filter((o) => o.metrics.some((m) => m.metric === metricId));
+}
+
+/** First public list price attached to a metric across all offers (or null). */
+export function priceForMetric(site: SiteData, metricId: string) {
+  for (const o of site.offers.values()) {
+    for (const p of o.list_prices) {
+      if (p.metric === metricId && p.amount !== null) {
+        return { amount: p.amount, currency: p.currency ?? null, label: p.label, source: p.source ?? null, offer: o };
+      }
+    }
+  }
+  return null;
+}
+
+/** Vendor-specific AI consumption units (credits, tokens, assists, AI units…). */
+export function aiUnits(site: SiteData): Metric[] {
+  return [...site.metrics.values()]
+    .filter((m) => m.family === 'ai-consumption' && m.vendor !== null)
+    .sort((a, b) => vendorName(site, a.vendor).localeCompare(vendorName(site, b.vendor)) || a.name.localeCompare(b.name));
+}

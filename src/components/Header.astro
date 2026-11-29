@@ -2,6 +2,11 @@
 import { NAV, SITE } from '../config';
 import { href } from '../lib/url';
 
+const path = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (target: string) => {
+  const t = href(target).replace(/\/$/, '');
+  return path === t || path.startsWith(`${t}/`);
+};
 const accentClass = (accent?: string) =>
   accent === 'ai'
     ? 'text-ai-700 dark:text-ai-300 font-semibold'
@@ -22,7 +27,7 @@ const accentClass = (accent?: string) =>
           NAV.map((item) =>
             'children' in item ? (
               <li class="group relative">
-                <a href={href(item.href)} class="text-slate-700 hover:text-ai-700 dark:text-slate-300 dark:hover:text-ai-300">
+                <a href={href(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined} class="text-slate-700 underline-offset-4 hover:text-ai-700 aria-[current=page]:underline aria-[current=page]:decoration-2 dark:text-slate-300 dark:hover:text-ai-300">
                   {item.label} <span aria-hidden="true">▾</span>
                 </a>
                 <ul class="invisible absolute left-0 top-full z-20 w-56 rounded-lg border border-slate-200 bg-white p-2 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 dark:border-slate-800 dark:bg-slate-900">
@@ -37,7 +42,7 @@ const accentClass = (accent?: string) =>
               </li>
             ) : (
               <li>
-                <a href={href(item.href)} class:list={['hover:underline', accentClass('accent' in item ? item.accent : undefined)]}>
+                <a href={href(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined} class:list={['hover:underline underline-offset-4 aria-[current=page]:underline aria-[current=page]:decoration-2', accentClass('accent' in item ? item.accent : undefined)]}>
                   {item.label}
                 </a>
               </li>

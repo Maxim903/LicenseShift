@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { href } from '../../lib/url';
+---
+
+<BaseLayout title="Simulators" description="Estimate the cost of AI and software licensing decisions from public list prices and your own assumptions.">
+  <PageHeader title="Simulators" eyebrow="What it will cost you">
+    <p>Estimate the cost of licensing decisions from sourced public list prices and your own assumptions. Calculations run entirely in your browser.</p>
+  </PageHeader>
+  <div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-3">
+    <a href={href('simulators/ai')} class="group rounded-xl border-2 border-ai-200 bg-ai-50 p-8 transition hover:border-ai-400 md:col-span-2 dark:border-ai-800 dark:bg-ai-950 dark:hover:border-ai-600">
+      <p class="text-xs font-semibold uppercase tracking-wide text-ai-700 dark:text-ai-300">Featured</p>
+      <h2 class="mt-1 text-2xl font-semibold text-ai-900 group-hover:underline dark:text-ai-100">AI Cost Simulator</h2>
+      <p class="mt-2 text-slate-700 dark:text-slate-300">Compare per-user licences, prepaid credit pools, pay-as-you-go and hybrid models for Microsoft 365 Copilot, Salesforce Agentforce, ServiceNow, SAP AI Units or your own unit. Find the break-even point and the credits you risk losing.</p>
+    </a>
+    <a href={href('simulators/software')} class="group rounded-xl border border-software-200 bg-software-50 p-6 transition hover:border-software-400 dark:border-software-700 dark:bg-software-900">
+      <h2 class="text-lg font-semibold text-software-700 group-hover:underline dark:text-software-100">Software Cost Simulator</h2>
+      <ul class="mt-2 list-disc pl-5 text-sm text-slate-700 dark:text-slate-300">
+        <li>Renewal & price increase</li>
+        <li>Metric change impact</li>
+        <li>Core-based licensing</li>
+        <li>Harvesting & right-sizing</li>
+      </ul>
+    </a>
+    <p class="text-sm md:col-span-3"><a href={href('simulators/methodology')} class="link">How the simulators calculate →</a></p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+/**
+ * AI Units Comparator (SPEC §5.3): vendor AI consumption metrics side by side.
+ * `compact` renders the short version used on the home page.
+ */
+import type { SiteData } from '../lib/data/site';
+import { aiUnits, metricUrl, priceForMetric, vendorName } from '../lib/data/site';
+import { formatMoney, hostname } from '../lib/format';
+import { VerificationBadge } from './ui/Badges.tsx';
+
+interface Props {
+  site: SiteData;
+  compact?: boolean;
+}
+const { site, compact = false } = Astro.props;
+const units = aiUnits(site);
+---
+
+{
+  units.length === 0 ? (
+    <p class="text-slate-600 dark:text-slate-400">No AI unit tracked yet.</p>
+  ) : (
+    <div class="relative overflow-x-auto">
+      <table class="rtable w-full text-left text-sm">
+        <caption class="sr-only">AI consumption units by vendor</caption>
+        <thead class="border-b border-slate-300 text-xs uppercase tracking-wide text-slate-600 dark:border-slate-700 dark:text-slate-400">
+          <tr>
+            <th scope="col" class="px-3 py-2">Unit</th>
+            <th scope="col" class="px-3 py-2">Vendor</th>
+            <th scope="col" class="px-3 py-2">What it measures</th>
+            {!compact && <th scope="col" class="px-3 py-2">What consumes it</th>}
+            <th scope="col" class="px-3 py-2">Public price</th>
+            {!compact && <th scope="col" class="px-3 py-2">Expiry</th>}
+            {!compact && <th scope="col" class="px-3 py-2">Fungibility</th>}
+            {!compact && <th scope="col" class="px-3 py-2">AI agents</th>}
+            {!compact && <th scope="col" class="px-3 py-2">Source</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {units.map((m) => {
+            const price = priceForMetric(site, m.id);
+            return (
+              <tr class="border-b border-slate-200 align-top dark:border-slate-800">
+                <td data-label="Unit" class="px-3 py-3">
+                  <a href={metricUrl(m.id)} class="link">{m.name}</a>
+                  {m.needs_verification && <span class="mt-1 block"><VerificationBadge /></span>}
+                </td>
+                <td data-label="Vendor" class="px-3 py-3">{vendorName(site, m.vendor)}</td>
+                <td data-label="Measures" class:list={['px-3 py-3', compact && 'max-w-md']}>{m.definition}</td>
+                {!compact && <td data-label="Consumed by" class="px-3 py-3">{m.what_is_counted}</td>}
+                <td data-label="Price" class="px-3 py-3">
+                  {price ? (
+                    <>
+                      <span class="font-semibold">{formatMoney(price.amount, price.currency)}</span>
+                      <span class="block text-xs text-slate-500 dark:text-slate-400">{price.label}</span>
+                    </>
+                  ) : (
+                    <span class="text-slate-500 dark:text-slate-400">Not public / not confirmed</span>
+                  )}
+                </td>
+                {!compact && <td data-label="Expiry" class="px-3 py-3">{m.expiry ?? <span class="text-slate-500 dark:text-slate-400">Not documented</span>}</td>}
+                {!compact && <td data-label="Fungibility" class="px-3 py-3">{m.fungibility ?? <span class="text-slate-500 dark:text-slate-400">Not documented</span>}</td>}
+                {!compact && <td data-label="AI agents" class="px-3 py-3">{m.ai_and_agents ?? <span class="text-slate-500 dark:text-slate-400">Not documented</span>}</td>}
+                {!compact && (
+                  <td data-label="Source" class="px-3 py-3">
+                    <a href={m.sources[0]} class="link" rel="noopener" target="_blank">{hostname(m.sources[0])}</a>
+                  </td>
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}

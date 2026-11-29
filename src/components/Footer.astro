@@ -1,5 +1,6 @@
 ---
 import { AUTHOR, DATA_LICENSE, DISCLAIMER, LINKS, SITE } from '../config';
+import { href } from '../lib/url';
 const year = new Date().getFullYear();
 ---
 
@@ -9,14 +10,16 @@ const year = new Date().getFullYear();
       <p class="font-semibold text-slate-900 dark:text-slate-100">{SITE.name}</p>
       <p>{DISCLAIMER}</p>
       <p>
-        Data licensed under <a class="underline" href={DATA_LICENSE.url}>{DATA_LICENSE.name}</a>. Code under MIT.
+        <a class="underline" href={href('data')}>Open data</a> under <a class="underline" href={DATA_LICENSE.url}>{DATA_LICENSE.name}</a>. Code under MIT.
       </p>
     </div>
     <div class="space-y-2 sm:text-right">
-      <p>© {year} {AUTHOR.name}</p>
+      <p>© {year} {AUTHOR.name} · {AUTHOR.role}</p>
       <p class="flex flex-wrap gap-x-4 gap-y-1 sm:justify-end">
-        {LINKS.newsletter && <a class="underline" href={LINKS.newsletter}>Subscribe</a>}
-        {AUTHOR.linkedin && <a class="underline" href={AUTHOR.linkedin}>LinkedIn</a>}
+        {LINKS.newsletter && <a class="underline font-semibold" href={LINKS.newsletter}>Subscribe to updates</a>}
+        <a class="underline" href={href('about')}>About</a>
+        {AUTHOR.linkedin && <a class="underline" href={AUTHOR.linkedin} rel="me">LinkedIn</a>}
+        {AUTHOR.website && <a class="underline" href={AUTHOR.website} rel="me">{new URL(AUTHOR.website).hostname}</a>}
         <a class="underline" href={LINKS.repository}>GitHub</a>
         <a class="underline" href={LINKS.reportIssue}>Report an error</a>
       </p>

@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SourceList from '../../components/SourceList.astro';
+import ChangeGrid from '../../components/ChangeGrid.astro';
+import { TrackBadge, VerificationBadge } from '../../components/ui/Badges.tsx';
+import { changesForMetric, getSiteData, metricUrl, offerUrl, offersForMetric, toChangeItem, vendorName, vendorUrl } from '../../lib/data/site';
+import type { Metric } from '../../lib/data/schemas';
+import { FAMILY_LABELS } from '../../lib/data/labels';
+import { formatDate, hostname, paragraphs } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const site = await getSiteData();
+  return [...site.metrics.values()].map((metric) => ({ params: { id: metric.id }, props: { metric } }));
+}
+
+const { metric: m } = Astro.props as { metric: Metric };
+const site = await getSiteData();
+const generic = m.generic_equivalent ? site.metrics.get(m.generic_equivalent) : undefined;
+const variants = m.vendor === null ? [...site.metrics.values()].filter((x) => x.generic_equivalent === m.id) : [];
+const offers = offersForMetric(site, m.id);
+const changes = changesForMetric(site, m.id).map((c) => toChangeItem(site, c));
+const related = m.related_metrics.map((id) => site.metrics.get(id)).filter((x) => x !== undefined);
+const accent = m.track === 'both' ? 'neutral' : m.track;
+
+const textSections = [
+  { id: 'virtualization', title: 'Virtualization, containers and cloud', text: m.virtualization_rules },
+  { id: 'indirect-access', title: 'Multiplexing and indirect access', text: m.multiplexing_indirect_access },
+  { id: 'ai-agents', title: 'AI agents and non-human accounts', text: m.ai_and_agents, emptyText: 'The vendor has not published how AI agents are counted under this metric.' },
+  { id: 'measurement', title: 'How it is measured', text: m.measurement },
+  ...(m.family === 'ai-consumption'
+    ? [
+        { id: 'expiry', title: 'Expiry of unused units', text: m.expiry ?? null },
+        { id: 'fungibility', title: 'Fungibility', text: m.fungibility ?? null },
+      ]
+    : []),
+];
+const quantified = [
+  { title: 'Minimums', rules: m.minimums },
+  { title: 'Factors', rules: m.factors },
+  { title: 'Pack sizes', rules: m.pack_sizes },
+].filter((q) => q.rules.length > 0);
+const lists = [
+  { title: 'Audit risks', items: m.audit_risks, tone: 'border-red-500' },
+  { title: 'Common pitfalls', items: m.common_pitfalls, tone: 'border-orange-500' },
+  { title: 'Optimization levers', items: m.optimization_levers, tone: 'border-emerald-500' },
+].filter((l) => l.items.length > 0);
+---
+
+<BaseLayout title={m.name} description={m.definition.trim()}>
+  <PageHeader title={m.name} eyebrow={`Licensing metric · ${FAMILY_LABELS[m.family]}`} accent={accent}>
+    <p class="flex flex-wrap items-center gap-2 text-sm">
+      <TrackBadge track={m.track} />
+      <VerificationBadge show={m.needs_verification} />
+      {m.vendor ? <a href={vendorUrl(m.vendor)} class="link">{vendorName(site, m.vendor)}</a> : <span>Generic metric</span>}
+      {generic && <span>· Generic equivalent: <a href={metricUrl(generic.id)} class="link">{generic.name}</a></span>}
+      <span>· Last verified <time datetime={m.verified_on}>{formatDate(m.verified_on)}</time></span>
+    </p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-4xl space-y-10 px-4 py-10">
+    <section aria-labelledby="definition">
+      <h2 id="definition" class="section-title">Definition</h2>
+      <div class="prose-text mt-3 text-lg leading-relaxed">{paragraphs(m.definition).map((p) => <p>{p}</p>)}</div>
+      <h3 class="mt-6 text-lg font-semibold">What is counted</h3>
+      <div class="prose-text mt-2 leading-relaxed">{paragraphs(m.what_is_counted).map((p) => <p>{p}</p>)}</div>
+    </section>
+
+    <section aria-labelledby="counting">
+      <h2 id="counting" class="section-title">Counting rules</h2>
+      {m.counting_rules.length === 0 ? (
+        <p class="mt-2 text-slate-600 dark:text-slate-400">No sourced counting rule recorded yet.</p>
+      ) : (
+        <ul class="mt-3 space-y-2">
+          {m.counting_rules.map((r) => (
+            <li class="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+              {r.rule} <a href={r.source} class="link ml-1 text-xs" rel="noopener">{hostname(r.source)}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {quantified.map((q) => (
+        <div class="mt-5">
+          <h3 class="text-lg font-semibold">{q.title}</h3>
+          <ul class="mt-2 space-y-2">
+            {q.rules.map((r) => (
+              <li class="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+                <span class="font-semibold">{r.value === null ? 'Value not confirmed' : `${r.value}${r.unit ? ` ${r.unit}` : ''}`}</span> — {r.rule}
+                {r.source && <a href={r.source} class="link ml-1 text-xs" rel="noopener">{hostname(r.source)}</a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    {textSections.map((s) => (
+      <section aria-labelledby={s.id}>
+        <h2 id={s.id} class="text-xl font-semibold">{s.title}</h2>
+        {s.text ? (
+          <div class="prose-text mt-2 leading-relaxed">{paragraphs(s.text).map((p) => <p>{p}</p>)}</div>
+        ) : (
+          <p class="mt-2 italic text-slate-600 dark:text-slate-400">{'emptyText' in s && s.emptyText ? s.emptyText : 'Not documented yet.'}</p>
+        )}
+      </section>
+    ))}
+
+    {lists.length > 0 && (
+      <div class="grid gap-4 md:grid-cols-3">
+        {lists.map((l) => (
+          <section class:list={['rounded-lg border-l-4 bg-slate-50 p-4 dark:bg-slate-900', l.tone]}>
+            <h2 class="font-semibold">{l.title}</h2>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">{l.items.map((t) => <li>{t}</li>)}</ul>
+          </section>
+        ))}
+      </div>
+    )}
+
+    {variants.length > 0 && (
+      <section aria-labelledby="variants">
+        <h2 id="variants" class="section-title">Vendor versions of this metric</h2>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {variants.map((v) => <li><a href={metricUrl(v.id)} class="inline-block rounded-full border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">{v.name} <span class="text-slate-500 dark:text-slate-400">· {vendorName(site, v.vendor)}</span></a></li>)}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="offers">
+      <h2 id="offers" class="section-title">Offers using this metric</h2>
+      {offers.length === 0 ? (
+        <p class="mt-2 text-slate-600 dark:text-slate-400">No tracked offer uses this metric yet.</p>
+      ) : (
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {offers.map((o) => <li><a href={offerUrl(o.id)} class="inline-block rounded-full border border-slate-300 px-3 py-1 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">{o.name}</a></li>)}
+        </ul>
+      )}
+    </section>
+
+    {related.length > 0 && (
+      <section aria-labelledby="related">
+        <h2 id="related" class="text-xl font-semibold">Related metrics</h2>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {related.map((r) => <li><a href={metricUrl(r.id)} class="link text-sm">{r.name}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="history">
+      <h2 id="history" class="section-title mb-4">History</h2>
+      <ChangeGrid items={changes} columns={2} empty="No change to this metric tracked yet." />
+    </section>
+
+    <SourceList sources={m.sources} />
+  </div>
+</BaseLayout>

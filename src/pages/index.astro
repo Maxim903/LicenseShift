@@ -1,45 +1,99 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ChangeGrid from '../components/ChangeGrid.astro';
+import AiUnitsComparator from '../components/AiUnitsComparator.astro';
 import { SITE } from '../config';
 import { href } from '../lib/url';
+import { getSiteData, toChangeItem } from '../lib/data/site';
+import { formatDate } from '../lib/format';
+
+const site = await getSiteData();
+const aiChanges = site.changes.filter((c) => c.track === 'ai');
+const swChanges = site.changes.filter((c) => c.track === 'software');
+const firstTracked = aiChanges.map((c) => c.announced_on ?? c.effective_on).sort()[0];
+const sinceLabel = firstTracked
+  ? new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${firstTracked}T00:00:00Z`))
+  : null;
 ---
 
 <BaseLayout>
-  <!-- Phase 0 placeholder: AI hero first (SPEC §5.2). Real sections arrive in phase 2. -->
+  <!-- 1. AI hero -->
   <section class="bg-gradient-to-b from-ai-50 to-white dark:from-ai-950 dark:to-slate-950">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
       <p class="mb-3 inline-block rounded-full bg-ai-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ai-800 dark:bg-ai-900 dark:text-ai-200">
-        AI Licensing
+        AI Licensing Tracker
       </p>
-      <h1 class="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">{SITE.name}</h1>
-      <p class="mt-2 text-lg font-medium text-ai-700 dark:text-ai-300">{SITE.tagline}</p>
+      <h1 class="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
+        Track every AI licensing change. Estimate what it will cost you.
+      </h1>
       <p class="mt-6 max-w-2xl text-lg text-slate-700 dark:text-slate-300">{SITE.promise}</p>
+      <p class="mt-6 text-sm font-medium text-ai-800 dark:text-ai-200">
+        <span class="mr-1.5 text-3xl font-bold tabular-nums">{aiChanges.length}</span>
+        AI licensing change{aiChanges.length === 1 ? '' : 's'} tracked{sinceLabel && ` since ${sinceLabel}`}
+      </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href={href('ai')} class="rounded-lg bg-ai-600 px-5 py-3 font-semibold text-white shadow-sm hover:bg-ai-700">
           Explore AI licensing
         </a>
-        <a href={href('simulators/ai')} class="rounded-lg border border-ai-600 px-5 py-3 font-semibold text-ai-700 hover:bg-ai-50 dark:text-ai-200 dark:hover:bg-ai-900">
+        <a href={href('simulators/ai')} class="rounded-lg border border-ai-600 bg-white px-5 py-3 font-semibold text-ai-700 hover:bg-ai-50 dark:bg-transparent dark:text-ai-200 dark:hover:bg-ai-900">
           Simulate your AI costs
         </a>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto grid max-w-6xl gap-6 px-4 py-12 md:grid-cols-3">
-    <div class="rounded-xl border-2 border-ai-200 bg-ai-50 p-6 md:col-span-2 dark:border-ai-800 dark:bg-ai-950">
-      <h2 class="text-xl font-semibold text-ai-800 dark:text-ai-200">AI Cost Simulator</h2>
-      <p class="mt-2 text-slate-700 dark:text-slate-300">Coming in phase 4.</p>
+  <!-- 2. Latest AI changes -->
+  <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="latest-ai">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
+      <h2 id="latest-ai" class="section-title">Latest AI changes</h2>
+      <a href={href('timeline?track=ai')} class="link text-sm">All AI changes →</a>
     </div>
-    <div class="rounded-xl border border-software-200 bg-software-50 p-6 dark:border-software-800 dark:bg-software-900">
-      <h2 class="text-lg font-semibold text-software-700 dark:text-software-200">Software Cost Simulator</h2>
-      <p class="mt-2 text-slate-700 dark:text-slate-300">Coming in phase 4.</p>
+    <ChangeGrid items={aiChanges.slice(0, 6).map((c) => toChangeItem(site, c))} showTrack={false} />
+  </section>
+
+  <!-- 3. AI units at a glance -->
+  <section class="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="ai-units">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <h2 id="ai-units" class="section-title">AI units at a glance</h2>
+        <p class="mt-1 text-slate-600 dark:text-slate-400">Credits, tokens, assists and AI units do not buy the same amount of work. Compare what each one measures.</p>
+      </div>
+      <a href={href('ai#ai-units-comparator')} class="link text-sm">Full comparator →</a>
+    </div>
+    <AiUnitsComparator site={site} compact />
+  </section>
+
+  <!-- 4. Simulators -->
+  <section class="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="simulators">
+    <h2 id="simulators" class="section-title mb-5">Simulators</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <a href={href('simulators/ai')} class="group rounded-xl border-2 border-ai-200 bg-ai-50 p-6 transition hover:border-ai-400 md:col-span-2 dark:border-ai-800 dark:bg-ai-950 dark:hover:border-ai-600">
+        <p class="text-xs font-semibold uppercase tracking-wide text-ai-700 dark:text-ai-300">Featured</p>
+        <h3 class="mt-1 text-2xl font-semibold text-ai-900 group-hover:underline dark:text-ai-100">AI Cost Simulator</h3>
+        <p class="mt-2 text-slate-700 dark:text-slate-300">
+          Per user, prepaid credits or pay-as-you-go: estimate the cost of an AI rollout, find the break-even point and the credits you risk losing.
+        </p>
+        <p class="mt-4 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-ai-700 ring-1 ring-ai-200 dark:bg-ai-900 dark:text-ai-200 dark:ring-ai-700">Coming soon</p>
+      </a>
+      <a href={href('simulators/software')} class="group rounded-xl border border-software-200 bg-software-50 p-6 transition hover:border-software-400 dark:border-software-700 dark:bg-software-900">
+        <h3 class="text-lg font-semibold text-software-700 group-hover:underline dark:text-software-100">Software Cost Simulator</h3>
+        <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">Renewals and price increases, metric changes, core-based licensing, unused licences.</p>
+        <p class="mt-4 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-software-700 ring-1 ring-software-200 dark:bg-software-800 dark:text-software-100 dark:ring-software-600">Coming soon</p>
+      </a>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 pb-16">
-    <div class="rounded-xl border border-software-200 p-6 dark:border-software-800">
-      <h2 class="text-lg font-semibold text-software-700 dark:text-software-300">Software licensing</h2>
-      <p class="mt-2 text-slate-600 dark:text-slate-400">Latest software licensing changes will appear here.</p>
+  <!-- 5. Software licensing (compact) -->
+  <section class="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900" aria-labelledby="software">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-software-600 dark:text-software-300">Software Licensing Tracker</p>
+          <h2 id="software" class="section-title">Latest software licensing changes</h2>
+        </div>
+        <a href={href('software')} class="link-software text-sm">Explore software licensing →</a>
+      </div>
+      <ChangeGrid items={swChanges.slice(0, 4).map((c) => toChangeItem(site, c))} showTrack={false} columns={2} />
     </div>
   </section>
 </BaseLayout>

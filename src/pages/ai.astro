@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ChangeGrid from '../components/ChangeGrid.astro';
+import Checklist from '../components/Checklist.astro';
+import AiUnitsComparator from '../components/AiUnitsComparator.astro';
+import OffersTable from '../components/islands/OffersTable.tsx';
+import { getSiteData, toChangeItem, toOfferItem } from '../lib/data/site';
+import { AI_CONTRACT_CHECKLIST } from '../lib/editorial';
+import { href } from '../lib/url';
+
+const site = await getSiteData();
+const offers = [...site.offers.values()].filter((o) => o.track === 'ai').map((o) => toOfferItem(site, o));
+const changes = site.changes.filter((c) => c.track === 'ai').map((c) => toChangeItem(site, c));
+---
+
+<BaseLayout title="AI Licensing" description="How vendors license AI assistants, agents and models: credits, tokens, AI units and agent access, with dated and sourced changes.">
+  <PageHeader title="AI Licensing" eyebrow="AI Licensing Tracker" accent="ai">
+    <p>
+      AI is rarely sold like classic software. Alongside per-user subscriptions, vendors bill <strong>consumption</strong>:
+      credits, tokens, actions, assists or AI units, each with its own definition and conversion rate.
+    </p>
+    <p>
+      Agents make it harder to forecast: they act without a human user, so cost follows the number of runs and actions,
+      not headcount. Vendors also publish new rules on how AI agents may access their platforms.
+    </p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-6xl space-y-14 px-4 py-10">
+    <section aria-labelledby="offers">
+      <h2 id="offers" class="section-title mb-4">AI offers</h2>
+      <OffersTable client:load items={offers} idPrefix="ai-offers" accent="ai" />
+    </section>
+
+    <section id="ai-units-comparator" aria-labelledby="units" class="scroll-mt-6">
+      <h2 id="units" class="section-title">AI Units Comparator</h2>
+      <p class="mb-4 mt-1 max-w-3xl text-slate-600 dark:text-slate-400">
+        Units are not equivalent across vendors: one credit does not buy the same amount of work everywhere.
+        Compare what each unit measures and what consumes it.{' '}
+        <a href={href('metrics?family=ai-consumption')} class="link">All AI metrics →</a>
+      </p>
+      <AiUnitsComparator site={site} />
+    </section>
+
+    <section aria-labelledby="timeline">
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+        <h2 id="timeline" class="section-title">AI licensing timeline</h2>
+        <a href={href('timeline?track=ai')} class="link text-sm">Filter in the timeline →</a>
+      </div>
+      <ChangeGrid items={changes} showTrack={false} />
+    </section>
+
+    <Checklist title="What to check in your AI contracts" items={[...AI_CONTRACT_CHECKLIST]} accent="ai" />
+  </div>
+</BaseLayout>

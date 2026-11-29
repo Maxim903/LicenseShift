@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourceList from '../../components/SourceList.astro';
+import ChangeGrid from '../../components/ChangeGrid.astro';
+import MetricMini from '../../components/MetricMini.astro';
+import CopyButton from '../../components/islands/CopyButton.tsx';
+import { SeverityBadge, TrackBadge, TypeBadge, UpcomingBadge, VerificationBadge } from '../../components/ui/Badges.tsx';
+import { getSiteData, offerUrl, toChangeItem, vendorUrl, vendorName, type SiteData } from '../../lib/data/site';
+import type { Change } from '../../lib/data/schemas';
+import { formatDate, isUpcoming, paragraphs } from '../../lib/format';
+import { SITE } from '../../config';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const site = await getSiteData();
+  return site.changes.map((change) => ({ params: { id: change.id }, props: { change } }));
+}
+
+interface Props {
+  change: Change;
+}
+const { change: c } = Astro.props;
+const site: SiteData = await getSiteData();
+const vendor = site.vendors.get(c.vendor)!;
+const offers = c.offers.map((id) => site.offers.get(id)).filter((o) => o !== undefined);
+const related = site.changes
+  .filter((x) => x.vendor === c.vendor && x.id !== c.id)
+  .slice(0, 4)
+  .map((x) => toChangeItem(site, x));
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const citation = `${SITE.name}. “${c.title}.” ${vendor.name}, effective ${formatDate(c.effective_on)}. ${canonical} (last verified ${formatDate(c.verified_on)}). CC BY 4.0.`;
+const trackHref = c.track === 'ai' ? href('ai') : href('software');
+---
+
+<BaseLayout title={c.title} description={c.summary.trim()}>
+  <article>
+    <header class:list={[
+      'border-b border-slate-200 dark:border-slate-800',
+      c.track === 'ai' ? 'bg-gradient-to-b from-ai-50 to-white dark:from-ai-950 dark:to-slate-950' : 'bg-gradient-to-b from-software-100 to-white dark:from-software-900 dark:to-slate-950',
+    ]}>
+      <div class="mx-auto max-w-4xl px-4 py-10">
+        <nav aria-label="Breadcrumb" class="mb-4 text-sm text-slate-600 dark:text-slate-400">
+          <a href={trackHref} class="hover:underline">{c.track === 'ai' ? 'AI Licensing' : 'Software Licensing'}</a>
+          <span aria-hidden="true"> / </span>
+          <a href={vendorUrl(c.vendor)} class="hover:underline">{vendor.name}</a>
+        </nav>
+        <p class="flex flex-wrap gap-1.5">
+          <SeverityBadge severity={c.severity} />
+          <TypeBadge type={c.type} />
+          <TrackBadge track={c.track} />
+          <UpcomingBadge show={isUpcoming(c.effective_on)} />
+          <VerificationBadge show={c.needs_verification} />
+        </p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{c.title}</h1>
+        <dl class="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+          <div>
+            <dt class="font-semibold text-slate-600 dark:text-slate-400">Vendor</dt>
+            <dd><a href={vendorUrl(c.vendor)} class="link">{vendor.name}</a></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-600 dark:text-slate-400">Announced</dt>
+            <dd>{c.announced_on ? <time datetime={c.announced_on}>{formatDate(c.announced_on)}</time> : 'Unknown'}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-600 dark:text-slate-400">Effective</dt>
+            <dd><time datetime={c.effective_on}>{formatDate(c.effective_on)}</time></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-600 dark:text-slate-400">Last verified</dt>
+            <dd><time datetime={c.verified_on}>{formatDate(c.verified_on)}</time></dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-4xl space-y-10 px-4 py-10">
+      {c.needs_verification && (
+        <p class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+          <strong>Needs verification.</strong> This entry has not yet been fully checked against its sources. Treat dates and details with caution.
+        </p>
+      )}
+
+      <section aria-labelledby="what-changed">
+        <h2 id="what-changed" class="section-title">What changed</h2>
+        <div class="prose-text mt-3 text-lg leading-relaxed">
+          {paragraphs(c.summary).map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+
+      <section aria-labelledby="impact" class="rounded-xl border-l-4 border-ai-500 bg-slate-50 p-5 dark:bg-slate-900">
+        <h2 id="impact" class="section-title">Impact for buyers</h2>
+        <div class="prose-text mt-3 leading-relaxed">
+          {paragraphs(c.buyer_impact).map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+
+      {c.metric_change && (
+        <section aria-labelledby="before-after">
+          <h2 id="before-after" class="section-title">Licensing metric: before / after</h2>
+          <div class="mt-4 grid items-start gap-4 md:grid-cols-[1fr_auto_1fr]">
+            <div>
+              <h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">Before</h3>
+              <ul class="space-y-2">
+                {c.metric_change.from.map((id) => <MetricMini id={id} metric={site.metrics.get(id)} />)}
+              </ul>
+            </div>
+            <p class="hidden self-center text-2xl text-slate-400 md:block" aria-hidden="true">→</p>
+            <div>
+              <h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">After</h3>
+              <ul class="space-y-2">
+                {c.metric_change.to.map((id) => <MetricMini id={id} metric={site.metrics.get(id)} />)}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {offers.length > 0 && (
+        <section aria-labelledby="offers">
+          <h2 id="offers" class="section-title">Affected offers</h2>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {offers.map((o) => (
+              <li><a href={offerUrl(o.id)} class="inline-block rounded-full border border-slate-300 px-3 py-1 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">{o.name}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <SourceList sources={c.sources} />
+
+      <section aria-labelledby="cite" class="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+        <h2 id="cite" class="text-lg font-semibold">Cite this entry</h2>
+        <p class="mt-2 select-all break-words rounded bg-slate-50 p-3 font-mono text-xs dark:bg-slate-900">{citation}</p>
+        <div class="mt-3"><CopyButton client:visible text={citation} /></div>
+      </section>
+
+      <section aria-labelledby="related">
+        <h2 id="related" class="section-title mb-4">More from {vendorName(site, c.vendor)}</h2>
+        <ChangeGrid items={related} columns={2} empty={`No other ${vendor.name} change tracked yet.`} />
+      </section>
+    </div>
+  </article>
+</BaseLayout>

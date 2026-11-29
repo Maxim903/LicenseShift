@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getSiteData } from '../../lib/data/site';
+import { DATA_LICENSE, SITE } from '../../config';
+import { href } from '../../lib/url';
+import { formatDate, todayIso } from '../../lib/format';
+
+const site = await getSiteData();
+const lastVerified = [
+  ...site.changes.map((c) => c.verified_on),
+  ...[...site.offers.values()].map((o) => o.verified_on),
+  ...[...site.metrics.values()].map((m) => m.verified_on),
+  ...site.glossary.map((g) => g.verified_on),
+].sort().at(-1);
+const files = [
+  { name: 'changes', label: 'Licensing changes', count: site.changes.length },
+  { name: 'offers', label: 'Offers and public list prices', count: site.offers.size },
+  { name: 'metrics', label: 'Licensing metrics', count: site.metrics.size },
+  { name: 'glossary', label: 'Glossary', count: site.glossary.length },
+  { name: 'vendors', label: 'Vendors', count: site.vendors.size },
+];
+const siteRoot = new URL(import.meta.env.BASE_URL, Astro.site).toString();
+---
+
+<BaseLayout title="Open data" description={`Download ${SITE.name} data as JSON under ${DATA_LICENSE.name}.`}>
+  <PageHeader title="Open data" eyebrow={DATA_LICENSE.name}>
+    <p>All {SITE.name} data is published as JSON under the <a href={DATA_LICENSE.url} class="link">{DATA_LICENSE.name}</a> license. You may reuse it, including commercially, as long as you credit {SITE.name} with a link.</p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-4xl space-y-10 px-4 py-10">
+    <section aria-labelledby="downloads">
+      <h2 id="downloads" class="section-title">Downloads</h2>
+      <table class="rtable mt-4 w-full text-left text-sm">
+        <thead class="border-b border-slate-300 text-xs uppercase text-slate-600 dark:border-slate-700 dark:text-slate-400">
+          <tr><th scope="col" class="px-3 py-2">Dataset</th><th scope="col" class="px-3 py-2">Entries</th><th scope="col" class="px-3 py-2">File</th></tr>
+        </thead>
+        <tbody>
+          {files.map((f) => (
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <td data-label="Dataset" class="px-3 py-3">{f.label}</td>
+              <td data-label="Entries" class="px-3 py-3 tabular-nums">{f.count}</td>
+              <td data-label="File" class="px-3 py-3"><a href={href(`data/${f.name}.json`)} class="link font-mono" download>{f.name}.json</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        Generated on {formatDate(todayIso())}{lastVerified && <>; most recent verification {formatDate(lastVerified)}</>}.
+        Entries with <code>needs_verification: true</code> have not been fully checked yet.
+      </p>
+    </section>
+
+    <section aria-labelledby="cite">
+      <h2 id="cite" class="section-title">How to cite</h2>
+      <p class="mt-3 select-all rounded bg-slate-50 p-3 font-mono text-sm dark:bg-slate-900">Source: {SITE.name} ({siteRoot}), {DATA_LICENSE.name}</p>
+      <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">Each change page also has a “Copy citation” button with a ready-to-paste reference.</p>
+    </section>
+
+    <section aria-labelledby="notes">
+      <h2 id="notes" class="section-title">Notes</h2>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-slate-700 dark:text-slate-300">
+        <li>Public information only: list prices, vendor documentation and press. No negotiated prices or customer data.</li>
+        <li>Every entry carries its sources and the date of its last verification (<code>verified_on</code>).</li>
+        <li>Vendor and product names are trademarks of their owners; the license does not cover them.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

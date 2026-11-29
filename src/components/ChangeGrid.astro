@@ -1,0 +1,31 @@
+---
+/** Static grid of change cards (no JavaScript). */
+import { ChangeCard } from './ui/ChangeCard.tsx';
+import type { ChangeItem } from '../lib/data/site';
+import { todayIso } from '../lib/format';
+
+interface Props {
+  items: ChangeItem[];
+  showTrack?: boolean;
+  columns?: 2 | 3;
+  empty?: string;
+}
+const { items, showTrack = true, columns = 3, empty = 'No change tracked yet.' } = Astro.props;
+const today = todayIso();
+---
+
+{
+  items.length === 0 ? (
+    <p class="rounded-lg border border-dashed border-slate-300 p-6 text-center text-slate-600 dark:border-slate-700 dark:text-slate-400">
+      {empty}
+    </p>
+  ) : (
+    <ol class:list={['grid gap-3 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3']}>
+      {items.map((item) => (
+        <li>
+          <ChangeCard item={item} today={today} showTrack={showTrack} />
+        </li>
+      ))}
+    </ol>
+  )
+}

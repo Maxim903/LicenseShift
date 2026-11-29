@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ChangeGrid from '../components/ChangeGrid.astro';
+import Checklist from '../components/Checklist.astro';
+import OffersTable from '../components/islands/OffersTable.tsx';
+import { getSiteData, toChangeItem, toOfferItem } from '../lib/data/site';
+import { RENEWAL_CHECKLIST } from '../lib/editorial';
+import { href } from '../lib/url';
+
+const site = await getSiteData();
+const offers = [...site.offers.values()].filter((o) => o.track === 'software').map((o) => toOfferItem(site, o));
+const changes = site.changes.filter((c) => c.track === 'software').map((c) => toChangeItem(site, c));
+---
+
+<BaseLayout title="Software Licensing" description="Licensing models and dated, sourced changes from major software vendors: price increases, new metrics, subscriptions, end of support.">
+  <PageHeader title="Software Licensing" eyebrow="Software Licensing Tracker" accent="software">
+    <p>
+      Price increases, moves to subscription, new metrics (per core, per employee) and end-of-support dates
+      from the major software vendors, each change dated and sourced, with what it means for buyers.
+    </p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-6xl space-y-14 px-4 py-10">
+    <section aria-labelledby="offers">
+      <h2 id="offers" class="section-title mb-4">Software offers</h2>
+      {
+        offers.length ? (
+          <OffersTable client:load items={offers} idPrefix="sw-offers" accent="software" />
+        ) : (
+          <p class="rounded-lg border border-dashed border-slate-300 p-6 text-center text-slate-600 dark:border-slate-700 dark:text-slate-400">
+            No software offer tracked yet.
+          </p>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="timeline">
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+        <h2 id="timeline" class="section-title">Software licensing timeline</h2>
+        <a href={href('timeline?track=software')} class="link-software text-sm">Filter in the timeline →</a>
+      </div>
+      <ChangeGrid items={changes} showTrack={false} />
+    </section>
+
+    <Checklist title="What to check before a renewal" items={[...RENEWAL_CHECKLIST]} accent="software" />
+  </div>
+</BaseLayout>
