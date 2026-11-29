@@ -11,7 +11,7 @@ LicenseShift is a free, public, static website that tracks how major vendors lic
 
 Trackers say **what changes**; simulators say **what it costs**. Both rely on the same sourced data.
 
-> Status: early development (phase 3 — verified seed data; simulators to come). Example entries are marked `needs_verification: true` until verified.
+> Status: early development (phase 4a — calculation engine; simulator interfaces to come). Example entries are marked `needs_verification: true` until verified.
 
 ## Principles
 
