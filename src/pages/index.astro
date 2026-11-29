@@ -2,12 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ChangeGrid from '../components/ChangeGrid.astro';
 import AiUnitsComparator from '../components/AiUnitsComparator.astro';
-import { SITE } from '../config';
+import { AUTHOR, SITE } from '../config';
 import { href } from '../lib/url';
 import { getSiteData, toChangeItem } from '../lib/data/site';
 import { formatDate } from '../lib/format';
 
 const site = await getSiteData();
+const websiteLd = {
+  '@type': 'WebSite',
+  name: SITE.name,
+  description: SITE.description,
+  url: new URL(href(), Astro.site).toString(),
+  inLanguage: 'en-US',
+  author: { '@type': 'Person', name: AUTHOR.name, ...(AUTHOR.linkedin ? { sameAs: [AUTHOR.linkedin, AUTHOR.website].filter(Boolean) } : {}) },
+};
 const aiChanges = site.changes.filter((c) => c.track === 'ai');
 const swChanges = site.changes.filter((c) => c.track === 'software');
 const firstTracked = aiChanges.map((c) => c.announced_on ?? c.effective_on).sort()[0];
@@ -16,7 +24,7 @@ const sinceLabel = firstTracked
   : null;
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={[websiteLd]}>
   <!-- 1. AI hero -->
   <section class="bg-gradient-to-b from-ai-50 to-white dark:from-ai-950 dark:to-slate-950">
     <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">

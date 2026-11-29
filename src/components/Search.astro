@@ -1,0 +1,103 @@
+---
+/**
+ * Site search (Pagefind). The Pagefind UI script and styles are loaded only when the dialog
+ * is first opened, so pages stay light. Shortcut: "/".
+ */
+import { href } from '../lib/url';
+const bundle = href('pagefind/');
+---
+
+<button
+  type="button"
+  data-search-open
+  class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
+  aria-haspopup="dialog"
+>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+  <span>Search</span>
+  <kbd class="hidden rounded border border-slate-300 px-1 text-xs text-slate-500 sm:inline dark:border-slate-600">/</kbd>
+</button>
+
+<dialog
+  data-search-dialog
+  data-bundle={bundle}
+  aria-label="Search the site"
+  class="m-auto w-[min(42rem,calc(100vw-2rem))] rounded-xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+>
+  <div class="flex items-center justify-between border-b border-slate-200 px-4 py-2 dark:border-slate-700">
+    <p class="text-sm font-semibold">Search changes, offers, metrics and glossary</p>
+    <button type="button" data-search-close class="rounded px-2 py-1 text-sm hover:bg-slate-100 dark:hover:bg-slate-800">Close<span class="sr-only"> search</span></button>
+  </div>
+  <div data-search-root class="max-h-[70vh] overflow-y-auto p-4"></div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
+  const root = dialog?.querySelector<HTMLElement>('[data-search-root]');
+  let loaded: Promise<void> | null = null;
+
+  function load(): Promise<void> {
+    if (loaded || !dialog || !root) return loaded ?? Promise.resolve();
+    const bundle = dialog.dataset.bundle!;
+    loaded = new Promise((resolve) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = `${bundle}pagefind-ui.css`;
+      document.head.appendChild(css);
+      const s = document.createElement('script');
+      s.src = `${bundle}pagefind-ui.js`;
+      s.onload = () => {
+        // @ts-expect-error global provided by pagefind-ui.js
+        new window.PagefindUI({ element: root, bundlePath: bundle, showSubResults: true, showImages: false, resetStyles: false });
+        resolve();
+      };
+      s.onerror = () => {
+        root.textContent = 'Search is available on the published site (the index is built with the site).';
+        resolve();
+      };
+      document.head.appendChild(s);
+    });
+    return loaded;
+  }
+
+  async function open() {
+    if (!dialog) return;
+    dialog.showModal();
+    await load();
+    dialog.querySelector<HTMLInputElement>('input')?.focus();
+  }
+
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+  dialog?.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === '/' && !dialog?.open && !t.closest('input, textarea, select, [contenteditable]')) {
+      e.preventDefault();
+      open();
+    }
+  });
+</script>
+
+<style is:global>
+  [data-search-root] {
+    --pagefind-ui-scale: 0.85;
+    --pagefind-ui-primary: #4f46e5;
+    --pagefind-ui-text: #0f172a;
+    --pagefind-ui-background: #ffffff;
+    --pagefind-ui-border: #cbd5e1;
+    --pagefind-ui-tag: #eef2ff;
+    --pagefind-ui-font: inherit;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-search-root] {
+      --pagefind-ui-primary: #a5b4fc;
+      --pagefind-ui-text: #f1f5f9;
+      --pagefind-ui-background: #0f172a;
+      --pagefind-ui-border: #334155;
+      --pagefind-ui-tag: #1e1b4b;
+    }
+  }
+</style>

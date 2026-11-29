@@ -1,5 +1,6 @@
 ---
 import { NAV, SITE } from '../config';
+import Search from './Search.astro';
 import { href } from '../lib/url';
 
 const path = Astro.url.pathname.replace(/\/$/, '');
@@ -52,6 +53,8 @@ const accentClass = (accent?: string) =>
       </ul>
     </nav>
 
+    <div class="flex items-center gap-2">
+    <Search />
     <!-- Mobile navigation: no JavaScript needed -->
     <details class="relative lg:hidden">
       <summary class="cursor-pointer list-none rounded-md border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-700">
@@ -82,5 +85,6 @@ const accentClass = (accent?: string) =>
         </ul>
       </nav>
     </details>
+    </div>
   </div>
 </header>

@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getSiteData } from '../../lib/data/site';
-import { DATA_LICENSE, SITE } from '../../config';
+import { AUTHOR, DATA_LICENSE, SITE } from '../../config';
 import { href } from '../../lib/url';
 import { formatDate, todayIso } from '../../lib/format';
 
@@ -21,9 +21,21 @@ const files = [
   { name: 'vendors', label: 'Vendors', count: site.vendors.size },
 ];
 const siteRoot = new URL(import.meta.env.BASE_URL, Astro.site).toString();
+const datasetLd = {
+  '@type': 'Dataset',
+  name: `${SITE.name} — software and AI licensing changes`,
+  description: 'Dated, sourced licensing changes, offers, public list prices, licensing metrics and glossary for major software and AI vendors.',
+  url: new URL(href('data'), Astro.site).toString(),
+  license: DATA_LICENSE.url,
+  isAccessibleForFree: true,
+  creator: { '@type': 'Person', name: AUTHOR.name },
+  dateModified: lastVerified,
+  keywords: ['software licensing', 'AI licensing', 'pricing', 'licensing metrics', 'SAM', 'FinOps'],
+  distribution: files.map((f) => ({ '@type': 'DataDownload', encodingFormat: 'application/json', name: f.label, contentUrl: new URL(href(`data/${f.name}.json`), Astro.site).toString() })),
+};
 ---
 
-<BaseLayout title="Open data" description={`Download ${SITE.name} data as JSON under ${DATA_LICENSE.name}.`}>
+<BaseLayout title="Open data" description={`Download ${SITE.name} data as JSON under ${DATA_LICENSE.name}.`} jsonLd={[datasetLd]}>
   <PageHeader title="Open data" eyebrow={DATA_LICENSE.name}>
     <p>All {SITE.name} data is published as JSON under the <a href={DATA_LICENSE.url} class="link">{DATA_LICENSE.name}</a> license. You may reuse it, including commercially, as long as you credit {SITE.name} with a link.</p>
   </PageHeader>

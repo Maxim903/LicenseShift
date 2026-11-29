@@ -8,7 +8,7 @@ import { SeverityBadge, TrackBadge, TypeBadge, UpcomingBadge, VerificationBadge 
 import { getSiteData, offerUrl, simulationLink, toChangeItem, vendorUrl, vendorName, type SiteData } from '../../lib/data/site';
 import type { Change } from '../../lib/data/schemas';
 import { formatDate, isUpcoming, paragraphs } from '../../lib/format';
-import { SITE } from '../../config';
+import { AUTHOR, SITE } from '../../config';
 import { href } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -31,9 +31,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const citation = `${SITE.name}. “${c.title}.” ${vendor.name}, effective ${formatDate(c.effective_on)}. ${canonical} (last verified ${formatDate(c.verified_on)}). CC BY 4.0.`;
 const trackHref = c.track === 'ai' ? href('ai') : href('software');
 const sim = simulationLink(site, c);
+const articleLd = {
+  '@type': 'Article',
+  headline: c.title,
+  description: c.summary.trim(),
+  datePublished: c.announced_on ?? c.effective_on,
+  dateModified: c.verified_on,
+  image: new URL(href(`og/changes/${c.id}.png`), Astro.site).toString(),
+  mainEntityOfPage: canonical,
+  author: { '@type': 'Person', name: AUTHOR.name, ...(AUTHOR.website ? { url: AUTHOR.website } : {}) },
+  publisher: { '@type': 'Organization', name: SITE.name, url: new URL(href(), Astro.site).toString() },
+  about: { '@type': 'Organization', name: vendor.name },
+  citation: c.sources,
+  isAccessibleForFree: true,
+};
 ---
 
-<BaseLayout title={c.title} description={c.summary.trim()}>
+<BaseLayout title={c.title} description={c.summary.trim()} type="article" image={`og/changes/${c.id}.png`} imageAlt={`${c.title} — ${vendor.name}`} jsonLd={[articleLd]}>
   <article>
     <header class:list={[
       'border-b border-slate-200 dark:border-slate-800',
