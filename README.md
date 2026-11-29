@@ -47,6 +47,7 @@ npm run dev
 | `npm run new:change` | Create a change file from the template |
 | `npm run check:links` | Report dead source URLs |
 | `npm test` | Run the unit tests (data validation, simulator engine) |
+| `npm run typecheck` | TypeScript type check |
 
 ## Data model
 

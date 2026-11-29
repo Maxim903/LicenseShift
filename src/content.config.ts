@@ -7,20 +7,23 @@
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { SCHEMAS } from './lib/data/schemas.ts';
-import type { CollectionName } from './lib/data/enums.ts';
+import {
+  changeSchema,
+  glossarySchema,
+  metricSchema,
+  offerSchema,
+  pricingRuleSchema,
+  vendorSchema,
+} from './lib/data/schemas.ts';
 
-const collection = (name: CollectionName) =>
-  defineCollection({
-    loader: glob({ pattern: '**/*.{yaml,yml}', base: `./src/content/${name}` }),
-    schema: SCHEMAS[name],
-  });
+const yamlIn = (dir: string) => glob({ pattern: '**/*.{yaml,yml}', base: `./src/content/${dir}` });
 
+// One explicit definition per collection keeps each collection's type precise.
 export const collections = {
-  vendors: collection('vendors'),
-  metrics: collection('metrics'),
-  offers: collection('offers'),
-  changes: collection('changes'),
-  glossary: collection('glossary'),
-  pricing_rules: collection('pricing_rules'),
+  vendors: defineCollection({ loader: yamlIn('vendors'), schema: vendorSchema }),
+  metrics: defineCollection({ loader: yamlIn('metrics'), schema: metricSchema }),
+  offers: defineCollection({ loader: yamlIn('offers'), schema: offerSchema }),
+  changes: defineCollection({ loader: yamlIn('changes'), schema: changeSchema }),
+  glossary: defineCollection({ loader: yamlIn('glossary'), schema: glossarySchema }),
+  pricing_rules: defineCollection({ loader: yamlIn('pricing_rules'), schema: pricingRuleSchema }),
 };
