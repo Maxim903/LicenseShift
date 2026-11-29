@@ -1,0 +1,27 @@
+id: microsoft-365-e7
+vendor: microsoft
+name: Microsoft 365 E7
+track: ai
+category: productivity-suite
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: microsoft-per-user-subscription
+    role: primary
+list_prices:
+  - label: Per user / month
+    metric: microsoft-per-user-subscription
+    amount: 99
+    currency: USD
+    as_of: 2026-05-01
+    source: https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295
+key_terms:
+  - Bundles Microsoft 365 E5, Microsoft 365 Copilot, Microsoft Entra Suite and Agent 365.
+buyer_risks:
+  - Compare with E5 plus only the add-ons actually needed; advanced AI remains billed in Copilot
+    Credits.
+sources:
+  - https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295
+verified_on: 2026-11-29
+needs_verification: false

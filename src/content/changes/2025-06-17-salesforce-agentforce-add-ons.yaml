@@ -1,0 +1,21 @@
+id: 2025-06-17-salesforce-agentforce-add-ons
+title: Agentforce add-ons and Agentforce 1 Editions replace Einstein add-ons and editions
+vendor: salesforce
+offers:
+  - salesforce-agentforce-add-ons
+track: ai
+type: new-offer
+severity: medium
+announced_on: 2025-06-17
+effective_on: 2025-06-17
+summary: Salesforce made Agentforce add-ons (from $125 per user per month) and Agentforce 1 Editions
+  (from $550 per user per month) generally available for Sales, Service, Field Service and
+  Industries Clouds. They replace the Einstein add-ons and Einstein 1 Editions and include unmetered
+  employee usage for licensed users.
+buyer_impact: Per-user add-ons make employee AI usage predictable, but customer-facing agents still
+  consume Flex Credits or conversations. Customers with Einstein add-ons should review how and when
+  they move to the new packaging.
+sources:
+  - https://www.salesforce.com/news/stories/pricing-update-2025/
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,36 @@
+id: vcpu
+name: Virtual core (vCPU)
+vendor: null
+track: software
+family: capacity
+generic_equivalent: null
+definition: A capacity metric counting the virtual processor cores available to a virtual machine,
+  container or cloud instance.
+what_is_counted: Virtual cores available to the software, with vendor rules for cases where they
+  exceed or share the physical cores.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: Containers are often treated as virtual machines. Some vendors require an
+  approved tool to measure virtual capacity instead of manual counts.
+multiplexing_indirect_access: null
+ai_and_agents: Not user-based. Container platforms running agents can increase the virtual capacity
+  available to the software.
+measurement: null
+audit_risks:
+  - Auto-scaling clusters and measurement tools not approved by the vendor.
+common_pitfalls:
+  - Licensing the vCPUs configured at one point in time when the platform can scale up automatically.
+optimization_levers:
+  - Cap the capacity available to the software (CPU limits, dedicated node pools) and keep evidence
+    of it.
+related_metrics:
+  - core
+  - processor
+history: []
+sources:
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+  - https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+verified_on: 2026-11-29
+needs_verification: false

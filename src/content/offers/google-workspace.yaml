@@ -1,0 +1,27 @@
+id: google-workspace
+vendor: google
+name: Google Workspace (with Gemini)
+track: ai
+category: productivity-suite
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: google-workspace-user
+    role: primary
+list_prices:
+  - label: Business and Enterprise editions, per user / month
+    metric: google-workspace-user
+    amount: null
+    note: Prices were not readable on the pricing page at the last verification.
+key_terms:
+  - Gemini AI features are included in Business and Enterprise plans; Gemini add-ons are no longer
+    sold.
+  - Business Starter, Standard and Plus are limited to 300 users.
+buyer_risks:
+  - AI features are bundled into the suite price, whether or not users adopt them.
+sources:
+  - https://workspaceupdates.googleblog.com/2025/01/expanding-google-ai-to-more-of-google-workspace.html
+  - https://workspace.google.com/pricing
+verified_on: 2026-11-29
+needs_verification: false

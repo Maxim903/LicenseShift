@@ -1,0 +1,30 @@
+id: microsoft-copilot-studio-message
+name: Copilot Studio message (legacy)
+vendor: microsoft
+track: ai
+family: ai-consumption
+generic_equivalent: credit
+definition: The consumption unit used for Copilot Studio agents until 2025-08-31, replaced by
+  Copilot Credits from 2025-09-01.
+what_is_counted: Messages consumed by agent interactions and actions, at the rates that now apply to
+  Copilot Credits.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Applied to Copilot Studio agents. Microsoft states that pack quantities and the
+  pay-as-you-go rate did not change with the move to Copilot Credits.
+measurement: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics:
+  - microsoft-copilot-credit
+history:
+  - change: 2025-09-01-microsoft-copilot-studio-credits
+sources:
+  - https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+verified_on: 2026-11-29
+needs_verification: false

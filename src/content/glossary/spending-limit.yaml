@@ -1,0 +1,18 @@
+id: spending-limit
+term: Spending limit
+vendor: null
+track: ai
+definition: A cap on AI consumption per tenant, group, user or agent, set by the customer or applied
+  by default by the vendor, with alerts or blocking when it is reached.
+why_it_matters: Default limits can be generous (Microsoft applies 4,000 Copilot Credits per user per
+  month by default for new Copilot Business purchases in CSP). Review them before rollout.
+related_metrics:
+  - microsoft-copilot-credit
+related_terms:
+  - usage-based-billing
+  - fair-use-limit
+sources:
+  - https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2026-november
+verified_on: 2026-11-29
+needs_verification: false

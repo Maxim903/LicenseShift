@@ -1,0 +1,20 @@
+id: 2029-03-28-atlassian-data-center-end-of-life
+title: Atlassian Data Center reaches end of life; licences become read-only
+vendor: atlassian
+offers:
+  - atlassian-data-center
+track: software
+type: end-of-support
+severity: high
+announced_on: 2025-09-08
+effective_on: 2029-03-28
+summary: On March 28, 2029, all Data Center licences and associated Marketplace app licences expire
+  and the products become read-only. Atlassian provides technical support and critical security
+  updates until then.
+buyer_impact: Plan, test and complete the migration to cloud before the end-of-life date; check data
+  residency, compliance and app availability in the cloud.
+sources:
+  - https://www.atlassian.com/blog/announcements/atlassian-ascend
+  - https://www.atlassian.com/licensing/data-center-end-of-life
+verified_on: 2026-11-29
+needs_verification: false

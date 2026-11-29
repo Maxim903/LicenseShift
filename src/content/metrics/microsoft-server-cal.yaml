@@ -1,0 +1,37 @@
+id: microsoft-server-cal
+name: Server + CAL
+vendor: microsoft
+track: software
+family: instance
+generic_equivalent: instance
+definition: A licence per server plus a client access licence (CAL) for each user or device that
+  accesses the server software.
+what_is_counted: Each server running the software, plus each user or each device accessing it.
+counting_rules:
+  - rule: SQL Server Standard is available under Server + CAL; new Server/CAL licences for SQL Server
+      Enterprise are no longer available.
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: Users or devices that access the server through other software or
+  hardware generally still need CALs; check the Product Terms for each product.
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Counting only named application users and forgetting devices or users that reach the server
+    indirectly.
+optimization_levers:
+  - Compare Server + CAL with per-core licensing when the number of users is small and stable.
+related_metrics:
+  - microsoft-sql-per-core
+  - device
+  - named-user
+history: []
+sources:
+  - https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+  - https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing
+verified_on: 2026-11-29
+needs_verification: false

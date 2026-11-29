@@ -1,0 +1,42 @@
+id: microsoft-security-compute-unit
+name: Security Compute Unit (SCU)
+vendor: microsoft
+track: ai
+family: ai-consumption
+generic_equivalent: credit
+definition: The capacity unit of Microsoft Security Copilot, provisioned per hour with optional
+  overage units, or allocated monthly to Microsoft 365 E5 and E7 customers.
+what_is_counted: Compute capacity consumed by Security Copilot prompts and agents.
+counting_rules:
+  - rule: Capacity is bought as provisioned SCUs for routine workloads, plus overage SCUs up to a limit
+      chosen by the customer.
+    source: https://azure.microsoft.com/en-us/pricing/details/microsoft-security-copilot/
+  - rule: Microsoft 365 E5 and E7 customers receive 400 SCUs per month for every 1,000 paid user
+      licences, up to 10,000 SCUs per month.
+    source: https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion
+minimums:
+  - rule: At least one provisioned SCU is required for provisioned capacity.
+    value: 1
+    unit: SCU
+    source: https://azure.microsoft.com/en-us/pricing/details/microsoft-security-copilot/
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Security Copilot agents consume SCUs from the provisioned capacity or from the
+  monthly E5/E7 allocation.
+measurement: null
+expiry: The monthly E5/E7 allocation resets each month; unused SCUs do not roll over.
+audit_risks: []
+common_pitfalls: []
+optimization_levers:
+  - Use the E5/E7 allocation before provisioning hourly capacity.
+related_metrics:
+  - microsoft-copilot-credit
+history:
+  - change: 2025-11-18-microsoft-security-copilot-e5-inclusion
+sources:
+  - https://azure.microsoft.com/en-us/pricing/details/microsoft-security-copilot/
+  - https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion
+verified_on: 2026-11-29
+needs_verification: false

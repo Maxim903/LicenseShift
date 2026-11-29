@@ -1,0 +1,26 @@
+id: ibm-passport-advantage-software
+vendor: ibm
+name: IBM software under Passport Advantage
+track: software
+category: middleware
+licensing_models:
+  - per-core
+  - per-user
+metrics:
+  - metric: ibm-pvu
+    role: primary
+  - metric: ibm-vpc
+    role: secondary
+  - metric: ibm-authorized-user
+    role: secondary
+list_prices: []
+key_terms:
+  - Sub-capacity licensing requires eligible products and virtualisation technologies and the IBM
+    License Metric Tool (or approved tools).
+buyer_risks:
+  - Without valid ILMT reports, IBM can require full-capacity licensing of the hosts.
+sources:
+  - https://www.ibm.com/software/passportadvantage/subcaplicensing.html
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+verified_on: 2026-11-29
+needs_verification: false

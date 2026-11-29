@@ -1,0 +1,23 @@
+id: 2027-01-01-microsoft-copilot-business-ubb-default
+title: Usage-based billing on by default for new Copilot Business purchases in CSP, with a
+  4,000-credit monthly limit
+vendor: microsoft
+offers:
+  - microsoft-365-copilot-business
+track: ai
+type: billing-model-change
+severity: high
+announced_on: 2026-11-03
+effective_on: 2027-01-01
+summary: Microsoft will enable usage-based billing by default for new Microsoft 365 Copilot Business
+  purchases in CSP, with pay-as-you-go as the default billing configuration and a default spending
+  limit of 4,000 Copilot Credits per user per month. Rollout is planned to begin in Microsoft’s FY27
+  Q3 (January to March 2027), instead of December 1, 2026 as first announced; January 1, 2027 is the
+  start of that window, not a confirmed date.
+buyer_impact: Without action, each user can consume up to 4,000 credits a month on top of the
+  licence fee. Lower or remove the default spending limit before the rollout reaches your tenant,
+  and agree with your partner how usage charges are invoiced.
+sources:
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2026-november
+verified_on: 2026-11-29
+needs_verification: false

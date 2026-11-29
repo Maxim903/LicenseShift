@@ -1,0 +1,29 @@
+id: aws-bedrock-model-unit
+name: Model unit (Bedrock Provisioned Throughput)
+vendor: aws
+track: ai
+family: ai-consumption
+generic_equivalent: null
+definition: Reserved throughput for a model on Amazon Bedrock, billed per model unit per hour, with
+  no commitment or with 1-month or 6-month commitments.
+what_is_counted: Model units provisioned and the hours they are provisioned, whatever the actual token volume.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Committing to provisioned capacity for workloads that are irregular.
+optimization_levers: []
+related_metrics:
+  - aws-bedrock-token
+  - azure-openai-ptu
+history: []
+sources:
+  - https://aws.amazon.com/bedrock/pricing/
+verified_on: 2026-11-29
+needs_verification: false

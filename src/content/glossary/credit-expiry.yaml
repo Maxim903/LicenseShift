@@ -1,0 +1,21 @@
+id: credit-expiry
+term: Credit expiry
+vendor: null
+track: ai
+definition: "The rule that makes unused prepaid AI units lapse at the end of a period: monthly for
+  Copilot Studio prepaid capacity, after 12 months for SAP AI Units, at the end of the term for
+  Salesforce Flex Credits."
+why_it_matters: Expiry turns over-sized prepaid pools into waste. Check the period, whether rollover
+  can be negotiated and how alerts work before the period ends.
+related_metrics:
+  - microsoft-copilot-credit
+  - sap-ai-unit
+  - salesforce-flex-credit
+related_terms:
+  - prepaid-commitment
+sources:
+  - https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+  - https://www.salesforce.com/agentforce/pricing/
+verified_on: 2026-11-29
+needs_verification: false

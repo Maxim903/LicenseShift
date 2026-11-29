@@ -1,0 +1,21 @@
+id: 2023-12-11-broadcom-vmware-subscription-only
+title: VMware by Broadcom ends perpetual licensing and moves to subscription bundles
+vendor: broadcom
+offers:
+  - vmware-cloud-foundation
+track: software
+type: billing-model-change
+severity: high
+announced_on: 2023-12-11
+effective_on: 2023-12-11
+summary: Broadcom announced on December 11, 2023 the transition from perpetual licensing to
+  subscriptions, with VMware Cloud Foundation and vSphere Foundation as the main offers. Many
+  products reached end of availability as standalone offers, across perpetual, support and
+  subscription and SaaS licensing options.
+buyer_impact: Customers lose the option to buy or renew support on perpetual licences for many
+  products and must move to per-core subscription bundles. Compare the bundle cost with the
+  components actually used and check core minimums.
+sources:
+  - https://blogs.vmware.com/cloud-foundation/2024/01/22/vmware-end-of-availability-of-perpetual-licensing-and-saas-services/
+verified_on: 2026-11-29
+needs_verification: false

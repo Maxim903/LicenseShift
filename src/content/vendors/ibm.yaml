@@ -1,0 +1,8 @@
+id: ibm
+name: IBM
+website: https://www.ibm.com/us-en
+tracks:
+  - software
+summary: Licenses distributed software through Passport Advantage with metrics such as Processor
+  Value Unit (PVU), Virtual Processor Core (VPC), Authorized User and Concurrent User. Sub-capacity
+  licensing requires the IBM License Metric Tool or another approved tool.

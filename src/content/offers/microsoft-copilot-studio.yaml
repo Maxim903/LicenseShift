@@ -1,0 +1,33 @@
+id: microsoft-copilot-studio
+vendor: microsoft
+name: Microsoft Copilot Studio
+track: ai
+category: ai-agents
+licensing_models:
+  - credits
+  - consumption
+metrics:
+  - metric: microsoft-copilot-credit
+    role: consumption
+list_prices:
+  - label: Copilot Credit, pay-as-you-go
+    metric: microsoft-copilot-credit
+    amount: 0.01
+    currency: USD
+    as_of: 2026-11-29
+    source: https://azure.microsoft.com/en-us/pricing/details/copilot-studio/
+key_terms:
+  - Agents are billed in Copilot Credits through pay-as-you-go (Azure subscription), a pre-purchase
+    plan or prepaid packs.
+  - Prepaid capacity is enforced monthly; unused credits do not carry over.
+  - Overage can be billed to pay-as-you-go so that agents are not blocked when prepaid credits run
+    out.
+buyer_risks:
+  - Autonomous agents and agent flows consume credits separately; set monthly limits per agent.
+sources:
+  - https://www.microsoft.com/en-us/microsoft-365-copilot/pricing/copilot-studio
+  - https://azure.microsoft.com/en-us/pricing/details/copilot-studio/
+  - https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+  - https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+verified_on: 2026-11-29
+needs_verification: false

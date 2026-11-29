@@ -1,0 +1,23 @@
+id: aws-bedrock
+vendor: aws
+name: Amazon Bedrock
+track: ai
+category: ai-model-api
+licensing_models:
+  - tokens
+  - consumption
+metrics:
+  - metric: aws-bedrock-token
+    role: consumption
+  - metric: aws-bedrock-model-unit
+    role: secondary
+list_prices: []
+key_terms:
+  - On-demand per 1M tokens by model; batch 50% lower for select models; Provisioned Throughput per
+    model unit per hour with optional 1- or 6-month commitment.
+buyer_risks:
+  - Prices differ by model and region; Provisioned Throughput is billed whether used or not.
+sources:
+  - https://aws.amazon.com/bedrock/pricing/
+verified_on: 2026-11-29
+needs_verification: false

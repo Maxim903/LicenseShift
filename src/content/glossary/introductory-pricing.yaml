@@ -1,0 +1,15 @@
+id: introductory-pricing
+term: Introductory pricing
+vendor: null
+track: ai
+definition: A temporary lower price for a new AI model or plan, with a published end date after
+  which standard pricing applies.
+why_it_matters: Business cases built on introductory prices can double in cost at the switch date.
+  Record the end date and the standard price in your estimates.
+related_metrics:
+  - google-vertex-token
+related_terms: []
+sources:
+  - https://cloud.google.com/vertex-ai/generative-ai/pricing
+verified_on: 2026-11-29
+needs_verification: false

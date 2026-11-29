@@ -1,0 +1,40 @@
+id: adobe-generative-credit
+name: Generative credit (Adobe)
+vendor: adobe
+track: ai
+family: ai-consumption
+generic_equivalent: credit
+definition: Adobe’s allocation unit for generative AI features in Creative Cloud, Firefly and Express plans.
+what_is_counted: Credits consumed by generative actions; since 2025, standard image and vector
+  features are unlimited on some plans and credits apply to premium video, audio and image
+  generation.
+counting_rules:
+  - rule: Paid Creative Cloud, Firefly and Express plans include a monthly allocation of generative
+      credits; free plans receive a smaller monthly allocation.
+    source: https://blog.adobe.com/en/publish/2023/09/13/ai-creative-cloud-release-pricing-update
+  - rule: Creative Cloud Pro includes 4,000 monthly generative credits for premium video, audio and
+      image generation, with unlimited standard image and vector features.
+    source: https://blog.adobe.com/en/publish/2025/07/01/creative-cloud-pro-brings-new-tools-and-creative-controls-1
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - "Assuming all generative features are unlimited: premium video and audio generation draws on a
+    monthly credit allocation."
+optimization_levers: []
+related_metrics:
+  - credit
+  - adobe-named-user
+history:
+  - change: 2023-09-13-adobe-generative-credits
+sources:
+  - https://blog.adobe.com/en/publish/2023/09/13/ai-creative-cloud-release-pricing-update
+  - https://blog.adobe.com/en/publish/2025/07/01/creative-cloud-pro-brings-new-tools-and-creative-controls-1
+  - https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe
+verified_on: 2026-11-29
+needs_verification: false

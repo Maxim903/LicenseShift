@@ -1,0 +1,31 @@
+id: salesforce-user-license
+name: User licence (Salesforce editions)
+vendor: salesforce
+track: software
+family: user
+generic_equivalent: named-user
+definition: Per-user, per-month subscription to a Salesforce cloud edition (Starter, Pro,
+  Enterprise, Unlimited…), billed annually.
+what_is_counted: Each user licence assigned in the org.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Mixing editions within one org is constrained; check upgrade rules before adding users.
+optimization_levers:
+  - Reclaim licences of inactive users before renewal.
+related_metrics:
+  - named-user
+  - salesforce-agentforce-user
+history: []
+sources:
+  - https://www.salesforce.com/sales/pricing/
+  - https://www.salesforce.com/news/stories/pricing-update-2025/
+verified_on: 2026-11-29
+needs_verification: false

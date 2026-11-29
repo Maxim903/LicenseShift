@@ -1,0 +1,7 @@
+id: aws
+name: Amazon Web Services
+website: https://aws.amazon.com
+tracks:
+  - ai
+summary: Prices foundation models on Amazon Bedrock per million input and output tokens on demand,
+  with discounted batch inference and Provisioned Throughput billed per model unit per hour.

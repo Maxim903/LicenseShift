@@ -1,0 +1,21 @@
+id: sap-business-suite-7
+vendor: sap
+name: SAP Business Suite 7 (SAP ERP 6.0, on-premise)
+track: software
+category: erp
+licensing_models:
+  - perpetual
+  - per-user
+metrics:
+  - metric: named-user
+    role: primary
+list_prices: []
+key_terms:
+  - Mainstream maintenance through 2027-12-31, optional extended maintenance through 2030-12-31.
+buyer_risks:
+  - After 2030, systems move to customer-specific maintenance with further restrictions for
+    third-party databases and Java.
+sources:
+  - https://news.sap.com/?p=247604
+verified_on: 2026-11-29
+needs_verification: false

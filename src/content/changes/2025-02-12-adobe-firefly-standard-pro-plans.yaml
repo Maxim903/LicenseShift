@@ -1,0 +1,19 @@
+id: 2025-02-12-adobe-firefly-standard-pro-plans
+title: Adobe launches Firefly Standard and Firefly Pro plans with video and audio credits
+vendor: adobe
+offers:
+  - adobe-firefly
+track: ai
+type: new-offer
+severity: low
+announced_on: 2025-02-12
+effective_on: 2025-02-12
+summary: Adobe launched Firefly Standard (2,000 video/audio credits per month, from $9.99) and
+  Firefly Pro (7,000 credits, from $29.99), with unlimited access to Firefly imaging and vector
+  features.
+buyer_impact: Video and audio generation is capped by monthly credits per plan. Size plans on
+  expected video volume rather than on user count alone.
+sources:
+  - https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe
+verified_on: 2026-11-29
+needs_verification: false

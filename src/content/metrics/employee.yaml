@@ -1,0 +1,31 @@
+id: employee
+name: Employee / FTE
+vendor: null
+track: software
+family: organization
+generic_equivalent: null
+definition: An organisation-wide metric based on headcount, whether or not each person uses the software.
+what_is_counted: All employees as defined in the contract, often including part-time and temporary
+  staff and sometimes contractors, consultants and agents.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Software agents are not employees; the count follows the vendor’s headcount definition.
+measurement: null
+audit_risks:
+  - Headcount growth, acquisitions and broad definitions that include contractors.
+common_pitfalls:
+  - "Assuming only users of the software count: the whole headcount drives the price."
+optimization_levers:
+  - Check whether the definition includes contractors and subsidiaries, and model the price at the
+    next headcount band.
+related_metrics:
+  - named-user
+history: []
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+verified_on: 2026-11-29
+needs_verification: false

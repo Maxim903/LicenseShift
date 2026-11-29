@@ -5,22 +5,38 @@ simulator: ai
 currency: USD
 parameters:
   - key: price_per_user_month
-    label: Microsoft 365 Copilot, price per user per month
-    value: null
+    label: Microsoft 365 Copilot, per user per month (annual, paid yearly)
+    value: 30
     unit: USD per user per month
-    as_of: null
-    source: null
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/microsoft-365/copilot/enterprise
     metric: microsoft-per-user-subscription
     editable: true
-    note: Not yet verified against the vendor's pricing page. Enter the price from your own quote.
-  - key: copilot_credit_price
-    label: Copilot Credit, price per credit (pay-as-you-go)
-    value: null
+  - key: price_per_user_month_monthly_billing
+    label: Microsoft 365 Copilot, per user per month (annual, paid monthly)
+    value: 31.5
+    unit: USD per user per month
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/microsoft-365/copilot/enterprise
+    metric: microsoft-per-user-subscription
+    editable: true
+  - key: credit_price_payg
+    label: Copilot Credit, pay-as-you-go price
+    value: 0.01
     unit: USD per credit
+    as_of: 2026-11-29
+    source: https://azure.microsoft.com/en-us/pricing/details/copilot-studio/
+    metric: microsoft-copilot-credit
+    editable: true
+  - key: credits_per_advanced_task
+    label: Copilot Credits consumed per advanced AI task
+    value: null
+    unit: credits per task
     as_of: null
     source: null
     metric: microsoft-copilot-credit
     editable: true
-    note: Not yet verified against the vendor's pricing page. Enter the price from your own quote.
-needs_verification: true
+    note: Rates depend on the feature and model; use Microsoft’s estimator or your own consumption
+      reports.
 verified_on: 2026-11-29
+needs_verification: false

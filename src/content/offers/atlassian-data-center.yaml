@@ -1,0 +1,22 @@
+id: atlassian-data-center
+vendor: atlassian
+name: Atlassian Data Center (Jira, Confluence and others)
+track: software
+category: other
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: named-user
+    role: primary
+list_prices: []
+key_terms:
+  - New customers cannot buy Data Center after 2026-03-30; existing customers can buy and expand
+    until 2028-03-30; end of life on 2029-03-28.
+buyer_risks:
+  - After end of life, Data Center products and Marketplace apps become read-only.
+sources:
+  - https://www.atlassian.com/licensing/data-center-end-of-life
+  - https://www.atlassian.com/blog/announcements/atlassian-ascend
+verified_on: 2026-11-29
+needs_verification: false

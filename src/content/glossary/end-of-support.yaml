@@ -1,0 +1,18 @@
+id: end-of-support
+term: End of support
+vendor: null
+track: software
+definition: The date after which a vendor stops providing security updates and technical support for
+  a product version, sometimes with a paid extended programme.
+why_it_matters: Running unsupported software is a security and compliance risk. Extended programmes
+  such as Windows 10 ESU are priced to encourage migration.
+related_metrics:
+  - microsoft-per-device-esu
+related_terms:
+  - extended-maintenance
+  - end-of-sale
+sources:
+  - https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education
+  - https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates
+verified_on: 2026-11-29
+needs_verification: false

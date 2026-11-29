@@ -6,21 +6,43 @@ currency: USD
 parameters:
   - key: flex_credit_price_per_100k
     label: Flex Credits, price per 100,000 credits
-    value: null
+    value: 500
     unit: USD per 100k credits
-    as_of: null
-    source: null
+    as_of: 2026-11-29
+    source: https://www.salesforce.com/agentforce/pricing/
     metric: salesforce-flex-credit
     editable: true
-    note: Not yet verified against the vendor's pricing page. Enter the price from your own quote.
-  - key: credits_per_action
-    label: Flex Credits consumed per action
-    value: null
-    unit: credits per action
-    as_of: null
-    source: null
+  - key: price_per_action
+    label: Price per agent action (Flex Credits)
+    value: 0.1
+    unit: USD per action
+    as_of: 2026-11-29
+    source: https://www.salesforce.com/agentforce/pricing/
     metric: salesforce-flex-credit
     editable: true
-    note: Not yet verified against the vendor's documentation. Enter the rate from your own contract.
-needs_verification: true
+  - key: price_per_conversation
+    label: Price per conversation
+    value: 2
+    unit: USD per conversation
+    as_of: 2026-11-29
+    source: https://www.salesforce.com/agentforce/pricing/
+    metric: salesforce-conversation
+    editable: true
+  - key: agentforce_user_license_per_month
+    label: Agentforce User License, per user per month
+    value: 5
+    unit: USD per user per month
+    as_of: 2026-11-29
+    source: https://www.salesforce.com/agentforce/pricing/
+    metric: salesforce-agentforce-user
+    editable: true
+  - key: agentforce_add_on_per_month
+    label: Agentforce add-on, per user per month (starting price)
+    value: 125
+    unit: USD per user per month
+    as_of: 2025-06-17
+    source: https://www.salesforce.com/news/stories/pricing-update-2025/
+    metric: salesforce-agentforce-user
+    editable: true
 verified_on: 2026-11-29
+needs_verification: false

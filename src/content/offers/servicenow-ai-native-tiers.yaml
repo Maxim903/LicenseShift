@@ -1,0 +1,28 @@
+id: servicenow-ai-native-tiers
+vendor: servicenow
+name: ServiceNow AI-native tiers (Foundation, Advanced, Prime)
+track: ai
+category: itsm
+licensing_models:
+  - per-user
+  - consumption
+  - hybrid
+metrics:
+  - metric: servicenow-assist
+    role: consumption
+list_prices:
+  - label: Assists, price and pool size per tier
+    metric: servicenow-assist
+    amount: null
+    note: ServiceNow does not publish assist values, pool sizes or overage rates.
+key_terms:
+  - Three tiers (Foundation, Advanced, Prime) replace five legacy tiers; Now Assist is bundled into
+    every tier.
+  - AI usage is counted in assists from a tenant-level pool.
+buyer_risks:
+  - Assist values per action and overage rates are not public; ask for them in writing before
+    renewal.
+sources:
+  - https://www.servicenow.com/community/upgrades-and-patching-forum/servicenow-ai-native-licensing-in-2026-a-practical-guide-to/m-p/3565858
+verified_on: 2026-11-29
+needs_verification: false

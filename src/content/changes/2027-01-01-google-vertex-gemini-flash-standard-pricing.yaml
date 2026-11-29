@@ -1,0 +1,19 @@
+id: 2027-01-01-google-vertex-gemini-flash-standard-pricing
+title: Introductory Vertex AI pricing for Gemini 3.8 and 3.7 Flash ends; standard pricing applies
+vendor: google
+offers:
+  - google-vertex-ai
+track: ai
+type: price-increase
+severity: low
+announced_on: null
+effective_on: 2027-01-01
+summary: Gemini 3.8 Flash, Gemini 3.7 Flash and CodeMender on these models are offered at an
+  introductory $0.75 input and $3.75 output per million tokens through December 31, 2026. From
+  January 1, 2027, standard pricing of $1.50 and $7.50 per million tokens applies.
+buyer_impact: Token costs for these models double from 2027. Re-run cost estimates with standard
+  prices and consider batch or smaller models for high-volume workloads.
+sources:
+  - https://cloud.google.com/vertex-ai/generative-ai/pricing
+verified_on: 2026-11-29
+needs_verification: false

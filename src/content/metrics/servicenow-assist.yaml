@@ -1,0 +1,35 @@
+id: servicenow-assist
+name: Assist (Now Assist)
+vendor: servicenow
+track: ai
+family: ai-consumption
+generic_equivalent: credit
+definition: "ServiceNow’s consumption unit for Now Assist: assists are consumed when an AI skill
+  runs, at different rates depending on the skill."
+what_is_counted: Assists consumed by each skill execution, from summaries to multi-step agentic
+  workflows, from a pool allocated at tenant level.
+counting_rules:
+  - rule: The assist pool is allocated at the tenant level, not per user; consumption is visible in
+      Subscription Management.
+    source: https://www.servicenow.com/community/upgrades-and-patching-forum/servicenow-ai-native-licensing-in-2026-a-practical-guide-to/m-p/3565858
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Background automation (virtual agent fallback, automatic summaries, custom skills,
+  sub-production instances) consumes from the same pool as user prompts.
+measurement: Subscription Management application (account, instance and skill-level views).
+audit_risks: []
+common_pitfalls:
+  - Testing and scheduled jobs in cloned instances drawing from the production pool.
+optimization_levers:
+  - Set quotas per team in AI Control Tower and baseline consumption by skill before renewal.
+related_metrics:
+  - credit
+history:
+  - change: 2026-04-09-servicenow-ai-native-tiers
+sources:
+  - https://www.servicenow.com/community/upgrades-and-patching-forum/servicenow-ai-native-licensing-in-2026-a-practical-guide-to/m-p/3565858
+verified_on: 2026-11-29
+needs_verification: false

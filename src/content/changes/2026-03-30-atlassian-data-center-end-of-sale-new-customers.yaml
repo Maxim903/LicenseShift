@@ -1,0 +1,19 @@
+id: 2026-03-30-atlassian-data-center-end-of-sale-new-customers
+title: Atlassian Data Center no longer sold to new customers
+vendor: atlassian
+offers:
+  - atlassian-data-center
+track: software
+type: end-of-sale
+severity: medium
+announced_on: 2025-09-08
+effective_on: 2026-03-30
+summary: From March 30, 2026, new customers can no longer buy Data Center subscriptions or Data
+  Center Marketplace apps.
+buyer_impact: Organisations that are not yet Data Center customers must choose Atlassian Cloud or
+  another product.
+sources:
+  - https://www.atlassian.com/blog/announcements/atlassian-ascend
+  - https://www.atlassian.com/licensing/data-center-end-of-life
+verified_on: 2026-11-29
+needs_verification: false

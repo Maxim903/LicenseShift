@@ -1,0 +1,29 @@
+id: windows-10-esu
+vendor: microsoft
+name: Windows 10 Extended Security Updates
+track: software
+category: other
+licensing_models:
+  - per-device
+  - subscription
+metrics:
+  - metric: microsoft-per-device-esu
+    role: primary
+list_prices:
+  - label: Per device, year one (volume licensing)
+    metric: microsoft-per-device-esu
+    amount: 61
+    currency: USD
+    as_of: 2026-11-29
+    source: https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates
+    note: Price doubles each consecutive year, for up to three years.
+key_terms:
+  - Security updates only, for Windows 10 version 22H2 devices, up to three years after end of
+    support.
+buyer_risks:
+  - Year three costs four times year one.
+sources:
+  - https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates
+  - https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education
+verified_on: 2026-11-29
+needs_verification: false

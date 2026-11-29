@@ -1,0 +1,31 @@
+id: 2026-09-25-microsoft-copilot-everyday-advanced-ai
+title: Microsoft splits Copilot pricing into everyday AI (per user) and advanced AI (Copilot Credits)
+vendor: microsoft
+offers:
+  - microsoft-365-copilot
+  - microsoft-365-copilot-business
+track: ai
+type: billing-model-change
+severity: high
+announced_on: 2026-09-25
+effective_on: 2026-09-25
+metric_change:
+  from:
+    - microsoft-per-user-subscription
+  to:
+    - microsoft-per-user-subscription
+    - microsoft-copilot-credit
+summary: Microsoft announced that everyday AI stays covered by the Copilot per-user subscription,
+  with fair-use limits, while advanced AI (Cowork, Code, Autopilot, advanced SharePoint experiences
+  and frontier models) runs on usage-based billing in Copilot Credits. Usage-based billing begins
+  rolling out in Q4 2026 and, for enterprise customers, stays off until an admin creates a spending
+  policy.
+buyer_impact: Part of future Copilot spend becomes variable. Before enabling usage-based billing,
+  define spending policies by group, decide what users see when they reach a limit, and ask for
+  consumption reports by scenario.
+sources:
+  - https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
+  - https://mc.merill.net/message/MC1479276
+  - https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
+verified_on: 2026-11-29
+needs_verification: false

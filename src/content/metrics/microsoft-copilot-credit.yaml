@@ -4,29 +4,52 @@ vendor: microsoft
 track: ai
 family: ai-consumption
 generic_equivalent: credit
-definition: >
-  Microsoft's consumption unit for Copilot agents and advanced AI features,
-  available prepaid or pay-as-you-go.
-what_is_counted: >
-  Credits consumed by agent runs and by AI features billed on consumption.
-counting_rules: []
+definition: "Microsoft’s common consumption currency for eligible AI services billed on usage:
+  Copilot Studio agents, advanced Copilot experiences (such as Cowork) and other eligible services."
+what_is_counted: Credits consumed by agent runs, advanced AI features and frontier models billed
+  under usage-based billing, at rates published per feature.
+counting_rules:
+  - rule: Credits can be bought pay-as-you-go, through a Copilot Credit Pre-purchase Plan (P3) or as
+      prepaid capacity packs.
+    source: https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
+  - rule: Since 2025-09-01, Copilot Studio agents are billed in Copilot Credits instead of messages,
+      with no change in pack quantities or pay-as-you-go rate.
+    source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+  - rule: For enterprise customers, usage-based billing stays off until an admin creates a spending
+      policy.
+    source: https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
 minimums: []
 factors: []
 pack_sizes: []
 virtualization_rules: null
 multiplexing_indirect_access: null
-ai_and_agents: null
-measurement: >
-  Consumption reports in the Microsoft admin centers.
-expiry: null
-fungibility: null
-audit_risks: []
-common_pitfalls: []
-optimization_levers: []
-related_metrics: [credit, microsoft-per-user-subscription]
+ai_and_agents: Agents built with Copilot Studio and advanced Copilot experiences consume Copilot
+  Credits per action or per run, independently of the number of human users.
+measurement: Cost management in the Microsoft 365 admin center and the Power Platform admin center
+  (consumption by policy, user and agent).
+expiry: Copilot Studio enforces prepaid capacity monthly; unused prepaid Copilot Credits do not
+  carry over to the next month.
+fungibility: Microsoft presents Copilot Credits as a common currency across eligible services; which
+  services accept them depends on the billing method.
+audit_risks:
+  - Agents left running after a pilot keep consuming credits.
+common_pitfalls:
+  - "Buying prepaid packs sized on peak usage: unused monthly capacity is lost."
+optimization_levers:
+  - Set spending limits per group and per agent, and review consumption by scenario before
+    committing to a pre-purchase plan.
+related_metrics:
+  - credit
+  - microsoft-per-user-subscription
+  - microsoft-copilot-studio-message
 history:
-  - change: 2026-12-01-microsoft-copilot-payg-default
+  - change: 2025-09-01-microsoft-copilot-studio-credits
+  - change: 2026-09-25-microsoft-copilot-everyday-advanced-ai
 sources:
+  - https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
+  - https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
   - https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+  - https://azure.microsoft.com/en-us/pricing/details/copilot-studio/
+  - https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
 verified_on: 2026-11-29
-needs_verification: true
+needs_verification: false

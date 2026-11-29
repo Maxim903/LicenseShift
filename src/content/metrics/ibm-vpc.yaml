@@ -1,0 +1,34 @@
+id: ibm-vpc
+name: Virtual Processor Core (VPC)
+vendor: ibm
+track: software
+family: capacity
+generic_equivalent: vcpu
+definition: IBM’s metric based on the virtual cores available to the program, or physical cores for
+  programs on physical servers.
+what_is_counted: Virtual processor cores available to the program on virtual servers, or physical
+  cores on physical servers.
+counting_rules:
+  - rule: Since May 10, 2022, VPC licences using sub-capacity must deploy ILMT or another approved
+      validated tool; manual counting is no longer permitted.
+    source: https://www.ibm.com/software/passportadvantage/subcaplicensing.html
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: IBM License Metric Tool or approved validated tools.
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics:
+  - ibm-pvu
+  - vcpu
+history:
+  - change: 2022-05-10-ibm-vpc-ilmt-required
+sources:
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+  - https://www.ibm.com/software/passportadvantage/subcaplicensing.html
+verified_on: 2026-11-29
+needs_verification: false

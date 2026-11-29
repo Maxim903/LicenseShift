@@ -1,0 +1,56 @@
+id: microsoft-sql-per-core
+name: Per core (SQL Server)
+vendor: microsoft
+track: software
+family: capacity
+generic_equivalent: core
+definition: SQL Server Enterprise and Standard per-core licensing, by physical core of the server or
+  by virtual core of each virtual machine or container.
+what_is_counted: Physical cores of the server (subject to a minimum per processor) or virtual cores
+  of each virtual operating system environment (subject to a minimum per VM).
+counting_rules:
+  - rule: Customers choose between licensing by physical core on a server and licensing by individual
+      virtual operating system environment.
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+  - rule: A container is treated as a virtual operating system environment.
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+  - rule: If a virtual core is mapped to more than one hardware thread, a licence is needed for each
+      hardware thread.
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+minimums:
+  - rule: Minimum core licences per physical processor when licensing physical cores.
+    value: 4
+    unit: core licences
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+  - rule: Minimum core licences per virtual operating system environment.
+    value: 4
+    unit: core licences
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+factors: []
+pack_sizes:
+  - rule: SQL Server core licences are sold in 2-packs.
+    value: 2
+    unit: cores
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+virtualization_rules: Enterprise edition licensed on all physical cores allows running instances in
+  as many OSEs as licences assigned; other editions licensed by physical core run only in the
+  physical OSE. Each VM or container can otherwise be licensed by its virtual cores, with a minimum
+  of four.
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - "Licensing a small VM for its two vCPUs: the minimum per VM is four core licences."
+optimization_levers:
+  - Consolidate small SQL Server VMs or license the host when VM density is high (Enterprise).
+related_metrics:
+  - core
+  - microsoft-per-core-windows-server
+  - microsoft-server-cal
+history: []
+sources:
+  - https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+  - https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing
+verified_on: 2026-11-29
+needs_verification: false

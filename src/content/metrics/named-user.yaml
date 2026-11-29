@@ -1,0 +1,37 @@
+id: named-user
+name: Named user
+vendor: null
+track: both
+family: user
+generic_equivalent: null
+definition: A licence assigned to an identified person, who may use the software whether or not they
+  are active at a given time.
+what_is_counted: Every individual authorised to use the software. Some vendors also count non-human
+  devices or accounts that can access it.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: When a portal, web server or other multiplexing layer sits in front of
+  the software, some vendors count the users at the front end rather than the technical accounts
+  behind it (Oracle Named User Plus is an example).
+ai_and_agents: "Vendors differ: some count bots, service accounts or devices that can access the
+  software as users. Check the definition before connecting agents."
+measurement: null
+audit_risks:
+  - Dormant accounts, generic and service accounts, and users reached through an intermediate system.
+common_pitfalls:
+  - "Assuming only active users need a licence: authorisation, not activity, usually defines the
+    count."
+optimization_levers:
+  - Remove access rights for people who no longer need the software, not only their activity.
+related_metrics:
+  - concurrent-user
+  - device
+history: []
+sources:
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+verified_on: 2026-11-29
+needs_verification: false

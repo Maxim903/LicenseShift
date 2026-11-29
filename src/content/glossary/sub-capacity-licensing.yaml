@@ -1,0 +1,17 @@
+id: sub-capacity-licensing
+term: Sub-capacity licensing
+vendor: ibm
+track: software
+definition: Licensing an eligible product for less than the full capacity of the server or cluster,
+  by counting only the cores made available to the product in eligible virtualised environments.
+why_it_matters: It can greatly reduce licence needs, but IBM requires the IBM License Metric Tool or
+  another approved tool. Without compliant reports, full capacity applies.
+related_metrics:
+  - ibm-pvu
+  - ibm-vpc
+related_terms:
+  - full-capacity-licensing
+sources:
+  - https://www.ibm.com/software/passportadvantage/subcaplicensing.html
+verified_on: 2026-11-29
+needs_verification: false

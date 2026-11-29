@@ -1,0 +1,27 @@
+id: sap-business-ai
+vendor: sap
+name: SAP Business AI (Premium AI)
+track: ai
+category: ai-platform
+licensing_models:
+  - credits
+  - consumption
+metrics:
+  - metric: sap-ai-unit
+    role: consumption
+list_prices:
+  - label: AI Unit block
+    metric: sap-ai-unit
+    amount: null
+    note: No public price per AI Unit found at the last verification.
+key_terms:
+  - Base AI is included in SAP cloud subscriptions; Premium AI and agents are priced on AI Units
+    consumed per action.
+  - AI Units are bought annually in blocks of 100 and expire after 12 months if unused.
+buyer_risks:
+  - Consumption rates per capability determine the real cost; ask for them before sizing a block.
+sources:
+  - https://www.sap.com/products/artificial-intelligence/pricing.html
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+verified_on: 2026-11-29
+needs_verification: false

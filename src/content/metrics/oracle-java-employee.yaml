@@ -1,0 +1,37 @@
+id: oracle-java-employee
+name: Employee for Java SE Universal Subscription
+vendor: oracle
+track: software
+family: organization
+generic_equivalent: employee
+definition: "Oracle’s metric for the Java SE Universal Subscription: the total employee count of the
+  organisation, priced by volume band."
+what_is_counted: All full-time, part-time and temporary employees, plus agents, contractors and
+  consultants, as illustrated in Oracle’s price list examples.
+counting_rules:
+  - rule: Price depends on the total employee count band; Oracle’s examples count agents, contractors
+      and consultants in addition to employees.
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+  - rule: The minimum subscription term is one year.
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Not affected by software agents; the count follows headcount.
+measurement: null
+audit_risks:
+  - Every employee counts, even if only a few use Java.
+common_pitfalls:
+  - Licensing only Java users or installations, as under older Java SE metrics.
+optimization_levers:
+  - Check whether Oracle Java is required at all or whether other Java distributions fit; model the
+    price at the next band.
+related_metrics:
+  - employee
+history: []
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+verified_on: 2026-11-29
+needs_verification: false

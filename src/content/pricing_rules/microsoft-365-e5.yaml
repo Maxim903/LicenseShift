@@ -1,0 +1,16 @@
+id: microsoft-365-e5
+offer: microsoft-365-e5
+track: software
+simulator: software
+currency: USD
+parameters:
+  - key: price_per_user_month
+    label: Microsoft 365 E5 list price from 2026-07-01
+    value: 60
+    unit: USD per user per month
+    as_of: 2026-07-01
+    source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+    metric: microsoft-per-user-subscription
+    editable: true
+verified_on: 2026-11-29
+needs_verification: false

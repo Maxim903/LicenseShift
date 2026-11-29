@@ -11,7 +11,7 @@ LicenseShift is a free, public, static website that tracks how major vendors lic
 
 Trackers say **what changes**; simulators say **what it costs**. Both rely on the same sourced data.
 
-> Status: early development (phase 2 — pages; simulators and verified data to come). Example entries are marked `needs_verification: true` until verified.
+> Status: early development (phase 3 — verified seed data; simulators to come). Example entries are marked `needs_verification: true` until verified.
 
 ## Principles
 
@@ -45,7 +45,7 @@ npm run dev
 | `npm run validate` | Validate all data (schemas and references) |
 | `STRICT=1 npm run build` | Build that rejects unverified entries (used in CI on `main`) |
 | `npm run new:change` | Create a change file from the template |
-| `npm run check:links` | Report dead source URLs |
+| `npm run check:links` | Report dead source URLs (behind an HTTPS proxy: `NODE_USE_ENV_PROXY=1 npm run check:links`) |
 | `npm test` | Run the unit tests (data validation, simulator engine) |
 | `npm run typecheck` | TypeScript type check |
 

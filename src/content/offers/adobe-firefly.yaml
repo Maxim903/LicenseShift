@@ -1,0 +1,38 @@
+id: adobe-firefly
+vendor: adobe
+name: Adobe Firefly plans
+track: ai
+category: creative
+licensing_models:
+  - per-user
+  - credits
+  - subscription
+metrics:
+  - metric: adobe-named-user
+    role: primary
+  - metric: adobe-generative-credit
+    role: consumption
+list_prices:
+  - label: Firefly Standard, per month (starting price at launch)
+    metric: adobe-named-user
+    amount: 9.99
+    currency: USD
+    as_of: 2025-02-12
+    source: https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe
+    note: Includes 2,000 video/audio credits per month.
+  - label: Firefly Pro, per month (starting price at launch)
+    metric: adobe-named-user
+    amount: 29.99
+    currency: USD
+    as_of: 2025-02-12
+    source: https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe
+    note: Includes 7,000 video/audio credits per month.
+key_terms:
+  - Unlimited imaging and vector features; tiered credits for video and audio generation.
+buyer_risks:
+  - Credit allocations and promotions have changed several times since launch; check the current
+    plan page.
+sources:
+  - https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe
+verified_on: 2026-11-29
+needs_verification: false

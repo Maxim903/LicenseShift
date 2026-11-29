@@ -1,0 +1,32 @@
+id: azure-openai-ptu
+name: Provisioned Throughput Unit (PTU)
+vendor: microsoft
+track: ai
+family: ai-consumption
+generic_equivalent: null
+definition: Reserved model processing capacity for Azure OpenAI, billed per unit of throughput
+  rather than per token, with monthly and annual reservations.
+what_is_counted: The number of PTUs allocated to a deployment, whatever the actual token volume.
+counting_rules:
+  - rule: Provisioned deployments allocate throughput with predictable cost; monthly and annual
+      reservations reduce the price.
+    source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Suited to steady, high-volume agent workloads; unused capacity is paid for anyway.
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Reserving capacity for peak load that is rarely reached.
+optimization_levers:
+  - Combine provisioned capacity for the baseline with pay-as-you-go tokens for peaks.
+related_metrics:
+  - azure-openai-token
+history: []
+sources:
+  - https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+verified_on: 2026-11-29
+needs_verification: false

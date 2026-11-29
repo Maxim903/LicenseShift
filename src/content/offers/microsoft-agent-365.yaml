@@ -1,0 +1,27 @@
+id: microsoft-agent-365
+vendor: microsoft
+name: Microsoft Agent 365
+track: ai
+category: ai-platform
+licensing_models:
+  - per-user
+metrics:
+  - metric: microsoft-per-user-subscription
+    role: primary
+list_prices:
+  - label: Per user / month (standalone)
+    metric: microsoft-per-user-subscription
+    amount: 15
+    currency: USD
+    as_of: 2026-05-01
+    source: https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295
+key_terms:
+  - Control plane to govern, observe and secure AI agents; included in Microsoft 365 E7 or sold
+    standalone.
+buyer_risks:
+  - "Licensed per user while the governed objects are agents: check how agent counts relate to the
+    licensed users."
+sources:
+  - https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295
+verified_on: 2026-11-29
+needs_verification: false

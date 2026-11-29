@@ -1,0 +1,18 @@
+id: tenant-level-pool
+term: Tenant-level pool
+vendor: null
+track: ai
+definition: A quantity of AI consumption units shared by the whole tenant or organisation rather
+  than allocated per user, as with ServiceNow assists.
+why_it_matters: Background automation, custom skills and test instances draw from the same pool as
+  users. Set quotas per team to avoid one workflow consuming the whole pool.
+related_metrics:
+  - servicenow-assist
+  - sap-ai-unit
+related_terms:
+  - spending-limit
+sources:
+  - https://www.servicenow.com/community/upgrades-and-patching-forum/servicenow-ai-native-licensing-in-2026-a-practical-guide-to/m-p/3565858
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+verified_on: 2026-11-29
+needs_verification: false

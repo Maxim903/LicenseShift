@@ -1,0 +1,38 @@
+id: core
+name: Core
+vendor: null
+track: software
+family: capacity
+generic_equivalent: null
+definition: A capacity metric counting processor cores, usually with minimums per processor and per
+  server, and sold in packs of cores.
+what_is_counted: Physical cores of the licensed server, or virtual cores of a virtual machine when
+  the vendor allows licensing per virtual machine.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: "Vendors usually offer two options: license all physical cores of the host,
+  sometimes with unlimited virtualisation rights, or license each virtual machine by its virtual
+  cores, often with a minimum per machine."
+multiplexing_indirect_access: null
+ai_and_agents: "Not user-based: agents do not change the core count, although heavier load may
+  require more cores."
+measurement: null
+audit_risks:
+  - Hosts added to a cluster without licences, and cores counted by inventory tools that the
+    contract does not exclude.
+common_pitfalls:
+  - Forgetting per-processor or per-server minimums, which make small servers cost more than their
+    core count suggests.
+optimization_levers:
+  - Compare licensing the whole host with licensing each virtual machine.
+related_metrics:
+  - processor
+  - vcpu
+history: []
+sources:
+  - https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+  - https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+verified_on: 2026-11-29
+needs_verification: false

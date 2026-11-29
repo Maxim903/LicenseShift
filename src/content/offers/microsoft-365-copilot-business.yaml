@@ -1,0 +1,32 @@
+id: microsoft-365-copilot-business
+vendor: microsoft
+name: Microsoft 365 Copilot Business
+track: ai
+category: ai-assistant
+licensing_models:
+  - per-user
+  - consumption
+metrics:
+  - metric: microsoft-per-user-subscription
+    role: primary
+  - metric: microsoft-copilot-credit
+    role: consumption
+list_prices:
+  - label: Per user / month, annual subscription paid yearly (list price)
+    metric: microsoft-per-user-subscription
+    amount: 21
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/microsoft-365-copilot/pricing
+    note: Promotional price of $18 shown for 2026-07-01 to 2026-12-31, first year only.
+key_terms:
+  - Offer for small and medium businesses; usage-based billing applies to select advanced AI
+    features.
+  - From 2026-12-01, new purchases move to offers that do not require a qualifying base subscription.
+buyer_risks:
+  - Promotional first-year prices revert to list price at renewal.
+sources:
+  - https://www.microsoft.com/en-us/microsoft-365-copilot/pricing
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2026-october
+verified_on: 2026-11-29
+needs_verification: false

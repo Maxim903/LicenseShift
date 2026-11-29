@@ -1,0 +1,37 @@
+id: google-vertex-token
+name: Input / output tokens (Vertex AI)
+vendor: google
+track: ai
+family: ai-consumption
+generic_equivalent: token
+definition: Pricing of Gemini and other models on Vertex AI per million input and output tokens, by
+  model and service tier (Standard, Priority, Batch).
+what_is_counted: Input tokens sent to the model and output tokens generated, including reasoning tokens.
+counting_rules:
+  - rule: Only requests that return a 200 response code are charged.
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  - rule: When the input context exceeds 200,000 tokens, all input and output tokens are charged at
+      long-context rates.
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  - rule: Function declarations are included in the input token count.
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Agents re-send context at each step; long contexts can switch the whole request to
+  long-context rates.
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Budgeting on introductory model prices that end on a set date.
+optimization_levers: []
+related_metrics:
+  - token
+history:
+  - change: 2027-01-01-google-vertex-gemini-flash-standard-pricing
+sources:
+  - https://cloud.google.com/vertex-ai/generative-ai/pricing
+verified_on: 2026-11-29
+needs_verification: false

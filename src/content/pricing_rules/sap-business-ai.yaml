@@ -1,0 +1,43 @@
+id: sap-business-ai
+offer: sap-business-ai
+track: ai
+simulator: ai
+currency: USD
+parameters:
+  - key: ai_unit_block_size
+    label: AI Units per purchase block
+    value: 100
+    unit: AI Units
+    as_of: 2026-11-29
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+    metric: sap-ai-unit
+    editable: true
+  - key: ai_unit_expiry_months
+    label: Validity of purchased AI Units
+    value: 12
+    unit: months
+    as_of: 2026-11-29
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+    metric: sap-ai-unit
+    editable: true
+  - key: price_per_ai_unit
+    label: Price per AI Unit
+    value: null
+    unit: USD per AI Unit
+    as_of: null
+    source: null
+    metric: sap-ai-unit
+    editable: true
+    note: Not publicly disclosed. Enter the price from your SAP quote.
+  - key: ai_units_per_action
+    label: AI Units consumed per action
+    value: null
+    unit: AI Units per action
+    as_of: null
+    source: null
+    metric: sap-ai-unit
+    editable: true
+    note: Each capability has its own consumption metric; enter the rate from SAP documentation for the
+      capability you use.
+verified_on: 2026-11-29
+needs_verification: false

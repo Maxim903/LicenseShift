@@ -1,0 +1,18 @@
+id: 2026-01-21-microsoft-sql-server-2022-end-of-sale-csp
+title: SQL Server 2022 reaches end of sale in CSP
+vendor: microsoft
+offers:
+  - sql-server-2022
+track: software
+type: end-of-sale
+severity: low
+announced_on: null
+effective_on: 2026-01-21
+summary: SQL Server 2022 reached end of sale in the Cloud Solution Provider program on January 21,
+  2026; it could be purchased until January 20, 2026, alongside SQL Server 2025.
+buyer_impact: New CSP purchases move to SQL Server 2025. Check down-edition rights and support dates
+  if you need to keep running 2022.
+sources:
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2025-december
+verified_on: 2026-11-29
+needs_verification: false

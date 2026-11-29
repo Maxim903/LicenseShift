@@ -1,0 +1,29 @@
+id: adobe-named-user
+name: Named user (Creative Cloud)
+vendor: adobe
+track: software
+family: user
+generic_equivalent: named-user
+definition: Per-user subscription to a Creative Cloud plan (single app or all apps), billed monthly
+  or annually.
+what_is_counted: Each subscribed user.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics:
+  - named-user
+  - adobe-generative-credit
+history: []
+sources:
+  - https://blog.adobe.com/en/publish/2023/09/13/ai-creative-cloud-release-pricing-update
+  - https://blog.adobe.com/en/publish/2025/07/01/creative-cloud-pro-brings-new-tools-and-creative-controls-1
+verified_on: 2026-11-29
+needs_verification: false

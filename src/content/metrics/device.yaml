@@ -1,0 +1,33 @@
+id: device
+name: Device
+vendor: null
+track: software
+family: device
+generic_equivalent: null
+definition: A licence attached to a device (PC, terminal, scanner, phone) rather than to a person,
+  allowing any user of that device to use or access the software.
+what_is_counted: Each device that runs or accesses the software, depending on the product. Microsoft
+  client access licences (CALs) exist per user or per device, for example.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Rarely relevant to agents, except when an agent runs on a dedicated device or virtual machine.
+measurement: null
+audit_risks:
+  - Devices that access a server indirectly, and personal devices used for work.
+common_pitfalls:
+  - Counting only company-owned devices and forgetting shared, kiosk or remote devices that access
+    the server.
+optimization_levers:
+  - Device licences suit shared devices used by several workers (shifts, kiosks); user licences suit
+    people with several devices.
+related_metrics:
+  - named-user
+history: []
+sources:
+  - https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+verified_on: 2026-11-29
+needs_verification: false

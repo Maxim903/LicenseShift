@@ -1,0 +1,18 @@
+id: full-capacity-licensing
+term: Full capacity licensing
+vendor: null
+track: software
+definition: Licensing all activated processor cores of the physical hardware on which a product runs
+  or could run, regardless of the share actually used by the product.
+why_it_matters: It is the default when sub-capacity conditions are not met, and is often the source
+  of large audit findings in virtualised environments.
+related_metrics:
+  - ibm-pvu
+  - core
+  - processor
+related_terms:
+  - sub-capacity-licensing
+sources:
+  - https://www.ibm.com/software/passportadvantage/pvu_licensing_for_customers.html
+verified_on: 2026-11-29
+needs_verification: false

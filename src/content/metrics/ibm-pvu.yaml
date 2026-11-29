@@ -1,0 +1,41 @@
+id: ibm-pvu
+name: Processor Value Unit (PVU)
+vendor: ibm
+track: software
+family: capacity
+generic_equivalent: core
+definition: "IBM’s capacity metric for distributed software: a number of PVUs per core that depends
+  on the processor technology."
+what_is_counted: Activated processor cores made available to or managed by the program, multiplied
+  by the PVU value of the processor (vendor, brand, type, model) in IBM’s PVU table.
+counting_rules:
+  - rule: "Full capacity: PVUs for all activated processor cores in the physical hardware made available
+      to or managed by the program."
+    source: https://www.ibm.com/software/passportadvantage/pvu_licensing_for_customers.html
+  - rule: "Sub-capacity: entitlements for activated cores made available to the program, per the
+      Virtualization Capacity counting rules."
+    source: https://www.ibm.com/software/passportadvantage/subcaplicensing.html
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: Sub-capacity (virtualisation capacity) licensing is possible only with
+  eligible products and virtualisation technologies, and with the IBM License Metric Tool or another
+  approved tool.
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: IBM License Metric Tool (mandatory for PVU sub-capacity) or an approved validated tool.
+audit_risks:
+  - Sub-capacity claimed without ILMT reports, which leads to full-capacity licensing.
+common_pitfalls:
+  - Using an outdated PVU table for new processors.
+optimization_levers: []
+related_metrics:
+  - ibm-vpc
+  - core
+history: []
+sources:
+  - https://www.ibm.com/software/passportadvantage/pvu_licensing_for_customers.html
+  - https://www.ibm.com/software/passportadvantage/subcaplicensing.html
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+verified_on: 2026-11-29
+needs_verification: false

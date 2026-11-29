@@ -1,0 +1,33 @@
+id: microsoft-365-e5
+vendor: microsoft
+name: Microsoft 365 E5
+track: software
+category: productivity-suite
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: microsoft-per-user-subscription
+    role: primary
+list_prices:
+  - label: Per user / month, list price until 2026-06-30 (with Teams)
+    metric: microsoft-per-user-subscription
+    amount: 57
+    currency: USD
+    as_of: 2025-12-04
+    source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+  - label: Per user / month, list price from 2026-07-01 (with Teams)
+    metric: microsoft-per-user-subscription
+    amount: 60
+    currency: USD
+    as_of: 2026-07-01
+    source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+key_terms:
+  - Includes a monthly Security Copilot allocation for eligible customers.
+buyer_risks:
+  - Paying for E5 security features that are not deployed.
+sources:
+  - https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+  - https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion
+verified_on: 2026-11-29
+needs_verification: false

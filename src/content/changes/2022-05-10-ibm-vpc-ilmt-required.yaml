@@ -1,0 +1,19 @@
+id: 2022-05-10-ibm-vpc-ilmt-required
+title: IBM requires ILMT for sub-capacity licensing under the VPC metric
+vendor: ibm
+offers:
+  - ibm-passport-advantage-software
+track: software
+type: audit-policy
+severity: medium
+announced_on: null
+effective_on: 2022-05-10
+summary: IBM requires all Virtual Processor Core (VPC) licences using sub-capacity licensing to
+  deploy the IBM License Metric Tool or another approved validated tool. Manual capacity counting is
+  no longer permitted.
+buyer_impact: Without compliant ILMT (or approved tool) reports, VPC sub-capacity is not recognised
+  in an audit. Deploy and maintain the tool and keep reports.
+sources:
+  - https://www.ibm.com/software/passportadvantage/subcaplicensing.html
+verified_on: 2026-11-29
+needs_verification: false

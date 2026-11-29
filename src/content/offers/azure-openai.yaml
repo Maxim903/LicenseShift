@@ -1,0 +1,24 @@
+id: azure-openai
+vendor: microsoft
+name: Azure OpenAI in Foundry Models
+track: ai
+category: ai-model-api
+licensing_models:
+  - tokens
+  - consumption
+metrics:
+  - metric: azure-openai-token
+    role: consumption
+  - metric: azure-openai-ptu
+    role: secondary
+list_prices: []
+key_terms:
+  - Prices are published per model and per deployment type (Global, Data Zone, regional), per
+    million tokens.
+  - Batch API at a 50% discount to Global Standard pricing.
+buyer_risks:
+  - Model prices change frequently; keep the model version in your cost estimates.
+sources:
+  - https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+verified_on: 2026-11-29
+needs_verification: false

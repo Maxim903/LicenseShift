@@ -1,0 +1,32 @@
+id: revenue-based
+name: Revenue-based
+vendor: null
+track: software
+family: organization
+generic_equivalent: null
+definition: An organisation-wide metric that prices software by the customer’s revenue (for example
+  per million dollars of revenue), whatever the number of users.
+what_is_counted: The revenue figure defined in the contract, such as all income before expenses and
+  taxes, often including subsidiaries.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Not affected by users or agents; the price follows the size of the business.
+measurement: null
+audit_risks:
+  - Revenue growth, acquisitions and broad definitions of income.
+common_pitfalls:
+  - Using net revenue when the contract defines revenue as gross income before expenses.
+optimization_levers:
+  - Agree on the revenue definition, the reference year and the treatment of acquisitions before
+    signing.
+related_metrics:
+  - employee
+history: []
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/applications-price-list-070574.pdf
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,44 @@
+id: google-vertex-ai
+vendor: google
+name: Gemini models on Vertex AI
+track: ai
+category: ai-model-api
+licensing_models:
+  - tokens
+  - consumption
+metrics:
+  - metric: google-vertex-token
+    role: consumption
+list_prices:
+  - label: Gemini 3.8 Flash, input per 1M tokens (introductory, until 2026-12-31)
+    metric: google-vertex-token
+    amount: 0.75
+    currency: USD
+    as_of: 2026-11-29
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  - label: Gemini 3.8 Flash, output per 1M tokens (introductory, until 2026-12-31)
+    metric: google-vertex-token
+    amount: 3.75
+    currency: USD
+    as_of: 2026-11-29
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  - label: Gemini 3.8 Flash, input per 1M tokens (standard, from 2027-01-01)
+    metric: google-vertex-token
+    amount: 1.5
+    currency: USD
+    as_of: 2027-01-01
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  - label: Gemini 3.8 Flash, output per 1M tokens (standard, from 2027-01-01)
+    metric: google-vertex-token
+    amount: 7.5
+    currency: USD
+    as_of: 2027-01-01
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+key_terms:
+  - Standard, Priority and Batch tiers; long-context rates above 200,000 input tokens.
+buyer_risks:
+  - Introductory prices double when standard pricing applies.
+sources:
+  - https://cloud.google.com/vertex-ai/generative-ai/pricing
+verified_on: 2026-11-29
+needs_verification: false

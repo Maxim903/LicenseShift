@@ -1,20 +1,23 @@
 id: 2026-07-01-microsoft-m365-commercial-price-update
-title: Microsoft updates commercial Microsoft 365 suite prices and bundles Copilot Chat
+title: Microsoft raises list prices of several commercial Microsoft 365 suites
 vendor: microsoft
-offers: []
+offers:
+  - microsoft-365-e3
+  - microsoft-365-e5
+  - microsoft-365-business-standard
 track: software
 type: price-increase
 severity: high
 announced_on: 2025-12-04
 effective_on: 2026-07-01
-summary: >
-  Microsoft announced list price changes for several commercial Microsoft 365
-  suites, together with new capabilities including Copilot Chat in the base offer.
-buyer_impact: >
-  Renewals after the effective date are priced on the new list prices. Compare
-  per-suite increases with actual feature use and consider timing renewals or
-  multi-year price protection before the effective date.
+summary: From July 1, 2026, list prices rise for Business Basic ($6 to $7), Business Standard
+  ($12.50 to $14), Office 365 E3 ($23 to $26), Microsoft 365 E3 ($36 to $39), Microsoft 365 E5 ($57
+  to $60), F1 ($2.25 to $3) and F3 ($8 to $10). Business Premium and Office 365 E1 are unchanged.
+  Microsoft adds Copilot Chat enhancements and security and management features to the suites.
+buyer_impact: Renewals after July 1, 2026 are priced on the new list prices; suites without Teams
+  rise by an equivalent dollar amount. Check whether the added features replace tools you already
+  pay for, and consider renewal timing or multi-year price protection.
 sources:
-  - https://microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update
+  - https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
 verified_on: 2026-11-29
-needs_verification: true
+needs_verification: false

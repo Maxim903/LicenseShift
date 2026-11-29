@@ -1,0 +1,32 @@
+id: sap-pupm
+name: Per user per month (SAP Cloud ERP)
+vendor: sap
+track: software
+family: user
+generic_equivalent: named-user
+definition: "The user model of SAP Cloud ERP (public edition): each user with a unique user ID is
+  licensed per month, by user type tied to the packages bought."
+what_is_counted: Each human user with a unique user ID logging directly into the system, by user
+  type (for example Finance Premium or self-service).
+counting_rules:
+  - rule: Direct human access is licensed per user per month, and the user ID covers all activities in
+      the system.
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics:
+  - sap-fue
+  - named-user
+history: []
+sources:
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,22 @@
+id: 2025-11-18-microsoft-security-copilot-e5-inclusion
+title: Security Copilot included in Microsoft 365 E5 with a monthly SCU allocation
+vendor: microsoft
+offers:
+  - microsoft-security-copilot
+  - microsoft-365-e5
+track: ai
+type: bundling-change
+severity: medium
+announced_on: null
+effective_on: 2025-11-18
+summary: Microsoft includes Security Copilot for eligible Microsoft 365 E5 customers (and later E7),
+  with 400 Security Compute Units per month for every 1,000 paid user licences, up to 10,000 per
+  month. The rollout started on November 18, 2025.
+buyer_impact: E5 customers can use Security Copilot agents without provisioning capacity. Size any
+  provisioned capacity on usage above the included allocation, which resets monthly and does not
+  roll over.
+sources:
+  - https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion
+  - https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+verified_on: 2026-11-29
+needs_verification: false

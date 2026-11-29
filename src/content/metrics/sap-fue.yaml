@@ -1,0 +1,36 @@
+id: sap-fue
+name: Full Use Equivalent (FUE)
+vendor: sap
+track: software
+family: user
+generic_equivalent: named-user
+definition: "The user metric of SAP Cloud ERP Private (RISE with SAP): customers buy a quantity of
+  FUEs and allocate them across user types with different weights."
+what_is_counted: Users with direct access, converted into FUEs according to their user type.
+counting_rules:
+  - rule: One FUE can cover 30 self-service users, or one user with advanced capabilities; the ratios
+      per user type are set in the Service Use Description.
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: Documents created through non-SAP software (people or bots) fall under Digital Access, not FUEs.
+ai_and_agents: Bots and automated systems creating documents through intermediary non-SAP software
+  are covered by Digital Access. Process automation bots in SAP Build, included in RISE and GROW
+  packages, are treated separately.
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Assigning advanced user types to people who only need self-service access.
+optimization_levers:
+  - Review user type assignments against actual activity before each renewal.
+related_metrics:
+  - named-user
+  - sap-digital-access-document
+  - sap-pupm
+history: []
+sources:
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+verified_on: 2026-11-29
+needs_verification: false

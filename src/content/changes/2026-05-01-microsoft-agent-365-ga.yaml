@@ -1,0 +1,19 @@
+id: 2026-05-01-microsoft-agent-365-ga
+title: Agent 365 generally available, standalone at $15 per user per month
+vendor: microsoft
+offers:
+  - microsoft-agent-365
+track: ai
+type: new-offer
+severity: medium
+announced_on: null
+effective_on: 2026-05-01
+summary: Microsoft Agent 365, a control plane to govern, observe and secure AI agents, became
+  generally available on May 1, 2026. It is included in Microsoft 365 E7 and sold standalone at $15
+  per user per month.
+buyer_impact: Agent governance becomes a separately priced capability. Check whether your agent
+  estate requires it for all users or only for administrators and agent owners.
+sources:
+  - https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295
+verified_on: 2026-11-29
+needs_verification: false

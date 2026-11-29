@@ -1,0 +1,37 @@
+id: salesforce-sales-cloud
+vendor: salesforce
+name: Sales Cloud
+track: software
+category: crm
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: salesforce-user-license
+    role: primary
+list_prices:
+  - label: Starter Suite, per user / month (billed annually)
+    metric: salesforce-user-license
+    amount: 25
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.salesforce.com/sales/pricing/
+  - label: Pro Suite, per user / month (billed annually)
+    metric: salesforce-user-license
+    amount: 100
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.salesforce.com/sales/pricing/
+  - label: Enterprise and Unlimited Editions, per user / month
+    metric: salesforce-user-license
+    amount: null
+    note: Not confirmed from the pricing page at the last verification.
+key_terms:
+  - Enterprise and Unlimited Editions list prices rose by an average of 6% on 2025-08-01.
+buyer_risks:
+  - Renewals after the increase are priced on the new list prices unless caps are negotiated.
+sources:
+  - https://www.salesforce.com/sales/pricing/
+  - https://www.salesforce.com/news/stories/pricing-update-2025/
+verified_on: 2026-11-29
+needs_verification: false

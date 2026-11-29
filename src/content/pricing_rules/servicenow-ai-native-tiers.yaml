@@ -1,0 +1,35 @@
+id: servicenow-ai-native-tiers
+offer: servicenow-ai-native-tiers
+track: ai
+simulator: ai
+currency: USD
+parameters:
+  - key: price_per_assist
+    label: Price per assist
+    value: null
+    unit: USD per assist
+    as_of: null
+    source: null
+    metric: servicenow-assist
+    editable: true
+    note: Not publicly disclosed. Enter the price from your ServiceNow quote.
+  - key: assists_per_action
+    label: Assists consumed per action
+    value: null
+    unit: assists per action
+    as_of: null
+    source: null
+    metric: servicenow-assist
+    editable: true
+    note: ServiceNow does not publish assist values per skill; use your Subscription Management data.
+  - key: tenant_assist_pool
+    label: Assists included in your tier (tenant pool)
+    value: null
+    unit: assists per year
+    as_of: null
+    source: null
+    metric: servicenow-assist
+    editable: true
+    note: Pool sizes per tier are not public; enter the quantity in your contract.
+verified_on: 2026-11-29
+needs_verification: false

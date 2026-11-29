@@ -1,0 +1,24 @@
+id: 2025-09-01-microsoft-copilot-studio-credits
+title: Copilot Studio switches its billing unit from messages to Copilot Credits
+vendor: microsoft
+offers:
+  - microsoft-copilot-studio
+track: ai
+type: new-metric
+severity: low
+announced_on: null
+effective_on: 2025-09-01
+metric_change:
+  from:
+    - microsoft-copilot-studio-message
+  to:
+    - microsoft-copilot-credit
+summary: From September 1, 2025, Copilot Studio agents consume Copilot Credits instead of messages.
+  Microsoft states that the quantity per prepaid pack and the pay-as-you-go rate are unchanged.
+buyer_impact: Contracts, purchase orders and internal reports that refer to messages should be
+  updated to Copilot Credits. Check that capacity bought as messages appears with the same quantity
+  as credits.
+sources:
+  - https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+verified_on: 2026-11-29
+needs_verification: false

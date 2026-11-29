@@ -1,0 +1,9 @@
+id: google
+name: Google
+website: https://workspace.google.com
+tracks:
+  - ai
+  - software
+summary: Licenses Google Workspace per user, with Gemini AI included in Business and Enterprise
+  plans since 2025, sells Gemini Enterprise per seat, and prices Gemini models on Vertex AI per
+  million tokens.

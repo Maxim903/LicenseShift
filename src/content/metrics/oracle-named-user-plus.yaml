@@ -1,0 +1,45 @@
+id: oracle-named-user-plus
+name: Named User Plus (NUP)
+vendor: oracle
+track: software
+family: user
+generic_equivalent: named-user
+definition: "Oracle’s user metric: an individual authorised to use the programs, whether or not they
+  are actively using them."
+what_is_counted: All individuals authorised to use the programs, plus non-human operated devices
+  that can access them.
+counting_rules:
+  - rule: A non-human operated device is counted as a Named User Plus in addition to all individuals
+      authorised, if it can access the programs.
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+  - rule: Automated batching of data from computer to computer is permitted.
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+minimums:
+  - rule: Named User Plus per processor minimums apply to programs listed in the user minimum table of
+      Oracle’s licensing rules.
+    value: null
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: If multiplexing hardware or software (for example a TP monitor or web
+  server) is used, users must be counted at the multiplexing front end.
+ai_and_agents: Oracle counts non-human operated devices that can access the programs as Named User
+  Plus; ask how AI agents and service accounts are treated before connecting them.
+measurement: null
+audit_risks:
+  - Users behind portals and interfaces counted at the front end.
+  - Per-processor minimums applied on large servers.
+common_pitfalls:
+  - Counting only database accounts instead of the people and devices using the applications in
+    front of the database.
+optimization_levers:
+  - Compare NUP (with minimums) and Processor licensing for each server.
+related_metrics:
+  - named-user
+  - oracle-processor
+history: []
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+verified_on: 2026-11-29
+needs_verification: false

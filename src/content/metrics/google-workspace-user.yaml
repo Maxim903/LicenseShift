@@ -1,0 +1,28 @@
+id: google-workspace-user
+name: Per user (Google Workspace)
+vendor: google
+track: both
+family: user
+generic_equivalent: named-user
+definition: Per-user subscription to a Google Workspace edition. Since 2025, Gemini AI features are
+  included in Business and Enterprise plans instead of being sold as add-ons.
+what_is_counted: Each user licensed on a Workspace edition.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Gemini features are part of the per-user plan for Business and Enterprise editions.
+measurement: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics:
+  - named-user
+history:
+  - change: 2025-01-16-google-workspace-gemini-included
+sources:
+  - https://workspaceupdates.googleblog.com/2025/01/expanding-google-ai-to-more-of-google-workspace.html
+verified_on: 2026-11-29
+needs_verification: false

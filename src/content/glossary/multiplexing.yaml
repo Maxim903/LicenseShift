@@ -1,0 +1,17 @@
+id: multiplexing
+term: Multiplexing
+vendor: null
+track: software
+definition: Hardware or software that pools many users behind fewer connections (a web server,
+  portal or transaction monitor). Oracle counts Named User Plus at the multiplexing front end.
+why_it_matters: "Reducing the number of technical accounts does not reduce the number of licences:
+  the people or devices in front of the pooling layer are counted."
+related_metrics:
+  - oracle-named-user-plus
+  - named-user
+related_terms:
+  - indirect-access
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+verified_on: 2026-11-29
+needs_verification: false

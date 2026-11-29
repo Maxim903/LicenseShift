@@ -1,0 +1,30 @@
+id: api-call
+name: API call / request
+vendor: null
+track: both
+family: consumption
+generic_equivalent: null
+definition: A consumption metric charging per request (or per thousand requests) sent to a service’s
+  API, independently of tokens or users.
+what_is_counted: Requests or queries sent to the service, as defined by the vendor (for example per 1,000 queries).
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Agents calling tools and services generate API calls at each step; retries and loops multiply them.
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Ignoring retries, health checks and failed calls when estimating volumes.
+optimization_levers:
+  - Cache results and batch requests where the service allows it.
+related_metrics:
+  - token
+  - transaction-document
+history: []
+sources:
+  - https://aws.amazon.com/bedrock/pricing/
+verified_on: 2026-11-29
+needs_verification: false

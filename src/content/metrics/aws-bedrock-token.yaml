@@ -1,0 +1,32 @@
+id: aws-bedrock-token
+name: Input / output tokens (Amazon Bedrock)
+vendor: aws
+track: ai
+family: ai-consumption
+generic_equivalent: token
+definition: On-demand pricing of foundation models on Amazon Bedrock per million input and output
+  tokens, by model.
+what_is_counted: Input and output tokens processed per request; cache reads and writes are priced
+  separately for models that support caching.
+counting_rules:
+  - rule: Batch inference is priced 50% lower than on-demand inference for select models.
+    source: https://aws.amazon.com/bedrock/pricing/
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Agent workloads consume tokens at each step; batch inference suits asynchronous jobs.
+measurement: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics:
+  - token
+  - aws-bedrock-model-unit
+history:
+  - change: 2026-10-07-aws-bedrock-claude-cache-read-price-cut
+sources:
+  - https://aws.amazon.com/bedrock/pricing/
+verified_on: 2026-11-29
+needs_verification: false

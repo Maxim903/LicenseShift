@@ -1,0 +1,18 @@
+id: pay-as-you-go
+term: Pay-as-you-go
+vendor: null
+track: ai
+definition: Paying for consumption in arrears at a published rate, without an upfront commitment,
+  for example $0.01 per Copilot Credit for Copilot Studio.
+why_it_matters: It is flexible but usually the most expensive rate per unit, and it can be enabled
+  by default on some offers. Compare it with prepaid commitments once usage is stable.
+related_metrics:
+  - microsoft-copilot-credit
+related_terms:
+  - prepaid-commitment
+  - usage-based-billing
+sources:
+  - https://azure.microsoft.com/en-us/pricing/details/copilot-studio/
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2026-november
+verified_on: 2026-11-29
+needs_verification: false

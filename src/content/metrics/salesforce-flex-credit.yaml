@@ -4,28 +4,39 @@ vendor: salesforce
 track: ai
 family: ai-consumption
 generic_equivalent: credit
-definition: >
-  Salesforce's consumption unit for Agentforce, billed per action performed by an agent.
-what_is_counted: >
-  Credits consumed by each agent action.
-counting_rules: []
+definition: Salesforce’s consumption unit for Agentforce, drawn per action that an agent executes
+  (updating a record, summarising a case, answering an inquiry, running a prompt or flow).
+what_is_counted: Each agent action is metered individually and draws from a pool of Flex Credits.
+  Salesforce publishes a price of $0.10 per action.
+counting_rules:
+  - rule: Each action an agent executes on the platform draws from the Flex Credit pool.
+    source: https://www.salesforce.com/agentforce/pricing/
+  - rule: Flex Credits are priced per action rather than per conversation, at $0.10 per action.
+    source: https://www.salesforce.com/blog/flex-credits/
 minimums: []
 factors: []
 pack_sizes: []
 virtualization_rules: null
 multiplexing_indirect_access: null
-ai_and_agents: >
-  Agent actions consume Flex Credits regardless of the number of human users.
-measurement: null
-expiry: null
-fungibility: null
+ai_and_agents: "Designed for agents: cost follows the number of actions agents perform, for both
+  employee-facing and customer-facing agents, independently of the number of users."
+measurement: Consumption is reported in the Digital Wallet.
+expiry: Unused Flex Credits do not roll over into subsequent subscription terms.
+fungibility: Flex Credits can be applied across teams, channels and use cases.
 audit_risks: []
-common_pitfalls: []
-optimization_levers: []
-related_metrics: [credit]
-history: []
+common_pitfalls:
+  - "Estimating cost per conversation: one agent conversation can trigger several actions."
+optimization_levers:
+  - Design agents to avoid unnecessary actions, and track consumption per agent in the Digital
+    Wallet before renewal.
+related_metrics:
+  - credit
+  - salesforce-conversation
+  - salesforce-agentforce-user
+history:
+  - change: 2025-05-23-salesforce-agentforce-flex-credits
 sources:
-  - https://www.salesforce.com/blog/flex-credits/
   - https://www.salesforce.com/agentforce/pricing/
+  - https://www.salesforce.com/blog/flex-credits/
 verified_on: 2026-11-29
-needs_verification: true
+needs_verification: false

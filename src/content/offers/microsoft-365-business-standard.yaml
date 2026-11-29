@@ -1,0 +1,33 @@
+id: microsoft-365-business-standard
+vendor: microsoft
+name: Microsoft 365 Business Standard
+track: software
+category: productivity-suite
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: microsoft-per-user-subscription
+    role: primary
+list_prices:
+  - label: Per user / month, list price until 2026-06-30 (with Teams)
+    metric: microsoft-per-user-subscription
+    amount: 12.5
+    currency: USD
+    as_of: 2025-12-04
+    source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+  - label: Per user / month, list price from 2026-07-01 (with Teams)
+    metric: microsoft-per-user-subscription
+    amount: 14
+    currency: USD
+    as_of: 2026-07-01
+    source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+key_terms:
+  - Business plans are limited to 300 users.
+buyer_risks:
+  - Price increase of 12% at the next renewal after 2026-07-01.
+sources:
+  - https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+  - https://www.microsoft.com/en-us/microsoft-365-copilot/pricing
+verified_on: 2026-11-29
+needs_verification: false

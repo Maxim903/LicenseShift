@@ -1,0 +1,17 @@
+id: core-factor
+term: Core factor
+vendor: oracle
+track: software
+definition: A multiplier set by Oracle per processor type, applied to the number of cores to compute
+  the number of Processor licences. Results are rounded up.
+why_it_matters: The same number of cores can require different numbers of licences depending on the
+  processor. Check the factor of each hardware platform before a refresh.
+related_metrics:
+  - oracle-processor
+  - processor
+related_terms:
+  - multiplexing
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+verified_on: 2026-11-29
+needs_verification: false

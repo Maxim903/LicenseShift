@@ -1,0 +1,19 @@
+id: 2025-08-01-salesforce-edition-price-increase
+title: Salesforce raises Enterprise and Unlimited Edition list prices by an average of 6%
+vendor: salesforce
+offers:
+  - salesforce-sales-cloud
+track: software
+type: price-increase
+severity: high
+announced_on: 2025-06-17
+effective_on: 2025-08-01
+summary: On August 1, 2025, list prices of Enterprise and Unlimited Editions for Sales Cloud,
+  Service Cloud, Field Service and select Industries Clouds increased by an average of 6%.
+buyer_impact: Renewals and additional licences after the effective date are priced on the new list.
+  Check renewal price caps in existing contracts and whether the new Agentforce packaging changes
+  the editions you need.
+sources:
+  - https://www.salesforce.com/news/stories/pricing-update-2025/
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,35 @@
+id: processor
+name: Processor
+vendor: null
+track: software
+family: capacity
+generic_equivalent: null
+definition: A capacity metric based on the processors on which the software is installed or running,
+  sometimes converted from cores with a vendor factor.
+what_is_counted: Processors, sockets or cores of every server where the software is installed or
+  running, according to the vendor’s definition.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: Each vendor publishes its own partitioning rules. Soft partitioning through
+  common hypervisors is often not recognised, so the whole host or cluster may have to be licensed.
+multiplexing_indirect_access: null
+ai_and_agents: Capacity metrics do not depend on the number of users, human or not. Agents increase
+  load, not the licence count, unless capacity grows.
+measurement: null
+audit_risks:
+  - Virtualisation clusters, failover servers and test environments that were not licensed.
+common_pitfalls:
+  - Ignoring that some vendors count every host a virtual machine can move to.
+optimization_levers:
+  - Restrict the software to clearly delimited hardware recognised by the vendor’s partitioning
+    rules.
+related_metrics:
+  - core
+  - vcpu
+history: []
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+verified_on: 2026-11-29
+needs_verification: false

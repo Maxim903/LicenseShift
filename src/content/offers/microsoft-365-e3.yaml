@@ -1,0 +1,32 @@
+id: microsoft-365-e3
+vendor: microsoft
+name: Microsoft 365 E3
+track: software
+category: productivity-suite
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: microsoft-per-user-subscription
+    role: primary
+list_prices:
+  - label: Per user / month, list price until 2026-06-30 (with Teams)
+    metric: microsoft-per-user-subscription
+    amount: 36
+    currency: USD
+    as_of: 2025-12-04
+    source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+  - label: Per user / month, list price from 2026-07-01 (with Teams)
+    metric: microsoft-per-user-subscription
+    amount: 39
+    currency: USD
+    as_of: 2026-07-01
+    source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+key_terms:
+  - The 2026 update adds Defender for Office 365 Plan 1 and Intune features to the suite.
+buyer_risks:
+  - Suites without Teams increase by an equivalent dollar amount.
+sources:
+  - https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+verified_on: 2026-11-29
+needs_verification: false

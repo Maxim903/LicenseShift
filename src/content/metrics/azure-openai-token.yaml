@@ -1,0 +1,35 @@
+id: azure-openai-token
+name: Input / output tokens (Azure OpenAI)
+vendor: microsoft
+track: ai
+family: ai-consumption
+generic_equivalent: token
+definition: Pay-as-you-go pricing of Azure OpenAI models per million input, cached input and output
+  tokens, by model and deployment type.
+what_is_counted: Tokens processed by each model call, priced per million and differently for input,
+  cached input and output.
+counting_rules:
+  - rule: Standard (on-demand) deployments are billed per input and output token; the Batch API is
+      priced at a 50% discount to Global Standard.
+    source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Agents built on Azure OpenAI consume tokens at each step; costs follow the number of
+  calls and the context sent.
+measurement: Azure Cost Management and token usage returned by the API.
+audit_risks: []
+common_pitfalls:
+  - Comparing models on input price only.
+optimization_levers:
+  - Use batch processing and prompt caching where latency allows.
+related_metrics:
+  - token
+  - azure-openai-ptu
+history: []
+sources:
+  - https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,19 @@
+id: usage-based-billing
+term: Usage-based billing
+vendor: null
+track: ai
+definition: Billing AI features according to actual consumption, measured in a vendor unit such as
+  credits, on top of or instead of a fixed per-user licence.
+why_it_matters: Spend becomes variable. Set spending policies and limits before enabling it, and ask
+  for consumption reports by user, agent and scenario.
+related_metrics:
+  - microsoft-copilot-credit
+  - credit
+related_terms:
+  - spending-limit
+  - pay-as-you-go
+sources:
+  - https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
+  - https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
+verified_on: 2026-11-29
+needs_verification: false

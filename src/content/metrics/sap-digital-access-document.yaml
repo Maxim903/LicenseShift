@@ -1,0 +1,47 @@
+id: sap-digital-access-document
+name: Digital Access (documents)
+vendor: sap
+track: software
+family: consumption
+generic_equivalent: transaction-document
+definition: "An outcome-based licence for indirect access to SAP S/4HANA: humans or non-humans
+  creating documents through intermediary non-SAP software are licensed by the number of documents
+  created."
+what_is_counted: Creation of document items of nine document types, weighted by type. Reading,
+  updating and deleting are not counted.
+counting_rules:
+  - rule: Only the creation of document items for nine document types counts; viewing, updating and
+      deleting do not.
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+  - rule: Document items are weighted differently depending on the document type, and only the total
+      number of items is counted.
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+  - rule: Access through SAP line-of-business or industry applications licensed separately is not
+      Digital Access.
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: "This metric is SAP’s answer to indirect access: users and systems
+  that create documents through third-party software are licensed by documents rather than as named
+  users."
+ai_and_agents: Non-human devices, automation bots and third-party systems that create documents in
+  SAP S/4HANA are covered by Digital Access.
+measurement: Measured with SAP Passport technology; SAP’s audit team offers a free Digital Access
+  Evaluation Service to estimate initial volumes.
+audit_risks:
+  - Interfaces and bots creating sales orders, invoices or other counted documents without a Digital
+    Access licence.
+common_pitfalls:
+  - "Counting documents read or updated by interfaces: only creation is counted."
+optimization_levers:
+  - Use the free evaluation service and the reporting tools before negotiating document volumes.
+related_metrics:
+  - transaction-document
+  - sap-fue
+history: []
+sources:
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+verified_on: 2026-11-29
+needs_verification: false

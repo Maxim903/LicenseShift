@@ -2,15 +2,17 @@ id: software-assurance
 term: Software Assurance
 vendor: microsoft
 track: software
-definition: >
-  Microsoft's maintenance offer attached to perpetual licences, combining rights to
-  new versions with additional benefits and use rights.
-why_it_matters: >
-  Some use rights (for example licence mobility or certain virtualisation rights)
-  depend on active Software Assurance. Letting it lapse can change what is compliant.
-related_metrics: []
-related_terms: [true-up]
+definition: Microsoft’s programme attached to licences that combines technologies, services and use
+  rights, including rights to new versions.
+why_it_matters: Some use rights depend on active Software Assurance; letting it lapse can change
+  what is compliant, for example in virtualised or cloud environments.
+related_metrics:
+  - microsoft-per-core-windows-server
+  - microsoft-sql-per-core
+related_terms:
+  - enterprise-agreement
+  - true-up
 sources:
   - https://www.microsoft.com/en-us/licensing/licensing-programs/software-assurance-default
 verified_on: 2026-11-29
-needs_verification: true
+needs_verification: false

@@ -1,0 +1,20 @@
+id: prepaid-commitment
+term: Prepaid commitment
+vendor: null
+track: ai
+definition: An upfront purchase of AI capacity (credit packs, pre-purchase plans, annual credit
+  blocks) in exchange for a lower unit price or guaranteed capacity.
+why_it_matters: A commitment sized above actual consumption is lost money when units expire. Size it
+  on measured usage and negotiate rollover where possible.
+related_metrics:
+  - microsoft-copilot-credit
+  - sap-ai-unit
+  - salesforce-flex-credit
+related_terms:
+  - credit-expiry
+  - pay-as-you-go
+sources:
+  - https://www.microsoft.com/en-us/microsoft-365-copilot/pricing/copilot-studio
+  - https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
+verified_on: 2026-11-29
+needs_verification: false

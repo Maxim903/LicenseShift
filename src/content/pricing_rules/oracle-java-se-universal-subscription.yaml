@@ -1,0 +1,48 @@
+id: oracle-java-se-universal-subscription
+offer: oracle-java-se-universal-subscription
+track: software
+simulator: software
+currency: USD
+parameters:
+  - key: price_per_employee_month_3000_9999
+    label: Java SE Universal Subscription, per employee per month (3,000–9,999)
+    value: 10.5
+    unit: USD per employee per month
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+    metric: oracle-java-employee
+    editable: true
+  - key: price_per_employee_month_10000_19999
+    label: Per employee per month (10,000–19,999)
+    value: 8.25
+    unit: USD per employee per month
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+    metric: oracle-java-employee
+    editable: true
+  - key: price_per_employee_month_20000_29999
+    label: Per employee per month (20,000–29,999)
+    value: 6.75
+    unit: USD per employee per month
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+    metric: oracle-java-employee
+    editable: true
+  - key: price_per_employee_month_30000_39999
+    label: Per employee per month (30,000–39,999)
+    value: 5.7
+    unit: USD per employee per month
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+    metric: oracle-java-employee
+    editable: true
+  - key: price_per_employee_month_40000_49999
+    label: Per employee per month (40,000–49,999)
+    value: 5.25
+    unit: USD per employee per month
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+    metric: oracle-java-employee
+    editable: true
+verified_on: 2026-11-29
+needs_verification: false

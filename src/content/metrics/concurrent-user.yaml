@@ -1,0 +1,32 @@
+id: concurrent-user
+name: Concurrent user
+vendor: null
+track: software
+family: user
+generic_equivalent: null
+definition: A licence that limits how many people use the software at the same time, rather than how
+  many people may use it.
+what_is_counted: The peak number of people accessing the software simultaneously. A person with
+  several sessions usually counts once.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Few vendors say how agents running in parallel count under a concurrent metric. Ask
+  how simultaneous automated sessions are measured.
+measurement: Usage logs or a licence server that records simultaneous sessions.
+audit_risks:
+  - Missing or unreliable usage logs make the peak hard to prove in an audit.
+common_pitfalls:
+  - Sizing on average usage instead of the peak.
+optimization_levers:
+  - Measure peaks over a representative period before buying or renewing.
+related_metrics:
+  - named-user
+history: []
+sources:
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+verified_on: 2026-11-29
+needs_verification: false

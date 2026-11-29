@@ -1,0 +1,15 @@
+id: extended-maintenance
+term: Extended maintenance
+vendor: null
+track: software
+definition: An optional maintenance period after mainstream maintenance, usually for an additional
+  fee and with a narrower scope. SAP offers it for Business Suite 7 until the end of 2030.
+why_it_matters: It buys time for a migration but adds cost; after it ends, support may be limited to
+  customer-specific maintenance.
+related_metrics: []
+related_terms:
+  - end-of-support
+sources:
+  - https://news.sap.com/?p=247604
+verified_on: 2026-11-29
+needs_verification: false

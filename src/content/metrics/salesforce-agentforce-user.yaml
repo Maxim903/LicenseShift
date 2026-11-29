@@ -1,0 +1,39 @@
+id: salesforce-agentforce-user
+name: Agentforce user licence
+vendor: salesforce
+track: ai
+family: user
+generic_equivalent: named-user
+definition: "Per-user licences that give employees access to Agentforce: the Agentforce User License
+  (which requires Flex Credits), Agentforce add-ons with unmetered employee usage, and the
+  Agentforce Coworker User License."
+what_is_counted: Each licensed employee user.
+counting_rules:
+  - rule: The Agentforce User License gives every employee access to Agentforce with metered usage and
+      requires Flex Credits.
+    source: https://www.salesforce.com/agentforce/pricing/
+  - rule: Agentforce add-ons include unmetered generative AI and Agentforce usage for employees, for
+      licensed users.
+    source: https://www.salesforce.com/news/stories/pricing-update-2025/
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Per-user licences cover employees using agents; agents serving customers are billed
+  through Flex Credits or conversations.
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - "Assuming all per-user Agentforce licences include unmetered usage: the $5 user licence requires
+    Flex Credits."
+optimization_levers: []
+related_metrics:
+  - salesforce-flex-credit
+  - salesforce-user-license
+history: []
+sources:
+  - https://www.salesforce.com/agentforce/pricing/
+  - https://www.salesforce.com/news/stories/pricing-update-2025/
+verified_on: 2026-11-29
+needs_verification: false

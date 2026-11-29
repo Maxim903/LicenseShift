@@ -1,0 +1,9 @@
+id: sap
+name: SAP
+website: https://www.sap.com
+tracks:
+  - ai
+  - software
+summary: Licenses SAP Cloud ERP per user per month (public edition) or in Full Use Equivalents
+  (private edition, RISE with SAP), with Digital Access for documents created indirectly. Premium AI
+  is consumed from a shared pool of AI Units, while Base AI is included in cloud subscriptions.

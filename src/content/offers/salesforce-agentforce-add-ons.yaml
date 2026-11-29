@@ -1,0 +1,38 @@
+id: salesforce-agentforce-add-ons
+vendor: salesforce
+name: Agentforce add-ons and Agentforce 1 Editions
+track: ai
+category: ai-assistant
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: salesforce-agentforce-user
+    role: primary
+  - metric: salesforce-flex-credit
+    role: consumption
+list_prices:
+  - label: Agentforce add-on, per user / month (starting price)
+    metric: salesforce-agentforce-user
+    amount: 125
+    currency: USD
+    as_of: 2025-06-17
+    source: https://www.salesforce.com/news/stories/pricing-update-2025/
+  - label: Agentforce 1 / Max Edition, per user / month (starting price)
+    metric: salesforce-agentforce-user
+    amount: 550
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.salesforce.com/agentforce/pricing/
+key_terms:
+  - Add-ons for Enterprise and Unlimited Editions include unmetered employee usage of generative AI
+    and Agentforce for licensed users.
+  - The top edition includes the Agentforce add-on and 2.75 million Flex Credits per org per year.
+buyer_risks:
+  - They replaced the Einstein add-ons and Einstein 1 Editions; check migration terms for existing
+    Einstein contracts.
+sources:
+  - https://www.salesforce.com/news/stories/pricing-update-2025/
+  - https://www.salesforce.com/agentforce/pricing/
+verified_on: 2026-11-29
+needs_verification: false

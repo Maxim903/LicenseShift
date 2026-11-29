@@ -1,0 +1,19 @@
+id: 2023-05-01-ibm-passport-advantage-v11-sub-capacity
+title: Passport Advantage v11 extends sub-capacity reporting rules to the VPC metric
+vendor: ibm
+offers:
+  - ibm-passport-advantage-software
+track: software
+type: contract-terms
+severity: medium
+announced_on: null
+effective_on: 2023-05-01
+summary: "With IBM Passport Advantage v11, sub-capacity reporting policies that applied to PVU and
+  RVU products also apply to products on the VPC metric: from February 1, 2023 for new customers and
+  from May 1, 2023 for existing customers."
+buyer_impact: Customers using VPC products in virtualised environments must follow the same
+  reporting obligations as for PVU. Review ILMT coverage of VPC products.
+sources:
+  - https://www.ibm.com/software/passportadvantage/subcaplicensing.html
+verified_on: 2026-11-29
+needs_verification: false

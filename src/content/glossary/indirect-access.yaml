@@ -1,0 +1,17 @@
+id: indirect-access
+term: Indirect access
+vendor: null
+track: software
+definition: Use of a system through another application, portal, interface or bot rather than by
+  logging in directly. SAP licenses documents created this way through Digital Access.
+why_it_matters: Interfaces, portals and bots can create licensing needs that do not appear in user
+  counts. Map every integration that creates data in licensed systems.
+related_metrics:
+  - sap-digital-access-document
+  - transaction-document
+related_terms:
+  - multiplexing
+sources:
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+verified_on: 2026-11-29
+needs_verification: false

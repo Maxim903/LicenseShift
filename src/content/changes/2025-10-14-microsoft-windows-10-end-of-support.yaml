@@ -1,0 +1,21 @@
+id: 2025-10-14-microsoft-windows-10-end-of-support
+title: Windows 10 reaches end of support; paid Extended Security Updates available
+vendor: microsoft
+offers:
+  - windows-10-esu
+track: software
+type: end-of-support
+severity: high
+announced_on: null
+effective_on: 2025-10-14
+summary: Windows 10 reached end of support on October 14, 2025. Organisations can enrol Windows 10
+  version 22H2 devices in a paid Extended Security Updates program for up to three years, priced per
+  device.
+buyer_impact: Devices that cannot be upgraded need ESU to keep receiving security updates. The
+  per-device price doubles every year, so a replacement plan usually costs less than three years of
+  ESU.
+sources:
+  - https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education
+  - https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates
+verified_on: 2026-11-29
+needs_verification: false

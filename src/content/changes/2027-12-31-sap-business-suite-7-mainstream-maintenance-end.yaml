@@ -1,0 +1,21 @@
+id: 2027-12-31-sap-business-suite-7-mainstream-maintenance-end
+title: Mainstream maintenance for SAP Business Suite 7 ends; optional extended maintenance until 2030
+vendor: sap
+offers:
+  - sap-business-suite-7
+track: software
+type: end-of-support
+severity: high
+announced_on: null
+effective_on: 2027-12-31
+summary: SAP confirms that mainstream maintenance for SAP Business Suite 7 runs through December 31,
+  2027, followed by optional extended maintenance through December 31, 2030. At the end of 2030,
+  SAP’s reselling and support arrangements for third-party databases and Java used with these
+  systems also expire.
+buyer_impact: Customers staying on-premise after 2027 need extended maintenance, then
+  customer-specific maintenance after 2030 with reduced scope. Plan the move to SAP S/4HANA and
+  check the cost of extended maintenance in your contract.
+sources:
+  - https://news.sap.com/?p=247604
+verified_on: 2026-11-29
+needs_verification: false

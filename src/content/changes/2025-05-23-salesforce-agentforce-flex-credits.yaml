@@ -1,0 +1,26 @@
+id: 2025-05-23-salesforce-agentforce-flex-credits
+title: Agentforce adds Flex Credits, priced per action, alongside per-conversation pricing
+vendor: salesforce
+offers:
+  - salesforce-agentforce
+track: ai
+type: new-metric
+severity: high
+announced_on: 2025-05-23
+effective_on: 2025-05-23
+metric_change:
+  from:
+    - salesforce-conversation
+  to:
+    - salesforce-flex-credit
+summary: Agentforce launched with a price of $2 per conversation, whatever the task. Salesforce
+  introduced Flex Credits, which meter each agent action instead, at $0.10 per action ($500 per
+  100,000 credits).
+buyer_impact: Simple interactions can cost less than under the conversation model, while multi-step
+  agents can cost more. Before choosing, estimate the number of actions per conversation for each
+  use case, and note that unused Flex Credits do not roll over to the next term.
+sources:
+  - https://www.salesforce.com/blog/flex-credits/
+  - https://www.salesforce.com/agentforce/pricing/
+verified_on: 2026-11-29
+needs_verification: false

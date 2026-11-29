@@ -1,0 +1,22 @@
+id: vmware-cloud-foundation
+vendor: broadcom
+name: VMware Cloud Foundation / vSphere Foundation
+track: software
+category: virtualization
+licensing_models:
+  - per-core
+  - subscription
+metrics:
+  - metric: broadcom-per-core
+    role: primary
+list_prices: []
+key_terms:
+  - Subscription only; minimum of 16 cores licensed per CPU.
+  - vSAN capacity licensed in TiB.
+buyer_risks:
+  - Products previously bought standalone may only be available inside the bundles.
+sources:
+  - https://knowledge.broadcom.com/external/article/313548/counting-cores-for-vmware-cloud-foundati.html
+  - https://blogs.vmware.com/cloud-foundation/2024/01/22/vmware-end-of-availability-of-perpetual-licensing-and-saas-services/
+verified_on: 2026-11-29
+needs_verification: false

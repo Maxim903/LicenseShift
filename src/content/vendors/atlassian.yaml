@@ -1,0 +1,7 @@
+id: atlassian
+name: Atlassian
+website: https://www.atlassian.com
+tracks:
+  - software
+summary: Sells Jira, Confluence and other products mainly in the cloud. Data Center (self-managed)
+  subscriptions are being phased out between 2026 and 2029.

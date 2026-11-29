@@ -1,8 +1,10 @@
 id: microsoft
 name: Microsoft
 website: https://www.microsoft.com
-tracks: [ai, software]
-summary: >
-  Licenses productivity suites, server products and AI assistants through volume
-  licensing programs (Enterprise Agreement, CSP, MCA) under the Microsoft Product Terms.
-  AI offers combine per-user subscriptions with consumption-based Copilot Credits.
+tracks:
+  - ai
+  - software
+summary: Licenses productivity suites, server products and AI services through volume licensing
+  programs (Enterprise Agreement, Microsoft Customer Agreement, CSP) under the Microsoft Product
+  Terms. Copilot combines a per-user subscription for everyday AI with usage-based billing in
+  Copilot Credits for advanced AI and agents.

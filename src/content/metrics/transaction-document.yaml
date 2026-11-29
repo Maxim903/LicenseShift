@@ -1,0 +1,34 @@
+id: transaction-document
+name: Transaction / document
+vendor: null
+track: software
+family: consumption
+generic_equivalent: null
+definition: A consumption metric based on the business documents or transactions created in a system
+  (orders, invoices, deliveries), regardless of who or what created them.
+what_is_counted: Documents or transactions of the types listed in the contract, sometimes weighted
+  by type, usually only when created.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: "Often used to license indirect access: documents created by
+  third-party systems, portals or bots are counted instead of their users."
+ai_and_agents: Agents and bots that create documents are counted like any other source of documents.
+measurement: null
+audit_risks:
+  - Interfaces that create documents in volume without being covered.
+common_pitfalls:
+  - Counting read or updated documents when only creation is counted, or the reverse.
+optimization_levers:
+  - Measure volumes by document type before negotiating, and use vendor evaluation services where
+    offered.
+related_metrics:
+  - api-call
+  - named-user
+history: []
+sources:
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+verified_on: 2026-11-29
+needs_verification: false

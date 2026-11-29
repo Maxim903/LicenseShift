@@ -1,0 +1,21 @@
+id: 2026-04-09-servicenow-ai-native-tiers
+title: ServiceNow replaces five package tiers with three AI-native tiers
+vendor: servicenow
+offers:
+  - servicenow-ai-native-tiers
+track: ai
+type: bundling-change
+severity: high
+announced_on: null
+effective_on: 2026-04-09
+summary: "On April 9, 2026, ServiceNow replaced its five legacy package tiers (Standard, Pro, Pro
+  Plus, Enterprise, Enterprise Plus) with three AI-native tiers: Foundation, Advanced and Prime. Now
+  Assist and other AI capabilities are bundled into every tier, and AI usage is counted in assists
+  from a tenant-level pool."
+buyer_impact: AI is no longer an optional add-on, and part of the cost becomes consumption-based.
+  Baseline current assist consumption by skill, map users to the lowest suitable tier, and ask for
+  assist values and overage rates in writing.
+sources:
+  - https://www.servicenow.com/community/upgrades-and-patching-forum/servicenow-ai-native-licensing-in-2026-a-practical-guide-to/m-p/3565858
+verified_on: 2026-11-29
+needs_verification: false

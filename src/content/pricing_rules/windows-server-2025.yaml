@@ -1,0 +1,56 @@
+id: windows-server-2025
+offer: windows-server-2025
+track: software
+simulator: software
+currency: USD
+parameters:
+  - key: standard_price_per_16_cores
+    label: Windows Server 2025 Standard, 16 core licences (MSRP)
+    value: 1176
+    unit: USD per 16 core licences
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/windows-server/pricing
+    metric: microsoft-per-core-windows-server
+    editable: true
+  - key: datacenter_price_per_16_cores
+    label: Windows Server 2025 Datacenter, 16 core licences (MSRP)
+    value: 6771
+    unit: USD per 16 core licences
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/windows-server/pricing
+    metric: microsoft-per-core-windows-server
+    editable: true
+  - key: min_cores_per_processor
+    label: Minimum core licences per physical processor
+    value: 8
+    unit: core licences
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+    metric: microsoft-per-core-windows-server
+    editable: true
+  - key: min_cores_per_server
+    label: Minimum core licences per server
+    value: 16
+    unit: core licences
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+    metric: microsoft-per-core-windows-server
+    editable: true
+  - key: core_pack_size
+    label: Core licences per pack
+    value: 16
+    unit: cores
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/windows-server/pricing
+    metric: microsoft-per-core-windows-server
+    editable: true
+  - key: standard_vms_per_licensed_server
+    label: Virtual OSEs allowed per fully licensed server (Standard)
+    value: 2
+    unit: virtual machines
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+    metric: microsoft-per-core-windows-server
+    editable: true
+verified_on: 2026-11-29
+needs_verification: false

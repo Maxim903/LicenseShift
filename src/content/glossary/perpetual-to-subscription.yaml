@@ -1,0 +1,16 @@
+id: perpetual-to-subscription
+term: Perpetual to subscription transition
+vendor: null
+track: software
+definition: A vendor’s move from selling perpetual licences with annual support to selling only
+  time-limited subscriptions, as VMware by Broadcom did from December 2023.
+why_it_matters: Costs move from one-off licences plus support to recurring subscriptions, often
+  bundled. Compare multi-year totals and check what happens to existing perpetual licences.
+related_metrics:
+  - broadcom-per-core
+related_terms:
+  - end-of-sale
+sources:
+  - https://blogs.vmware.com/cloud-foundation/2024/01/22/vmware-end-of-availability-of-perpetual-licensing-and-saas-services/
+verified_on: 2026-11-29
+needs_verification: false

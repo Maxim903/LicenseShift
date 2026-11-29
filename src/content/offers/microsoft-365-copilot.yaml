@@ -3,22 +3,47 @@ vendor: microsoft
 name: Microsoft 365 Copilot
 track: ai
 category: ai-assistant
-licensing_models: [per-user, consumption]
+licensing_models:
+  - per-user
+  - consumption
 metrics:
   - metric: microsoft-per-user-subscription
     role: primary
   - metric: microsoft-copilot-credit
     role: consumption
 list_prices:
-  - label: Per user / month (annual)
+  - label: Per user / month, annual commitment paid yearly
     metric: microsoft-per-user-subscription
-    amount: null
-    note: Not yet verified against the vendor's pricing page.
+    amount: 30
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/microsoft-365/copilot/enterprise
+  - label: Per user / month, annual commitment paid monthly
+    metric: microsoft-per-user-subscription
+    amount: 31.5
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/microsoft-365/copilot/enterprise
+  - label: Copilot Credit, pay-as-you-go (Copilot Studio meter)
+    metric: microsoft-copilot-credit
+    amount: 0.01
+    currency: USD
+    as_of: 2026-11-29
+    source: https://azure.microsoft.com/en-us/pricing/details/copilot-studio/
 key_terms:
-  - Per-user subscription combined with consumption-billed Copilot Credits for agents and advanced AI.
+  - Everyday AI is covered by the per-user subscription with fair-use limits; advanced AI and
+    long-running agents are billed in Copilot Credits.
+  - The per-user subscription is required to access usage-based billing.
+  - From 2026-12-01, new Copilot offers can be bought without a qualifying Microsoft 365 base
+    subscription, at the same price.
 buyer_risks:
-  - Credit consumption is hard to forecast for agent workloads.
+  - Credit consumption by advanced features and agents is hard to forecast and is not capped unless
+    spending policies are set.
+  - Capabilities may start on usage-based billing and later move into the subscription, or the
+    reverse; check the documentation at each renewal.
 sources:
   - https://www.microsoft.com/en-us/microsoft-365/copilot/enterprise
+  - https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2026-october
 verified_on: 2026-11-29
-needs_verification: true
+needs_verification: false

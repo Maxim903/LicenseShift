@@ -1,30 +1,36 @@
 id: microsoft-per-user-subscription
-name: Per user subscription (Microsoft)
+name: User Subscription License (USL)
 vendor: microsoft
 track: both
 family: user
-generic_equivalent: null
-definition: >
-  A subscription licence assigned to a named user, granting that user the rights
-  to the subscribed service for the subscription term.
-what_is_counted: >
-  Each user to whom a licence is assigned.
-counting_rules: []
+generic_equivalent: named-user
+definition: Microsoft’s per-user subscription licence for online services such as Microsoft 365
+  suites and Microsoft 365 Copilot, priced per user per month.
+what_is_counted: Each user to whom a licence is assigned.
+counting_rules:
+  - rule: For Copilot, everyday AI is covered by the per-user subscription, subject to fair-use limits;
+      the subscription is required to access usage-based billing.
+    source: https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
 minimums: []
 factors: []
 pack_sizes: []
 virtualization_rules: null
 multiplexing_indirect_access: null
-ai_and_agents: null
-measurement: >
-  Licence assignments in the Microsoft 365 admin center.
+ai_and_agents: Microsoft separates everyday AI covered by the Copilot USL from advanced AI and
+  long-running agents, which consume Copilot Credits.
+measurement: Licence assignments in the Microsoft 365 admin center.
 audit_risks: []
-common_pitfalls: []
+common_pitfalls:
+  - "Expecting the Copilot USL to cover agent workloads: advanced AI is billed separately in Copilot
+    Credits."
 optimization_levers:
-  - Review assigned licences against sign-in activity before renewal.
-related_metrics: [microsoft-copilot-credit]
-history: []
+  - Review assigned licences against usage reports before renewal.
+related_metrics:
+  - microsoft-copilot-credit
+history:
+  - change: 2026-09-25-microsoft-copilot-everyday-advanced-ai
 sources:
-  - https://www.microsoft.com/licensing/terms/
+  - https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
+  - https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
 verified_on: 2026-11-29
-needs_verification: true
+needs_verification: false

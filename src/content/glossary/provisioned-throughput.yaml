@@ -1,0 +1,18 @@
+id: provisioned-throughput
+term: Provisioned throughput
+vendor: null
+track: ai
+definition: Reserved model capacity billed per unit of throughput and time (Azure PTUs, Bedrock
+  model units) instead of per token.
+why_it_matters: It gives predictable performance and cost for steady workloads but is paid even when
+  unused. Combine it with on-demand tokens for peaks.
+related_metrics:
+  - azure-openai-ptu
+  - aws-bedrock-model-unit
+related_terms:
+  - pay-as-you-go
+sources:
+  - https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+  - https://aws.amazon.com/bedrock/pricing/
+verified_on: 2026-11-29
+needs_verification: false

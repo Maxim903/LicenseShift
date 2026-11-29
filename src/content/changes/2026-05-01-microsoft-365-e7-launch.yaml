@@ -1,0 +1,18 @@
+id: 2026-05-01-microsoft-365-e7-launch
+title: Microsoft 365 E7 launches at $99 per user per month
+vendor: microsoft
+offers:
+  - microsoft-365-e7
+track: ai
+type: new-offer
+severity: medium
+announced_on: null
+effective_on: 2026-05-01
+summary: Microsoft 365 E7 became generally available on May 1, 2026 at $99 per user per month. It
+  bundles Microsoft 365 E5, Microsoft 365 Copilot, Microsoft Entra Suite and Agent 365.
+buyer_impact: E7 can cost less than buying its components separately, but only if all of them are
+  needed. Advanced AI and agents still consume Copilot Credits on top of the suite price.
+sources:
+  - https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295
+verified_on: 2026-11-29
+needs_verification: false

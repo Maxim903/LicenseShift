@@ -1,0 +1,18 @@
+id: 2025-12-01-microsoft-copilot-business-launch
+title: Microsoft 365 Copilot Business SKUs, bundles and promotions launch in CSP
+vendor: microsoft
+offers:
+  - microsoft-365-copilot-business
+track: ai
+type: new-offer
+severity: medium
+announced_on: 2025-12-04
+effective_on: 2025-12-01
+summary: From December 1, 2025, new Microsoft 365 Copilot Business SKUs, bundles and promotional
+  offers for small and medium businesses are available through Cloud Solution Provider partners.
+buyer_impact: Smaller organisations get a lower-priced Copilot offer. Compare promotional first-year
+  prices with list prices at renewal.
+sources:
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2025-december
+verified_on: 2026-11-29
+needs_verification: false

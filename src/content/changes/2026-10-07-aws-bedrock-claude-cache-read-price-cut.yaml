@@ -1,0 +1,18 @@
+id: 2026-10-07-aws-bedrock-claude-cache-read-price-cut
+title: Amazon Bedrock halves cache read pricing for Claude Sonnet 5.5
+vendor: aws
+offers:
+  - aws-bedrock
+track: ai
+type: price-decrease
+severity: low
+announced_on: null
+effective_on: 2026-10-07
+summary: From October 7, 2026, the price of cache reads for Claude Sonnet 5.5 on Amazon Bedrock is
+  reduced by 50% from the prior rate.
+buyer_impact: Workloads that reuse long prompts or context benefit most. Check that prompt caching
+  is enabled where the model supports it.
+sources:
+  - https://aws.amazon.com/bedrock/pricing/
+verified_on: 2026-11-29
+needs_verification: false

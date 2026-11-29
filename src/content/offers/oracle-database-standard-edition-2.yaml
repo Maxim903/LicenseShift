@@ -1,0 +1,35 @@
+id: oracle-database-standard-edition-2
+vendor: oracle
+name: Oracle Database Standard Edition 2
+track: software
+category: database
+licensing_models:
+  - per-processor
+  - per-user
+  - perpetual
+metrics:
+  - metric: oracle-processor
+    role: primary
+  - metric: oracle-named-user-plus
+    role: secondary
+list_prices:
+  - label: Processor licence (counted per occupied socket)
+    metric: oracle-processor
+    amount: 17500
+    currency: USD
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+  - label: Named User Plus licence
+    metric: oracle-named-user-plus
+    amount: 350
+    currency: USD
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+key_terms:
+  - For Standard Edition 2, a processor is counted as an occupied socket.
+buyer_risks:
+  - Server and socket restrictions apply to Standard Edition 2.
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+verified_on: 2026-11-29
+needs_verification: false

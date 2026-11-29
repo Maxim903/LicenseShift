@@ -1,0 +1,17 @@
+id: end-of-sale
+term: End of sale
+vendor: null
+track: software
+definition: The date after which a product, edition or offer can no longer be purchased by new
+  customers, or at all, while existing subscriptions may continue for a period.
+why_it_matters: End of sale often precedes end of life. Check renewal and expansion rights for
+  existing licences and plan migrations before the last purchase date.
+related_metrics: []
+related_terms:
+  - end-of-support
+  - perpetual-to-subscription
+sources:
+  - https://www.atlassian.com/licensing/data-center-end-of-life
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2026-october
+verified_on: 2026-11-29
+needs_verification: false

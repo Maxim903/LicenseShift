@@ -1,0 +1,20 @@
+id: 2025-08-01-adobe-creative-cloud-pro-uk
+title: Creative Cloud All Apps becomes Creative Cloud Pro in the UK, with 4,000 monthly generative credits
+vendor: adobe
+offers:
+  - adobe-creative-cloud
+track: ai
+type: bundling-change
+severity: medium
+announced_on: 2025-07-01
+effective_on: 2025-08-01
+summary: Adobe is renaming Creative Cloud All Apps to Creative Cloud Pro, with unlimited standard
+  image and vector features and 4,000 monthly generative credits for premium video, audio and image
+  generation. In the UK, plans are renamed from August 1, 2025 and the Creative Cloud Pro price
+  applies at renewal on or after that date.
+buyer_impact: The renewal price follows the new plan. Check whether users need premium generative
+  features or whether a lower plan is sufficient.
+sources:
+  - https://blog.adobe.com/en/publish/2025/07/01/creative-cloud-pro-brings-new-tools-and-creative-controls-1
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,45 @@
+id: oracle-processor
+name: Processor (Oracle)
+vendor: oracle
+track: software
+family: capacity
+generic_equivalent: processor
+definition: "Oracle’s capacity metric: all processors where the programs are installed or running,
+  computed as cores multiplied by Oracle’s core processor licensing factor."
+what_is_counted: Total cores of every processor where the program is installed and/or running,
+  multiplied by the core factor; Standard Edition products count occupied sockets instead.
+counting_rules:
+  - rule: Licences required = total cores × core factor from the Oracle Processor Core Factor Table;
+      cores are aggregated before multiplying and fractions are rounded up.
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+  - rule: For Standard Edition One, Standard Edition 2 and Standard Edition programs, a processor is
+      counted as an occupied socket.
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+  - rule: Programs licensed per processor may be accessed by internal and third-party users.
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+minimums: []
+factors:
+  - rule: Core factor for processors not listed in the Core Processor Factor Table (“all other multicore
+      chips”).
+    value: 1
+    unit: factor
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+pack_sizes: []
+virtualization_rules: The count covers all processors where the program is installed or running;
+  check Oracle’s partitioning policy for virtualised environments.
+multiplexing_indirect_access: null
+ai_and_agents: Not user-based; agents do not change the processor count.
+measurement: null
+audit_risks:
+  - Virtualised clusters where the program could run on more hosts than intended.
+common_pitfalls:
+  - Forgetting to round up after applying the core factor.
+optimization_levers: []
+related_metrics:
+  - processor
+  - oracle-named-user-plus
+history: []
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+verified_on: 2026-11-29
+needs_verification: false

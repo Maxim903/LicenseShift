@@ -1,0 +1,34 @@
+id: action-conversation
+name: Action / conversation
+vendor: null
+track: ai
+family: ai-consumption
+generic_equivalent: null
+definition: Outcome-style AI units that charge per conversation handled by an agent or per action an
+  agent performs, rather than per token or per user.
+what_is_counted: Each conversation, or each action within a conversation (updating a record,
+  answering a question, running a flow), as defined by the vendor.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: "Built for agents: the bill follows what agents do. A per-action model makes
+  multi-step agents cost more than simple ones; a per-conversation model charges the same for both."
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Comparing a price per action with a price per conversation without knowing the average number of
+    actions per conversation.
+optimization_levers:
+  - Measure actions per conversation on a pilot before choosing the model.
+related_metrics:
+  - credit
+  - token
+history: []
+sources:
+  - https://www.salesforce.com/blog/flex-credits/
+  - https://www.salesforce.com/agentforce/pricing/
+verified_on: 2026-11-29
+needs_verification: false

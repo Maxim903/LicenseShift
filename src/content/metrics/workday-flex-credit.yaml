@@ -1,0 +1,33 @@
+id: workday-flex-credit
+name: Flex Credit (Workday)
+vendor: workday
+track: ai
+family: ai-consumption
+generic_equivalent: credit
+definition: Workday’s usage-based pricing unit for AI agents and platform innovations, bought in
+  bulk and applied across eligible agents.
+what_is_counted: Credits consumed by the work the AI completes, according to Workday’s rates per
+  capability, rather than by tokens.
+counting_rules:
+  - rule: The Flex Credits subscription is an annual purchase of credits, with top-ups available on
+      Workday Marketplace.
+    source: https://www.workday.com/en-us/ai-agents/ai-flex-credits.html
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: "Designed for agents: credits follow the work agents complete, not the number of users."
+measurement: Platform Consumption Console.
+fungibility: Credits can be redirected between capabilities without a new procurement cycle.
+audit_risks: []
+common_pitfalls: []
+optimization_levers:
+  - Use complimentary credits and non-production testing to measure consumption before buying.
+related_metrics:
+  - credit
+history: []
+sources:
+  - https://www.workday.com/en-us/ai-agents/ai-flex-credits.html
+verified_on: 2026-11-29
+needs_verification: false

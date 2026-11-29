@@ -2,15 +2,17 @@ id: true-up
 term: True-up
 vendor: null
 track: software
-definition: >
-  A periodic reconciliation, usually annual, in which the customer reports and pays
-  for licences added during the period under an enterprise agreement.
-why_it_matters: >
-  Usage added during the year is billed at the true-up, often at the price list of
-  that moment. Without tracking deployments, the true-up can be a large, unplanned cost.
-related_metrics: [microsoft-per-user-subscription]
-related_terms: [software-assurance]
+definition: A periodic reconciliation, usually annual, in which the customer reports the licences
+  added during the period of an enterprise agreement and pays for them. Microsoft’s Enterprise
+  Agreement accounts for added users, devices and products through this annual process.
+why_it_matters: Usage added during the year is billed at the true-up, often at the prices in force
+  at that time. Without tracking deployments, the true-up can be a large and unplanned cost.
+related_metrics:
+  - microsoft-per-user-subscription
+related_terms:
+  - enterprise-agreement
+  - software-assurance
 sources:
   - https://www.microsoft.com/en-us/licensing/licensing-programs/enterprise
 verified_on: 2026-11-29
-needs_verification: true
+needs_verification: false

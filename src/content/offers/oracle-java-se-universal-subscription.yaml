@@ -1,0 +1,59 @@
+id: oracle-java-se-universal-subscription
+vendor: oracle
+name: Oracle Java SE Universal Subscription
+track: software
+category: runtime
+licensing_models:
+  - per-employee
+  - subscription
+metrics:
+  - metric: oracle-java-employee
+    role: primary
+list_prices:
+  - label: Per employee / month, 3,000–9,999 employees
+    metric: oracle-java-employee
+    amount: 10.5
+    currency: USD
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+  - label: Per employee / month, 10,000–19,999 employees
+    metric: oracle-java-employee
+    amount: 8.25
+    currency: USD
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+  - label: Per employee / month, 20,000–29,999 employees
+    metric: oracle-java-employee
+    amount: 6.75
+    currency: USD
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+  - label: Per employee / month, 30,000–39,999 employees
+    metric: oracle-java-employee
+    amount: 5.7
+    currency: USD
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+  - label: Per employee / month, 40,000–49,999 employees
+    metric: oracle-java-employee
+    amount: 5.25
+    currency: USD
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+  - label: Up to 500 employees, per year (SMB pricing, direct only)
+    metric: oracle-java-employee
+    amount: 10000
+    currency: USD
+    as_of: 2026-10-08
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+key_terms:
+  - Priced on the total employee count, including part-time and temporary staff and contractors in
+    Oracle’s examples.
+  - Minimum term of one year; renewal at the then-current fees.
+buyer_risks:
+  - If the subscription is not renewed, the right to use the programs ends and they must be
+    uninstalled.
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/java-se-subscription-pricelist-5028356.pdf
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,18 @@
+id: 2026-07-01-servicenow-legacy-tiers-end-of-sale
+title: ServiceNow legacy package tiers reach end of sale
+vendor: servicenow
+offers:
+  - servicenow-ai-native-tiers
+track: software
+type: end-of-sale
+severity: high
+announced_on: null
+effective_on: 2026-07-01
+summary: Legacy ServiceNow package SKUs (Standard, Pro, Pro Plus, Enterprise, Enterprise Plus) reach
+  end of sale on July 1, 2026, after the introduction of the AI-native tiers.
+buyer_impact: Renewals around or after this date move to the new tiers. Remove shelfware before
+  migration, since the migration sets the new baseline.
+sources:
+  - https://www.servicenow.com/community/upgrades-and-patching-forum/servicenow-ai-native-licensing-in-2026-a-practical-guide-to/m-p/3565858
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,19 @@
+id: 2023-11-01-adobe-creative-cloud-price-increase
+title: Adobe raises Creative Cloud individual plan prices
+vendor: adobe
+offers:
+  - adobe-creative-cloud
+track: software
+type: price-increase
+severity: medium
+announced_on: 2023-09-13
+effective_on: 2023-11-01
+summary: From November 2023, Creative Cloud individual plan prices increased, for example Single App
+  from $20.99 to $22.99 per month and All Apps from $54.99 to $59.99 per month, as plans began to
+  include Generative Credits.
+buyer_impact: Renewals after the effective date are priced higher. Check whether team or enterprise
+  agreements protect prices until renewal.
+sources:
+  - https://blog.adobe.com/en/publish/2023/09/13/ai-creative-cloud-release-pricing-update
+verified_on: 2026-11-29
+needs_verification: false

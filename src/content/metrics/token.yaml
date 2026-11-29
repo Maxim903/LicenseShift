@@ -1,0 +1,32 @@
+id: token
+name: Token
+vendor: null
+track: ai
+family: ai-consumption
+generic_equivalent: null
+definition: The unit in which language models read and write text. Model APIs price input tokens and
+  output tokens separately, usually per million tokens.
+what_is_counted: Tokens sent to the model (input, sometimes with a lower price for cached input) and
+  tokens generated (output).
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: "Agents multiply tokens: each step re-sends context and instructions, so long-running
+  agents can consume far more tokens than a single prompt."
+measurement: Token counts returned by the API and cloud cost reports.
+audit_risks: []
+common_pitfalls:
+  - "Estimating cost from input tokens only: output tokens are usually several times more expensive."
+optimization_levers:
+  - Use caching, batch processing and smaller models for simple tasks where the vendor offers them.
+related_metrics:
+  - credit
+  - api-call
+history: []
+sources:
+  - https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,22 @@
+id: 2026-12-01-microsoft-copilot-no-base-subscription
+title: Microsoft 365 Copilot can be bought without a Microsoft 365 base subscription
+vendor: microsoft
+offers:
+  - microsoft-365-copilot
+  - microsoft-365-copilot-business
+track: ai
+type: bundling-change
+severity: medium
+announced_on: null
+effective_on: 2026-12-01
+summary: From December 1, 2026, new Microsoft 365 Copilot and Copilot Business offers no longer
+  require a qualifying Microsoft 365 base subscription and are priced the same as the current
+  offers. The existing offers were renamed “(add-on)” on October 16, 2026 and reach end of sale in
+  CSP on December 1, 2026; existing customers can still renew them.
+buyer_impact: Copilot can now be licensed for users who do not have a Microsoft 365 suite. New
+  purchases use new product and SKU identifiers, so check quotes and renewal paths for add-on
+  subscriptions.
+sources:
+  - https://learn.microsoft.com/en-us/partner-center/announcements/2026-october
+verified_on: 2026-11-29
+needs_verification: false

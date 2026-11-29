@@ -1,0 +1,18 @@
+id: enterprise-agreement
+term: Enterprise Agreement
+vendor: microsoft
+track: software
+definition: Microsoft’s volume licensing agreement for organisations with 500 or more users or
+  devices, with a minimum three-year term, under which products can be added during the term and
+  reconciled annually.
+why_it_matters: The agreement sets price protection, true-up rules and renewal conditions. Review
+  them before each anniversary and well before the end of the term.
+related_metrics:
+  - microsoft-per-user-subscription
+related_terms:
+  - true-up
+  - software-assurance
+sources:
+  - https://www.microsoft.com/en-us/licensing/licensing-programs/enterprise
+verified_on: 2026-11-29
+needs_verification: false

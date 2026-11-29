@@ -1,0 +1,33 @@
+id: instance
+name: Instance / server
+vendor: null
+track: software
+family: instance
+generic_equivalent: null
+definition: A licence per installed copy, server, environment or tenant, regardless of its size or
+  number of users.
+what_is_counted: Each installation, server, virtual server or environment running the software, as
+  defined by the vendor.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Usually unaffected by agents, unless agents require additional environments or instances.
+measurement: null
+audit_risks:
+  - Copies installed on images, templates or developer machines.
+common_pitfalls:
+  - Forgetting non-production copies such as test or disaster recovery environments.
+optimization_levers:
+  - Decommission unused instances and document any standby rights the vendor grants.
+related_metrics:
+  - core
+  - device
+history: []
+sources:
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+  - https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+verified_on: 2026-11-29
+needs_verification: false

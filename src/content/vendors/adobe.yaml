@@ -1,0 +1,8 @@
+id: adobe
+name: Adobe
+website: https://www.adobe.com
+tracks:
+  - ai
+  - software
+summary: Licenses Creative Cloud by named-user subscription. Generative AI features in Creative
+  Cloud and Firefly consume generative credits allocated by plan.

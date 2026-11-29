@@ -1,0 +1,25 @@
+id: 2023-09-13-adobe-generative-credits
+title: Adobe introduces Generative Credits across Creative Cloud, Firefly and Express plans
+vendor: adobe
+offers:
+  - adobe-creative-cloud
+track: ai
+type: billing-model-change
+severity: medium
+announced_on: 2023-09-13
+effective_on: 2023-09-13
+metric_change:
+  from:
+    - adobe-named-user
+  to:
+    - adobe-named-user
+    - adobe-generative-credit
+summary: "Adobe introduced a credit-based model for generative AI: paid Creative Cloud, Firefly and
+  Express plans include a monthly allocation of fast Generative Credits, and free plans receive
+  monthly credits."
+buyer_impact: Generative AI usage is metered per plan. Heavy users may need higher plans or
+  additional credits; check allocations per plan when choosing licences.
+sources:
+  - https://blog.adobe.com/en/publish/2023/09/13/ai-creative-cloud-release-pricing-update
+verified_on: 2026-11-29
+needs_verification: false

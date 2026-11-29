@@ -1,0 +1,33 @@
+id: microsoft-per-device-esu
+name: Per device (Windows 10 Extended Security Updates)
+vendor: microsoft
+track: software
+family: device
+generic_equivalent: device
+definition: Annual paid subscription per enrolled Windows 10 device to keep receiving security
+  updates after end of support.
+what_is_counted: Each Windows 10 device (version 22H2) enrolled in the ESU program.
+counting_rules:
+  - rule: Commercial ESU is available for up to three years after end of support, and the price doubles
+      each consecutive year.
+    source: https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers:
+  - Limit ESU to devices that cannot be upgraded or replaced in time; endpoints connecting to
+    Windows 365 Cloud PCs are entitled to ESU with an active subscription.
+related_metrics:
+  - device
+history:
+  - change: 2025-10-14-microsoft-windows-10-end-of-support
+sources:
+  - https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates
+verified_on: 2026-11-29
+needs_verification: false

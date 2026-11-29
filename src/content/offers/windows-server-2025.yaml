@@ -1,0 +1,40 @@
+id: windows-server-2025
+vendor: microsoft
+name: Windows Server 2025
+track: software
+category: os-server
+licensing_models:
+  - per-core
+  - perpetual
+metrics:
+  - metric: microsoft-per-core-windows-server
+    role: primary
+list_prices:
+  - label: Standard edition, 16 core licences (suggested MSRP)
+    metric: microsoft-per-core-windows-server
+    amount: 1176
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/windows-server/pricing
+  - label: Datacenter edition, 16 core licences (suggested MSRP)
+    metric: microsoft-per-core-windows-server
+    amount: 6771
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/windows-server/pricing
+  - label: Pay-as-you-go, per CPU core / month
+    metric: microsoft-per-core-windows-server
+    amount: 33.58
+    currency: USD
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/windows-server/pricing
+key_terms:
+  - Minimum of 8 core licences per processor and 16 per server.
+  - CALs required for every user or device accessing the server.
+buyer_risks:
+  - Small servers are licensed at the 16-core minimum.
+sources:
+  - https://www.microsoft.com/en-us/windows-server/pricing
+  - https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,36 @@
+id: adobe-creative-cloud
+vendor: adobe
+name: Adobe Creative Cloud
+track: software
+category: creative
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: adobe-named-user
+    role: primary
+  - metric: adobe-generative-credit
+    role: consumption
+list_prices:
+  - label: All Apps, individual, per month (from 2023-11-01)
+    metric: adobe-named-user
+    amount: 59.99
+    currency: USD
+    as_of: 2023-11-01
+    source: https://blog.adobe.com/en/publish/2023/09/13/ai-creative-cloud-release-pricing-update
+  - label: Single App, individual, per month (from 2023-11-01)
+    metric: adobe-named-user
+    amount: 22.99
+    currency: USD
+    as_of: 2023-11-01
+    source: https://blog.adobe.com/en/publish/2023/09/13/ai-creative-cloud-release-pricing-update
+key_terms:
+  - Creative Cloud All Apps was renamed Creative Cloud Pro, with 4,000 monthly generative credits
+    for premium features.
+buyer_risks:
+  - Plan renames can come with price changes at the next renewal.
+sources:
+  - https://blog.adobe.com/en/publish/2023/09/13/ai-creative-cloud-release-pricing-update
+  - https://blog.adobe.com/en/publish/2025/07/01/creative-cloud-pro-brings-new-tools-and-creative-controls-1
+verified_on: 2026-11-29
+needs_verification: false

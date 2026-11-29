@@ -1,0 +1,8 @@
+id: servicenow
+name: ServiceNow
+website: https://www.servicenow.com
+tracks:
+  - ai
+  - software
+summary: Licenses its platform by user role and package tier. Since April 2026, three AI-native
+  tiers bundle Now Assist, with AI usage counted in assists from a tenant-level pool.

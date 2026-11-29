@@ -1,0 +1,53 @@
+id: microsoft-per-core-windows-server
+name: Per core + CAL (Windows Server)
+vendor: microsoft
+track: software
+family: capacity
+generic_equivalent: core
+definition: Windows Server Standard and Datacenter are licensed per physical core of the server,
+  plus client access licences (CALs) for users or devices accessing it.
+what_is_counted: All physical cores of the licensed server, subject to minimums, plus a CAL (or
+  External Connector) for each user or device accessing the server.
+counting_rules:
+  - rule: The number of core licences equals the number of physical cores on the licensed server,
+      subject to minimums per processor and per server.
+    source: https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+  - rule: User access requires CALs or an External Connector.
+    source: https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+minimums:
+  - rule: Minimum core licences per physical processor.
+    value: 8
+    unit: core licences
+    source: https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+  - rule: Minimum core licences per server.
+    value: 16
+    unit: core licences
+    source: https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+factors: []
+pack_sizes:
+  - rule: Windows Server 2025 core licences are sold in 16-packs (list prices are quoted for 16 core
+      licences).
+    value: 16
+    unit: cores
+    source: https://www.microsoft.com/en-us/windows-server/pricing
+virtualization_rules: Standard edition allows two virtual operating system environments per fully
+  licensed server; Microsoft presents Datacenter as the edition for unlimited virtualisation.
+  Customers without unlimited virtualisation can add machines with pay-as-you-go licensing.
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - "Licensing only the cores used by virtual machines: Windows Server per-core licensing counts the
+    physical cores of the host."
+optimization_levers:
+  - Compare Standard (stacked for more VMs) with Datacenter on hosts running many virtual machines.
+related_metrics:
+  - core
+  - microsoft-sql-per-core
+history: []
+sources:
+  - https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/EAEAS
+  - https://www.microsoft.com/en-us/windows-server/pricing
+verified_on: 2026-11-29
+needs_verification: false

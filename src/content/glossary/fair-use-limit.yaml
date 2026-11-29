@@ -1,0 +1,16 @@
+id: fair-use-limit
+term: Fair-use limit
+vendor: null
+track: ai
+definition: "A usage ceiling attached to a per-user AI licence: beyond it, users are slowed down,
+  moved to cheaper models or asked to consume credits."
+why_it_matters: A per-user price does not always mean unlimited usage. Ask what happens at the limit
+  and whether overage is billed automatically.
+related_metrics:
+  - microsoft-per-user-subscription
+related_terms:
+  - spending-limit
+sources:
+  - https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416
+verified_on: 2026-11-29
+needs_verification: false

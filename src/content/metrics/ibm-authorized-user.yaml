@@ -1,0 +1,27 @@
+id: ibm-authorized-user
+name: Authorized User (IBM)
+vendor: ibm
+track: software
+family: user
+generic_equivalent: named-user
+definition: A unique person given access to the program, who may use any number of installations.
+what_is_counted: Each unique person given access to the program.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics:
+  - named-user
+  - ibm-concurrent-user
+history: []
+sources:
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,16 @@
+id: google-gemini-enterprise
+offer: google-gemini-enterprise
+track: ai
+simulator: ai
+currency: USD
+parameters:
+  - key: price_per_seat_month
+    label: Gemini Enterprise Business edition, per seat per month
+    value: 21
+    unit: USD per seat per month
+    as_of: 2026-11-29
+    source: https://cloud.google.com/gemini-enterprise/business
+    metric: named-user
+    editable: true
+verified_on: 2026-11-29
+needs_verification: false

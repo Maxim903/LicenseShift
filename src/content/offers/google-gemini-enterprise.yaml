@@ -1,0 +1,26 @@
+id: google-gemini-enterprise
+vendor: google
+name: Gemini Enterprise
+track: ai
+category: ai-agents
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: named-user
+    role: primary
+list_prices:
+  - label: Business edition, per seat / month (starting price)
+    metric: named-user
+    amount: 21
+    currency: USD
+    as_of: 2026-11-29
+    source: https://cloud.google.com/gemini-enterprise/business
+key_terms:
+  - Business edition offered with a 30-day trial.
+buyer_risks:
+  - Higher editions are priced separately; check which agent capabilities each edition includes.
+sources:
+  - https://cloud.google.com/gemini-enterprise/business
+verified_on: 2026-11-29
+needs_verification: false

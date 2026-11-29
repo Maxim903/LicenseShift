@@ -1,0 +1,24 @@
+id: workday-ai-agents
+vendor: workday
+name: Workday AI agents (Flex Credits)
+track: ai
+category: ai-agents
+licensing_models:
+  - credits
+  - consumption
+metrics:
+  - metric: workday-flex-credit
+    role: consumption
+list_prices:
+  - label: Flex Credits
+    metric: workday-flex-credit
+    amount: null
+    note: No public price per credit found at the last verification.
+key_terms:
+  - Annual purchase of credits, top-ups through Workday Marketplace, complimentary credits to start.
+buyer_risks:
+  - Credit rates per agent capability determine cost; ask for the rate card before signing.
+sources:
+  - https://www.workday.com/en-us/ai-agents/ai-flex-credits.html
+verified_on: 2026-11-29
+needs_verification: false

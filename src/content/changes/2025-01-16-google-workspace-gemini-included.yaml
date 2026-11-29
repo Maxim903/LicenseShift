@@ -1,0 +1,21 @@
+id: 2025-01-16-google-workspace-gemini-included
+title: Gemini AI included in Google Workspace Business and Enterprise plans, with plan price adjustments
+vendor: google
+offers:
+  - google-workspace
+track: ai
+type: bundling-change
+severity: medium
+announced_on: 2025-01-15
+effective_on: 2025-01-16
+summary: Google included its Gemini AI features in Workspace Business and Enterprise plans and
+  stopped selling the Gemini Business, Gemini Enterprise, AI Meetings & Messaging and AI Security
+  add-ons. New pricing applied to new customers from January 16, 2025; existing customers were
+  informed by email.
+buyer_impact: Customers who did not buy Gemini add-ons pay more for their plan, while former add-on
+  buyers no longer pay separately. Check the new price at renewal and whether AI features need to be
+  configured or restricted by policy.
+sources:
+  - https://workspaceupdates.googleblog.com/2025/01/expanding-google-ai-to-more-of-google-workspace.html
+verified_on: 2026-11-29
+needs_verification: false

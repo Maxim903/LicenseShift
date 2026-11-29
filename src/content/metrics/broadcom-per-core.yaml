@@ -1,0 +1,39 @@
+id: broadcom-per-core
+name: Per core (VMware Cloud Foundation / vSphere Foundation)
+vendor: broadcom
+track: software
+family: capacity
+generic_equivalent: core
+definition: VMware Cloud Foundation and vSphere Foundation subscriptions are licensed per physical
+  CPU core of the ESXi hosts, with a minimum per CPU.
+what_is_counted: All physical CPU cores across the ESXi hosts to be licensed, with at least 16 cores
+  counted per CPU.
+counting_rules:
+  - rule: Core licensing is based on the total number of physical CPU cores across all ESXi hosts to be
+      licensed.
+    source: https://knowledge.broadcom.com/external/article/313548/counting-cores-for-vmware-cloud-foundati.html
+minimums:
+  - rule: Minimum physical cores licensed per CPU, even if the CPU has fewer cores.
+    value: 16
+    unit: cores per CPU
+    source: https://knowledge.broadcom.com/external/article/313548/counting-cores-for-vmware-cloud-foundati.html
+factors: []
+pack_sizes: []
+virtualization_rules: Licensing follows physical hosts, not virtual machines. vSAN capacity is
+  licensed separately in TiB.
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls:
+  - Hosts with small CPUs pay for 16 cores per CPU.
+optimization_levers:
+  - Consolidate workloads on fewer, denser hosts before renewal.
+related_metrics:
+  - core
+history:
+  - change: 2023-12-11-broadcom-vmware-subscription-only
+sources:
+  - https://knowledge.broadcom.com/external/article/313548/counting-cores-for-vmware-cloud-foundati.html
+verified_on: 2026-11-29
+needs_verification: false

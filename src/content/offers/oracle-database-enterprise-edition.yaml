@@ -1,0 +1,49 @@
+id: oracle-database-enterprise-edition
+vendor: oracle
+name: Oracle Database Enterprise Edition
+track: software
+category: database
+licensing_models:
+  - per-processor
+  - per-user
+  - perpetual
+metrics:
+  - metric: oracle-processor
+    role: primary
+  - metric: oracle-named-user-plus
+    role: secondary
+list_prices:
+  - label: Processor licence
+    metric: oracle-processor
+    amount: 47500
+    currency: USD
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+  - label: Processor, Software Update License & Support per year
+    metric: oracle-processor
+    amount: 10450
+    currency: USD
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+  - label: Named User Plus licence
+    metric: oracle-named-user-plus
+    amount: 950
+    currency: USD
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+  - label: Named User Plus, Software Update License & Support per year
+    metric: oracle-named-user-plus
+    amount: 209
+    currency: USD
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+key_terms:
+  - Processor licences = cores × core factor, rounded up.
+  - Annual support is quoted at 22% of the licence price in the price list.
+buyer_risks:
+  - Options and packs are licensed on the same metric and quantity as the database.
+sources:
+  - https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+  - https://www.oracle.com/corporate/pricing/
+verified_on: 2026-11-29
+needs_verification: false

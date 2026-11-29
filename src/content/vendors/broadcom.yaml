@@ -1,0 +1,7 @@
+id: broadcom
+name: Broadcom (VMware)
+website: https://www.broadcom.com
+tracks:
+  - software
+summary: Sells VMware software as subscriptions only, mainly through VMware Cloud Foundation and
+  VMware vSphere Foundation, licensed per physical core with a minimum per CPU.

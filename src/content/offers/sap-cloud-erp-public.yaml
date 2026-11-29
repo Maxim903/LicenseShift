@@ -1,0 +1,23 @@
+id: sap-cloud-erp-public
+vendor: sap
+name: SAP Cloud ERP (public edition)
+track: software
+category: erp
+licensing_models:
+  - per-user
+  - subscription
+metrics:
+  - metric: sap-pupm
+    role: primary
+  - metric: sap-digital-access-document
+    role: secondary
+list_prices: []
+key_terms:
+  - Users are licensed per user per month by user type.
+buyer_risks:
+  - User types are tied to the packages bought; adding capabilities can change the user type
+    required.
+sources:
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+verified_on: 2026-11-29
+needs_verification: false

@@ -1,0 +1,44 @@
+id: sap-ai-unit
+name: AI Unit
+vendor: sap
+track: ai
+family: ai-consumption
+generic_equivalent: credit
+definition: "SAP’s standardised consumption currency for Premium AI: a shared pool of credits usable
+  across eligible AI services and agents."
+what_is_counted: Units consumed when AI performs a task (processing a document, generating a
+  prediction, running an agent action); each capability has its own consumption metric.
+counting_rules:
+  - rule: Units are consumed only when AI performs a task, according to the consumption metric defined
+      for each capability.
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+  - rule: Base AI (Joule base interactions and embedded AI) is included in cloud subscriptions and does
+      not consume AI Units.
+    source: https://www.sap.com/products/artificial-intelligence/pricing.html
+minimums: []
+factors: []
+pack_sizes:
+  - rule: AI Units are purchased annually in blocks of 100.
+    value: 100
+    unit: AI Units
+    source: https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: Agents and agentic features of Premium AI are priced on AI Units consumed per action.
+measurement: Consumption and balances are managed in SAP for Me.
+expiry: Unused AI Units expire after 12 months.
+fungibility: The pool is shared across eligible AI services and solutions, without committing to use
+  cases in advance.
+audit_risks: []
+common_pitfalls:
+  - "Buying a large annual block before adoption is proven: unused units expire after 12 months."
+optimization_levers:
+  - Use Base AI where it is sufficient, and buy AI Units in blocks sized on measured consumption.
+related_metrics:
+  - credit
+history: []
+sources:
+  - https://learning.sap.com/courses/exploring-sap-cloud-erp/understanding-subscription-licensing_b664e32d-b9fb-487f-8f64-5f19894d3d9f
+  - https://www.sap.com/products/artificial-intelligence/pricing.html
+verified_on: 2026-11-29
+needs_verification: false

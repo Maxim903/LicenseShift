@@ -1,0 +1,28 @@
+id: ibm-concurrent-user
+name: Concurrent User (IBM)
+vendor: ibm
+track: software
+family: user
+generic_equivalent: concurrent-user
+definition: A person accessing the program at a given point in time; a person with several
+  simultaneous sessions counts once.
+what_is_counted: The maximum number of people accessing the program at the same time.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics:
+  - concurrent-user
+  - ibm-authorized-user
+history: []
+sources:
+  - https://www.ibm.com/software/passportadvantage/about_software_licensing.html
+verified_on: 2026-11-29
+needs_verification: false
