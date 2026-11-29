@@ -1,10 +1,10 @@
 /** /og/default.png and /og/changes/<id>.png, generated at build time. */
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getSiteData, vendorName } from '../../lib/data/site';
+import { getPublishedPosts, getSiteData, vendorName } from '../../lib/data/site';
 import { renderOg, type OgCard } from '../../lib/og';
 import { formatDate } from '../../lib/format';
 import { SEVERITY_LABELS, CHANGE_TYPE_LABELS } from '../../lib/data/labels';
-import { SITE } from '../../config';
+import { AUTHOR, SITE } from '../../config';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const site = await getSiteData();
@@ -23,6 +23,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
           badge: c.severity === 'high' ? SEVERITY_LABELS.high : undefined,
         },
       },
+    });
+  }
+  for (const p of await getPublishedPosts()) {
+    paths.push({
+      params: { slug: `blog/${p.id}` },
+      props: { card: { eyebrow: 'Blog', title: p.data.title, meta: `${AUTHOR.name} · ${formatDate(p.data.pubDate)}`, accent: p.data.track === 'software' ? 'software' : 'ai' } },
     });
   }
   return paths;

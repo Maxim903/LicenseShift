@@ -1,28 +1,77 @@
 ---
 import { AUTHOR, DATA_LICENSE, DISCLAIMER, LINKS, SITE } from '../config';
 import { href } from '../lib/url';
+import AuthorBadge from './AuthorBadge.astro';
 const year = new Date().getFullYear();
+const columns = [
+  {
+    title: 'Explore',
+    links: [
+      ['AI Licensing', 'ai'],
+      ['Software Licensing', 'software'],
+      ['Timeline', 'timeline'],
+      ['Metrics', 'metrics'],
+      ['Blog', 'blog'],
+    ],
+  },
+  {
+    title: 'Tools',
+    links: [
+      ['AI Cost Simulator', 'simulators/ai'],
+      ['Software Cost Simulator', 'simulators/software'],
+      ['How the simulators work', 'simulators/methodology'],
+      ['Glossary', 'glossary'],
+    ],
+  },
+  {
+    title: 'Open data & feeds',
+    links: [
+      ['Download the data', 'data'],
+      ['All changes (RSS)', 'rss.xml'],
+      ['AI changes (RSS)', 'rss-ai.xml'],
+      ['Blog (RSS)', 'blog/rss.xml'],
+    ],
+  },
+] as const;
 ---
 
-<footer class="border-t border-slate-200 bg-slate-50 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-  <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-2">
-    <div class="space-y-2">
-      <p class="font-semibold text-slate-900 dark:text-slate-100">{SITE.name}</p>
-      <p>{DISCLAIMER}</p>
-      <p>
-        <a class="underline" href={href('data')}>Open data</a> under <a class="underline" href={DATA_LICENSE.url}>{DATA_LICENSE.name}</a>. Code under MIT.
+<footer class="mt-16 border-t border-slate-200 bg-white text-sm dark:border-slate-800 dark:bg-slate-900">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <div class="flex items-center gap-3">
+        <AuthorBadge />
+        <div>
+          <p class="font-serif text-base font-semibold text-slate-900 dark:text-slate-100">{AUTHOR.name}</p>
+          <p class="text-slate-600 dark:text-slate-400">{AUTHOR.role}</p>
+        </div>
+      </div>
+      <p class="mt-4 max-w-sm text-slate-700 dark:text-slate-300">
+        {SITE.name} is an independent tracker I write and maintain. Corrections are welcome — every entry links to its sources.
+      </p>
+      <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+        {AUTHOR.linkedin && <a class="font-medium text-slate-900 underline-offset-2 hover:underline dark:text-slate-100" href={AUTHOR.linkedin} rel="me">LinkedIn</a>}
+        {AUTHOR.website && <a class="font-medium text-slate-900 underline-offset-2 hover:underline dark:text-slate-100" href={AUTHOR.website} rel="me">{new URL(AUTHOR.website).hostname}</a>}
+        {LINKS.newsletter && <a class="font-medium text-slate-900 underline-offset-2 hover:underline dark:text-slate-100" href={LINKS.newsletter}>Newsletter</a>}
+        <a class="font-medium text-slate-900 underline-offset-2 hover:underline dark:text-slate-100" href={LINKS.reportIssue}>Report an error</a>
       </p>
     </div>
-    <div class="space-y-2 sm:text-right">
-      <p>© {year} {AUTHOR.name} · {AUTHOR.role}</p>
-      <p class="flex flex-wrap gap-x-4 gap-y-1 sm:justify-end">
-        {LINKS.newsletter && <a class="underline font-semibold" href={LINKS.newsletter}>Subscribe to updates</a>}
-        <a class="underline" href={href('about')}>About</a>
-        {AUTHOR.linkedin && <a class="underline" href={AUTHOR.linkedin} rel="me">LinkedIn</a>}
-        {AUTHOR.website && <a class="underline" href={AUTHOR.website} rel="me">{new URL(AUTHOR.website).hostname}</a>}
-        <a class="underline" href={LINKS.repository}>GitHub</a>
-        <a class="underline" href={LINKS.reportIssue}>Report an error</a>
-      </p>
+    {
+      columns.map((col) => (
+        <nav aria-label={col.title}>
+          <p class="eyebrow">{col.title}</p>
+          <ul class="mt-3 space-y-2">
+            {col.links.map(([label, path]) => (
+              <li><a href={href(path)} class="text-slate-700 underline-offset-2 hover:text-slate-950 hover:underline dark:text-slate-300 dark:hover:text-white">{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="border-t border-slate-200 dark:border-slate-800">
+    <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-5 text-xs text-slate-600 dark:text-slate-400">
+      <p>{DISCLAIMER}</p>
+      <p>© {year} {AUTHOR.name} · Data under <a class="underline" href={DATA_LICENSE.url}>{DATA_LICENSE.name}</a> · Code under MIT · <a class="underline" href={href('about')}>About</a></p>
     </div>
   </div>
 </footer>

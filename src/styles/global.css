@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 /*
  * Design tokens (SPEC §6)
@@ -8,7 +9,23 @@
  * Dark mode follows the system preference (Tailwind's default `dark:` variant).
  */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Editorial serif for headings: system fonts only, nothing to download. */
+  --font-serif: Charter, 'Bitstream Charter', 'Sitka Text', 'Iowan Old Style', Cambria, Georgia, serif;
+
+  /* Warm neutrals: the "slate" scale used across the site is mapped to warm stone greys. */
+  --color-slate-50: oklch(98.5% 0.002 75);
+  --color-slate-100: oklch(96.8% 0.003 75);
+  --color-slate-200: oklch(92.3% 0.005 70);
+  --color-slate-300: oklch(86.9% 0.007 65);
+  --color-slate-400: oklch(70.9% 0.01 60);
+  --color-slate-500: oklch(55.3% 0.013 58);
+  --color-slate-600: oklch(44.4% 0.011 60);
+  --color-slate-700: oklch(37.4% 0.01 60);
+  --color-slate-800: oklch(26.8% 0.008 50);
+  --color-slate-900: oklch(21.6% 0.006 56);
+  --color-slate-950: oklch(15.5% 0.005 50);
+  --color-paper: oklch(98.9% 0.004 85);
 
   --color-ai-50: oklch(96.2% 0.018 272.314);
   --color-ai-100: oklch(93% 0.034 272.788);
@@ -44,7 +61,14 @@
     color-scheme: light dark;
   }
   body {
-    @apply bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-paper text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    font-feature-settings: 'kern', 'liga';
+  }
+  h1, h2 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ai-500;
@@ -65,6 +89,13 @@
     @apply mt-3;
   }
 
+  /* Wide tables inside articles scroll horizontally on small screens */
+  .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
   /* Simulator action buttons */
   .btn-sim {
     @apply rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800;
@@ -72,7 +103,16 @@
 
   /* Section heading used across pages */
   .section-title {
-    @apply text-2xl font-bold tracking-tight;
+    @apply font-serif text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgb(28_25_23/0.04)] transition dark:border-slate-800 dark:bg-slate-900;
+  }
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_8px_24px_-12px_rgb(28_25_23/0.18)] dark:hover:border-slate-700;
   }
 
   /* Definition-style detail rows on entry pages */

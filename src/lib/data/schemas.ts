@@ -360,3 +360,28 @@ export const SCHEMAS = {
   glossary: glossarySchema,
   pricing_rules: pricingRuleSchema,
 } as const;
+
+// ---------------------------------------------------------------------------
+// posts/ — blog articles (Markdown with frontmatter)
+// ---------------------------------------------------------------------------
+
+export const postSchema = z.strictObject({
+  title: text,
+  /** One or two sentences shown under the title and in listings. */
+  description: z.string().trim().min(40).max(260),
+  pubDate: isoDate,
+  updatedDate: isoDate.nullable().optional(),
+  track: z.enum(TRACKS_OR_BOTH),
+  tags: z.array(text).default([]),
+  /** Tracker entries discussed in the post (checked at build time). */
+  related: z
+    .strictObject({
+      changes: z.array(idSchema).default([]),
+      offers: z.array(idSchema).default([]),
+      metrics: z.array(idSchema).default([]),
+    })
+    .default({ changes: [], offers: [], metrics: [] }),
+  sources: sourcesSchema,
+  draft: z.boolean().default(false),
+});
+export type Post = z.infer<typeof postSchema>;

@@ -1,0 +1,113 @@
+---
+import { render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthorBadge from '../../components/AuthorBadge.astro';
+import { changeUrl, getPublishedPosts, getSiteData, metricUrl, offerUrl, type PostEntry } from '../../lib/data/site';
+import { AUTHOR, SITE } from '../../config';
+import { formatDate, hostname } from '../../lib/format';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: PostEntry };
+const entry = (await getCollection('posts')).find((p) => p.id === post.id)!;
+const { Content } = await render(entry);
+const site = await getSiteData();
+const d = post.data;
+const changes = d.related.changes.map((id) => site.changes.find((c) => c.id === id)!);
+const offers = d.related.offers.map((id) => site.offers.get(id)!);
+const metrics = d.related.metrics.map((id) => site.metrics.get(id)!);
+const others = (await getPublishedPosts()).filter((p) => p.id !== post.id).slice(0, 2);
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ld = {
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.pubDate,
+  dateModified: d.updatedDate ?? d.pubDate,
+  image: new URL(href(`og/blog/${post.id}.png`), Astro.site).toString(),
+  mainEntityOfPage: canonical,
+  author: { '@type': 'Person', name: AUTHOR.name, ...(AUTHOR.website ? { url: AUTHOR.website } : {}) },
+  publisher: { '@type': 'Organization', name: SITE.name, url: new URL(href(), Astro.site).toString() },
+  keywords: d.tags.join(', '),
+  citation: d.sources,
+};
+---
+
+<BaseLayout title={d.title} description={d.description} type="article" image={`og/blog/${post.id}.png`} jsonLd={[ld]}>
+  <article class="mx-auto max-w-3xl px-4 pb-16 pt-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-slate-600 dark:text-slate-400">
+      <a href={href('blog')} class="hover:underline">Blog</a>
+    </nav>
+    <header class="mt-4">
+      <h1 class="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{d.title}</h1>
+      <p class="mt-4 text-xl leading-relaxed text-slate-700 dark:text-slate-300">{d.description}</p>
+      <div class="mt-6 flex items-center gap-3 border-y border-slate-200 py-4 dark:border-slate-800">
+        <AuthorBadge />
+        <div class="text-sm">
+          <p class="font-medium text-slate-900 dark:text-slate-100">{AUTHOR.name}</p>
+          <p class="text-slate-600 dark:text-slate-400">
+            {AUTHOR.role} · <time datetime={d.pubDate}>{formatDate(d.pubDate)}</time>{d.updatedDate && <> · updated <time datetime={d.updatedDate}>{formatDate(d.updatedDate)}</time></>} · {post.readingMinutes} min read
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="prose prose-lg mt-8 max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-ai-700 prose-a:decoration-ai-300 prose-a:underline-offset-2 hover:prose-a:decoration-ai-700 prose-table:text-sm dark:prose-invert dark:prose-a:text-ai-300">
+      <Content />
+    </div>
+
+    {(changes.length > 0 || offers.length > 0 || metrics.length > 0) && (
+      <aside class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900" aria-labelledby="in-tracker">
+        <h2 id="in-tracker" class="font-serif text-xl font-semibold">In the tracker</h2>
+        {changes.length > 0 && (
+          <ul class="mt-3 space-y-2 text-sm">{changes.map((c) => <li><a href={changeUrl(c.id)} class="link">{c.title}</a> <span class="text-slate-500 dark:text-slate-400">· {formatDate(c.effective_on)}</span></li>)}</ul>
+        )}
+        {(offers.length > 0 || metrics.length > 0) && (
+          <p class="mt-4 flex flex-wrap gap-2 text-sm">
+            {offers.map((o) => <a href={offerUrl(o.id)} class="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">{o.name}</a>)}
+            {metrics.map((m) => <a href={metricUrl(m.id)} class="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">{m.name}</a>)}
+          </p>
+        )}
+      </aside>
+    )}
+
+    <section class="mt-10" aria-labelledby="sources">
+      <h2 id="sources" class="font-serif text-xl font-semibold">Sources</h2>
+      <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm">
+        {d.sources.map((s) => <li><a href={s} class="link" rel="noopener">{hostname(s)}</a> <span class="break-all text-xs text-slate-500 dark:text-slate-400">{s}</span></li>)}
+      </ol>
+    </section>
+
+    <footer class="mt-12 flex gap-4 rounded-2xl bg-ai-50 p-6 dark:bg-ai-950">
+      <AuthorBadge size="lg" />
+      <div>
+        <p class="font-serif text-lg font-semibold">{AUTHOR.name}</p>
+        <p class="mt-1 text-slate-700 dark:text-slate-300">{AUTHOR.bio}</p>
+        <p class="mt-2 flex flex-wrap gap-4 text-sm">
+          {AUTHOR.linkedin && <a href={AUTHOR.linkedin} class="link" rel="me">LinkedIn</a>}
+          {AUTHOR.website && <a href={AUTHOR.website} class="link" rel="me">{new URL(AUTHOR.website).hostname}</a>}
+          <a href={href('about')} class="link">About this site</a>
+        </p>
+      </div>
+    </footer>
+
+    {others.length > 0 && (
+      <section class="mt-12" aria-labelledby="more">
+        <h2 id="more" class="font-serif text-xl font-semibold">Keep reading</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+          {others.map((p) => (
+            <li class="group relative rounded-2xl border border-slate-200 p-5 transition hover:border-slate-300 hover:shadow-sm dark:border-slate-800">
+              <p class="text-xs text-slate-500 dark:text-slate-400">{formatDate(p.data.pubDate)} · {p.readingMinutes} min read</p>
+              <h3 class="mt-1 font-serif text-lg font-semibold leading-snug"><a href={p.url} class="after:absolute after:inset-0 group-hover:underline">{p.data.title}</a></h3>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

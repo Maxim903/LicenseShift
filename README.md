@@ -59,6 +59,7 @@ All data lives in YAML files under `src/content/`, one file per entry, validated
 | `metrics/` | licensing metric (the unit a right of use is counted and billed by) | `templates/metric.yaml` |
 | `offers/` | tracked offer or product, with public list prices attached to a metric | `templates/offer.yaml` |
 | `changes/` | dated licensing change (`YYYY-MM-DD-vendor-slug.yaml`) | `templates/change.yaml` |
+| `posts/` | blog article in Markdown, with sources and links to tracker entries | — |
 | `glossary/` | contractual or licensing notion | `templates/glossary.yaml` |
 | `pricing_rules/` | set of sourced default values for a simulator | `templates/pricing_rule.yaml` |
 
@@ -90,7 +91,7 @@ One-time setup: in the repository settings, **Pages → Build and deployment →
 
 `.github/workflows/links.yml` checks every source URL weekly and reports dead links without failing.
 
-Feeds: `/rss.xml` (all changes) and `/rss-ai.xml` (AI only). Open data: `/data/*.json`.
+Feeds: `/rss.xml` (all changes), `/rss-ai.xml` (AI only) and `/blog/rss.xml` (blog). Open data: `/data/*.json`.
 
 ## Contributing
 

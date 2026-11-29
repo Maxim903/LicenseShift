@@ -2,12 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ChangeGrid from '../components/ChangeGrid.astro';
 import AiUnitsComparator from '../components/AiUnitsComparator.astro';
+import AuthorBadge from '../components/AuthorBadge.astro';
 import { AUTHOR, SITE } from '../config';
 import { href } from '../lib/url';
-import { getSiteData, toChangeItem } from '../lib/data/site';
+import { getPublishedPosts, getSiteData, toChangeItem } from '../lib/data/site';
 import { formatDate } from '../lib/format';
+import { TRACK_LABELS } from '../lib/data/labels';
 
 const site = await getSiteData();
+const posts = (await getPublishedPosts()).slice(0, 3);
 const websiteLd = {
   '@type': 'WebSite',
   name: SITE.name,
@@ -18,90 +21,149 @@ const websiteLd = {
 };
 const aiChanges = site.changes.filter((c) => c.track === 'ai');
 const swChanges = site.changes.filter((c) => c.track === 'software');
-const firstTracked = aiChanges.map((c) => c.announced_on ?? c.effective_on).sort()[0];
-const sinceLabel = firstTracked
-  ? new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${firstTracked}T00:00:00Z`))
-  : null;
+const lastVerified = site.changes.map((c) => c.verified_on).sort().at(-1);
+const sourceCount = new Set(site.changes.flatMap((c) => c.sources).concat([...site.offers.values()].flatMap((o) => o.sources))).size;
+const stats = [
+  { value: site.changes.length, label: 'dated changes', sub: `${aiChanges.length} on AI licensing` },
+  { value: site.offers.size, label: 'offers tracked', sub: `across ${site.vendors.size} vendors` },
+  { value: site.metrics.size, label: 'licensing metrics', sub: 'explained for buyers' },
+  { value: sourceCount, label: 'public sources', sub: 'linked from every entry' },
+];
 ---
 
 <BaseLayout jsonLd={[websiteLd]}>
-  <!-- 1. AI hero -->
-  <section class="bg-gradient-to-b from-ai-50 to-white dark:from-ai-950 dark:to-slate-950">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-      <p class="mb-3 inline-block rounded-full bg-ai-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ai-800 dark:bg-ai-900 dark:text-ai-200">
-        AI Licensing Tracker
-      </p>
-      <h1 class="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
-        Track every AI licensing change. Estimate what it will cost you.
-      </h1>
-      <p class="mt-6 max-w-2xl text-lg text-slate-700 dark:text-slate-300">{SITE.promise}</p>
-      <p class="mt-6 text-sm font-medium text-ai-800 dark:text-ai-200">
-        <span class="mr-1.5 text-3xl font-bold tabular-nums">{aiChanges.length}</span>
-        AI licensing change{aiChanges.length === 1 ? '' : 's'} tracked{sinceLabel && ` since ${sinceLabel}`}
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href={href('ai')} class="rounded-lg bg-ai-600 px-5 py-3 font-semibold text-white shadow-sm hover:bg-ai-700">
-          Explore AI licensing
-        </a>
-        <a href={href('simulators/ai')} class="rounded-lg border border-ai-600 bg-white px-5 py-3 font-semibold text-ai-700 hover:bg-ai-50 dark:bg-transparent dark:text-ai-200 dark:hover:bg-ai-900">
-          Simulate your AI costs
-        </a>
+  <!-- Opening -->
+  <section class="border-b border-slate-200 dark:border-slate-800">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 pb-14 pt-14 sm:pt-20 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+      <div>
+        <p class="eyebrow text-ai-700 dark:text-ai-300">An independent licensing tracker</p>
+        <h1 class="mt-4 font-serif text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
+          Licensing changes that move your software and AI spend — dated, sourced, explained.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+          Copilot credits, Agentforce actions, SAP AI Units, per-core minimums, price increases: I follow what vendors change, link every fact to its source, and explain what it means at your next renewal. The simulators then put a number on it.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={href('ai')} class="rounded-full bg-ai-700 px-5 py-2.5 font-semibold text-white shadow-sm hover:bg-ai-800">Explore AI licensing</a>
+          <a href={href('simulators/ai')} class="rounded-full border border-slate-300 bg-white px-5 py-2.5 font-semibold text-slate-900 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">Estimate your AI costs</a>
+        </div>
+        <div class="mt-10 flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+          <AuthorBadge />
+          <p>
+            Written and maintained by <a href={href('about')} class="font-medium text-slate-900 underline-offset-2 hover:underline dark:text-slate-100">{AUTHOR.name}</a>, {AUTHOR.role}.
+            {lastVerified && <><br />Last checked against sources on <time datetime={lastVerified}>{formatDate(lastVerified)}</time>.</>}
+          </p>
+        </div>
       </div>
+      <dl class="card grid grid-cols-2 gap-px overflow-hidden bg-slate-200 p-0 dark:bg-slate-800" aria-label="In numbers">
+        {stats.map((st) => (
+          <div class="bg-white p-5 dark:bg-slate-900">
+            <dt class="sr-only">{st.label}</dt>
+            <dd>
+              <span class="block font-serif text-4xl font-semibold tabular-nums">{st.value}</span>
+              <span class="mt-1 block text-sm font-medium">{st.label}</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">{st.sub}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
-  <!-- 2. Latest AI changes -->
-  <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="latest-ai">
-    <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
-      <h2 id="latest-ai" class="section-title">Latest AI changes</h2>
+  <!-- Latest AI changes -->
+  <section class="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="latest-ai">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <p class="eyebrow text-ai-700 dark:text-ai-300">AI licensing</p>
+        <h2 id="latest-ai" class="section-title mt-1">Latest changes</h2>
+      </div>
       <a href={href('timeline?track=ai')} class="link text-sm">All AI changes →</a>
     </div>
     <ChangeGrid items={aiChanges.slice(0, 6).map((c) => toChangeItem(site, c))} showTrack={false} />
   </section>
 
-  <!-- 3. AI units at a glance -->
-  <section class="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="ai-units">
-    <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
-      <div>
+  <!-- AI units -->
+  <section class="mx-auto max-w-6xl px-4 pt-16" aria-labelledby="ai-units">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
         <h2 id="ai-units" class="section-title">AI units at a glance</h2>
-        <p class="mt-1 text-slate-600 dark:text-slate-400">Credits, tokens, assists and AI units do not buy the same amount of work. Compare what each one measures.</p>
+        <p class="mt-2 text-slate-700 dark:text-slate-300">A credit at one vendor does not buy the same work as a credit at another. Here is what each unit actually measures.</p>
       </div>
       <a href={href('ai#ai-units-comparator')} class="link text-sm">Full comparator →</a>
     </div>
-    <AiUnitsComparator site={site} compact />
+    <div class="card p-2 sm:p-4"><AiUnitsComparator site={site} compact only={['microsoft-copilot-credit', 'salesforce-flex-credit', 'sap-ai-unit', 'servicenow-assist', 'google-vertex-token']} /></div>
   </section>
 
-  <!-- 4. Simulators -->
-  <section class="mx-auto max-w-6xl px-4 pb-12" aria-labelledby="simulators">
-    <h2 id="simulators" class="section-title mb-5">Simulators</h2>
-    <div class="grid gap-6 md:grid-cols-3">
-      <a href={href('simulators/ai')} class="group rounded-xl border-2 border-ai-200 bg-ai-50 p-6 transition hover:border-ai-400 md:col-span-2 dark:border-ai-800 dark:bg-ai-950 dark:hover:border-ai-600">
-        <p class="text-xs font-semibold uppercase tracking-wide text-ai-700 dark:text-ai-300">Featured</p>
-        <h3 class="mt-1 text-2xl font-semibold text-ai-900 group-hover:underline dark:text-ai-100">AI Cost Simulator</h3>
-        <p class="mt-2 text-slate-700 dark:text-slate-300">
-          Per user, prepaid credits or pay-as-you-go: estimate the cost of an AI rollout, find the break-even point and the credits you risk losing.
-        </p>
-        <p class="mt-4 inline-block rounded-full bg-ai-600 px-3 py-1 text-xs font-semibold text-white">Open the simulator →</p>
+  <!-- Blog -->
+  {posts.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pt-16" aria-labelledby="blog">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p class="eyebrow">From the blog</p>
+          <h2 id="blog" class="section-title mt-1">What it means in practice</h2>
+        </div>
+        <a href={href('blog')} class="link text-sm">All articles →</a>
+      </div>
+      <ul class="grid gap-5 md:grid-cols-3">
+        {posts.map((p) => (
+          <li class="card card-hover group relative flex flex-col p-6">
+            <p class="text-xs text-slate-500 dark:text-slate-400">{formatDate(p.data.pubDate)} · {p.readingMinutes} min read · {TRACK_LABELS[p.data.track]}</p>
+            <h3 class="mt-2 font-serif text-xl font-semibold leading-snug">
+              <a href={p.url} class="after:absolute after:inset-0 group-hover:underline decoration-ai-300 underline-offset-4">{p.data.title}</a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">{p.data.description}</p>
+            <p class="mt-auto pt-4 text-sm font-medium text-ai-700 dark:text-ai-300">Read →</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- Simulators -->
+  <section class="mx-auto max-w-6xl px-4 pt-16" aria-labelledby="simulators">
+    <h2 id="simulators" class="section-title mb-6">Put a number on it</h2>
+    <div class="grid gap-5 md:grid-cols-3">
+      <a href={href('simulators/ai')} class="card card-hover group p-7 md:col-span-2">
+        <p class="eyebrow text-ai-700 dark:text-ai-300">AI Cost Simulator</p>
+        <p class="mt-2 font-serif text-2xl font-semibold leading-snug group-hover:underline decoration-ai-300 underline-offset-4">Licences, prepaid credits or pay-as-you-go: which is cheapest for you?</p>
+        <p class="mt-3 text-slate-700 dark:text-slate-300">Start from public list prices, replace them with your quote, and see the break-even point, the credits you risk losing and how the bill moves if adoption doubles.</p>
+        <p class="mt-5 text-sm font-semibold text-ai-700 dark:text-ai-300">Open the simulator →</p>
       </a>
-      <a href={href('simulators/software')} class="group rounded-xl border border-software-200 bg-software-50 p-6 transition hover:border-software-400 dark:border-software-700 dark:bg-software-900">
-        <h3 class="text-lg font-semibold text-software-700 group-hover:underline dark:text-software-100">Software Cost Simulator</h3>
-        <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">Renewals and price increases, metric changes, core-based licensing, unused licences.</p>
-        <p class="mt-4 inline-block rounded-full bg-software-600 px-3 py-1 text-xs font-semibold text-white">Open the simulator →</p>
+      <a href={href('simulators/software')} class="card card-hover group p-7">
+        <p class="eyebrow text-software-600 dark:text-software-300">Software Cost Simulator</p>
+        <p class="mt-2 font-serif text-xl font-semibold leading-snug group-hover:underline underline-offset-4">Renewals, metric changes, cores and unused licences.</p>
+        <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">Four calculators for the questions that come up before every renewal.</p>
+        <p class="mt-5 text-sm font-semibold text-software-700 dark:text-software-200">Open the simulator →</p>
       </a>
     </div>
+    <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Everything runs in your browser; nothing you type is sent anywhere.</p>
   </section>
 
-  <!-- 5. Software licensing (compact) -->
-  <section class="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900" aria-labelledby="software">
-    <div class="mx-auto max-w-6xl px-4 py-12">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wide text-software-600 dark:text-software-300">Software Licensing Tracker</p>
-          <h2 id="software" class="section-title">Latest software licensing changes</h2>
-        </div>
-        <a href={href('software')} class="link-software text-sm">Explore software licensing →</a>
+  <!-- Software licensing -->
+  <section class="mx-auto max-w-6xl px-4 pt-16" aria-labelledby="software">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <p class="eyebrow text-software-600 dark:text-software-300">Software licensing</p>
+        <h2 id="software" class="section-title mt-1">Latest changes</h2>
       </div>
-      <ChangeGrid items={swChanges.slice(0, 4).map((c) => toChangeItem(site, c))} showTrack={false} columns={2} />
+      <a href={href('software')} class="link-software text-sm">Explore software licensing →</a>
+    </div>
+    <ChangeGrid items={swChanges.slice(0, 4).map((c) => toChangeItem(site, c))} showTrack={false} columns={2} />
+  </section>
+
+  <!-- Note -->
+  <section class="mx-auto max-w-6xl px-4 pt-16" aria-labelledby="note">
+    <div class="card grid gap-6 p-8 md:grid-cols-[auto_1fr]">
+      <AuthorBadge size="lg" />
+      <div class="max-w-3xl">
+        <h2 id="note" class="font-serif text-2xl font-semibold">How I work</h2>
+        <p class="mt-3 leading-relaxed text-slate-700 dark:text-slate-300">
+          Every entry starts from the vendor’s own pages — pricing, licensing terms, official announcements — and shows the date it was last checked. When a price or a rule is not public, I leave it blank rather than guess. I describe each change neutrally, then explain what it means for buyers.
+        </p>
+        <p class="mt-3 text-sm">
+          <a href={href('about')} class="link">Read the methodology</a> · <a href={href('data')} class="link">Reuse the data (CC BY 4.0)</a>
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>

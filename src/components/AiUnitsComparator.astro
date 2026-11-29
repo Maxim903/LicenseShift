@@ -11,9 +11,12 @@ import { VerificationBadge } from './ui/Badges.tsx';
 interface Props {
   site: SiteData;
   compact?: boolean;
+  /** Restrict to these metric ids, in this order (used on the home page). */
+  only?: string[];
 }
-const { site, compact = false } = Astro.props;
-const units = aiUnits(site);
+const { site, compact = false, only } = Astro.props;
+const all = aiUnits(site);
+const units = only ? only.map((id) => all.find((m) => m.id === id)).filter((m) => m !== undefined) : all;
 ---
 
 {

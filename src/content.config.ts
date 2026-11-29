@@ -12,6 +12,7 @@ import {
   glossarySchema,
   metricSchema,
   offerSchema,
+  postSchema,
   pricingRuleSchema,
   vendorSchema,
 } from './lib/data/schemas.ts';
@@ -26,4 +27,5 @@ export const collections = {
   changes: defineCollection({ loader: yamlIn('changes'), schema: changeSchema }),
   glossary: defineCollection({ loader: yamlIn('glossary'), schema: glossarySchema }),
   pricing_rules: defineCollection({ loader: yamlIn('pricing_rules'), schema: pricingRuleSchema }),
+  posts: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/posts' }), schema: postSchema }),
 };

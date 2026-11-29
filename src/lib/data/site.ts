@@ -3,7 +3,7 @@
  * lookups and the light "view models" passed to Preact islands.
  */
 import { getCollection } from 'astro:content';
-import type { Change, GlossaryTerm, Metric, Offer, PricingRule, Vendor } from './schemas.ts';
+import type { Change, GlossaryTerm, Metric, Offer, Post, PricingRule, Vendor } from './schemas.ts';
 import type { ChangeType, Severity, Track, TrackOrBoth, MetricFamily } from './enums.ts';
 import { href } from '../url.ts';
 import { AI_VENDORS } from '../simulator/ai-vendors.ts';
@@ -243,4 +243,35 @@ export function offerSimulationLink(site: SiteData, offerId: string): string | n
   if (vendor) return href(`simulators/ai?vendor=${vendor.id}`);
   const preset = softwarePresetRefs(site).find((p) => p.offers.includes(offerId));
   return preset ? href(`simulators/software?preset=${preset.id}#${preset.module}`) : null;
+}
+
+// --- Blog -------------------------------------------------------------------------------
+
+
+export interface PostEntry {
+  id: string;
+  data: Post;
+  body: string;
+  readingMinutes: number;
+  url: string;
+}
+
+/** Published posts, most recent first. Throws if a post links to an unknown tracker entry. */
+export async function getPublishedPosts(): Promise<PostEntry[]> {
+  const site = await getSiteData();
+  const entries = await getCollection('posts', (p) => !p.data.draft);
+  for (const p of entries) {
+    const check = (kind: string, ids: string[], exists: (id: string) => boolean) => {
+      for (const id of ids) if (!exists(id)) throw new Error(`Post "${p.id}" links to unknown ${kind} "${id}"`);
+    };
+    check('change', p.data.related.changes, (id) => site.changes.some((c) => c.id === id));
+    check('offer', p.data.related.offers, (id) => site.offers.has(id));
+    check('metric', p.data.related.metrics, (id) => site.metrics.has(id));
+  }
+  return entries
+    .map((p) => {
+      const words = (p.body ?? '').split(/\s+/).filter(Boolean).length;
+      return { id: p.id, data: p.data, body: p.body ?? '', readingMinutes: Math.max(1, Math.round(words / 230)), url: href(`blog/${p.id}/`) };
+    })
+    .sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate) || a.data.title.localeCompare(b.data.title));
 }

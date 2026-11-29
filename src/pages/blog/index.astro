@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthorBadge from '../../components/AuthorBadge.astro';
+import { getPublishedPosts } from '../../lib/data/site';
+import { AUTHOR } from '../../config';
+import { formatDate } from '../../lib/format';
+import { href } from '../../lib/url';
+import { TRACK_LABELS } from '../../lib/data/labels';
+
+const posts = await getPublishedPosts();
+const [featured, ...rest] = posts;
+---
+
+<BaseLayout title="Blog" description={`Notes on software and AI licensing changes, written for buyers by ${AUTHOR.name}.`}>
+  <div class="mx-auto max-w-4xl px-4 pb-16 pt-12">
+    <header class="border-b border-slate-200 pb-8 dark:border-slate-800">
+      <p class="eyebrow">Notes from the tracker</p>
+      <h1 class="mt-2 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Blog</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-700 dark:text-slate-300">
+        What the latest licensing changes mean in practice — for renewals, budgets and contracts. Every figure links back to its source.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+        <AuthorBadge size="sm" />
+        <span>Written by <a href={href('about')} class="font-medium text-slate-900 underline-offset-2 hover:underline dark:text-slate-100">{AUTHOR.name}</a> · <a href={href('blog/rss.xml')} class="underline-offset-2 hover:underline">RSS</a></span>
+      </div>
+    </header>
+
+    {featured && (
+      <article class="group relative mt-10">
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          <time datetime={featured.data.pubDate}>{formatDate(featured.data.pubDate)}</time> · {featured.readingMinutes} min read · {TRACK_LABELS[featured.data.track]}
+        </p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold leading-tight tracking-tight">
+          <a href={featured.url} class="after:absolute after:inset-0 group-hover:underline decoration-ai-300 underline-offset-4">{featured.data.title}</a>
+        </h2>
+        <p class="mt-3 max-w-3xl text-lg text-slate-700 dark:text-slate-300">{featured.data.description}</p>
+        <p class="mt-3 text-sm font-medium text-ai-700 dark:text-ai-300">Read the article →</p>
+      </article>
+    )}
+
+    {rest.length > 0 && (
+      <ol class="mt-12 divide-y divide-slate-200 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+        {rest.map((p) => (
+          <li class="group relative py-8">
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+              <time datetime={p.data.pubDate}>{formatDate(p.data.pubDate)}</time> · {p.readingMinutes} min read · {TRACK_LABELS[p.data.track]}
+            </p>
+            <h2 class="mt-1 font-serif text-2xl font-semibold leading-snug tracking-tight">
+              <a href={p.url} class="after:absolute after:inset-0 group-hover:underline decoration-ai-300 underline-offset-4">{p.data.title}</a>
+            </h2>
+            <p class="mt-2 text-slate-700 dark:text-slate-300">{p.data.description}</p>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</BaseLayout>

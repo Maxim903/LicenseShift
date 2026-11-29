@@ -1,28 +1,21 @@
 ---
-/** Page title block. `accent` colors the eyebrow: AI (indigo) or software (blue-grey). */
+/** Page title block. `accent` adds a thin coloured rule: AI (indigo) or software (blue-grey). */
 interface Props {
   title: string;
   eyebrow?: string;
   accent?: 'ai' | 'software' | 'neutral';
 }
 const { title, eyebrow, accent = 'neutral' } = Astro.props;
-const bg = {
-  ai: 'bg-gradient-to-b from-ai-50 to-white dark:from-ai-950 dark:to-slate-950',
-  software: 'bg-gradient-to-b from-software-100 to-white dark:from-software-900 dark:to-slate-950',
-  neutral: 'bg-slate-50 dark:bg-slate-900',
-}[accent];
-const eyebrowClass = {
-  ai: 'text-ai-700 dark:text-ai-300',
-  software: 'text-software-600 dark:text-software-300',
-  neutral: 'text-slate-600 dark:text-slate-400',
-}[accent];
+const rule = { ai: 'bg-ai-500', software: 'bg-software-500', neutral: 'bg-slate-300 dark:bg-slate-700' }[accent];
+const eyebrowTone = { ai: 'text-ai-700 dark:text-ai-300', software: 'text-software-600 dark:text-software-300', neutral: '' }[accent];
 ---
 
-<div class:list={['border-b border-slate-200 dark:border-slate-800', bg]}>
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:py-12">
-    {eyebrow && <p class:list={['mb-2 text-sm font-semibold uppercase tracking-wide', eyebrowClass]}>{eyebrow}</p>}
-    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
-    <div class="mt-4 max-w-3xl text-lg text-slate-700 dark:text-slate-300 prose-text">
+<div class="border-b border-slate-200 dark:border-slate-800">
+  <div class="mx-auto max-w-6xl px-4 pb-10 pt-12 sm:pt-16">
+    <span class:list={['block h-1 w-12 rounded-full', rule]} aria-hidden="true"></span>
+    {eyebrow && <p class:list={['eyebrow mt-5', eyebrowTone]}>{eyebrow}</p>}
+    <h1 class="mt-2 max-w-4xl font-serif text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+    <div class="prose-text mt-5 max-w-3xl text-lg leading-relaxed text-slate-700 dark:text-slate-300">
       <slot />
     </div>
   </div>

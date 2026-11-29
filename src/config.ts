@@ -19,7 +19,10 @@ export const SITE = {
 export const AUTHOR = {
   name: 'Maxime DJONDO',
   role: 'Software Contract Manager',
-  bio: 'Software Contract Manager. Tracks how vendors license software and AI, and what it means for buyers.',
+  bio: 'Software Contract Manager. I follow how vendors license software and AI, and what it means for the people who buy it.',
+  /** Initials shown in the author badge; set `photo` to a file in public/ to show a portrait instead. */
+  initials: 'MD',
+  photo: '',
   /** Leave empty strings to hide a link. */
   linkedin: 'https://www.linkedin.com/in/maxime-djondo-55a670221/',
   website: 'https://maximedjondo.com/',
@@ -53,12 +56,21 @@ export const NAV = [
     children: [
       { label: 'AI Cost Simulator', href: 'simulators/ai', accent: 'ai' },
       { label: 'Software Cost Simulator', href: 'simulators/software', accent: 'software' },
+      { label: 'How the simulators work', href: 'simulators/methodology' },
     ],
   },
   { label: 'Software Licensing', href: 'software', accent: 'software' },
   { label: 'Metrics', href: 'metrics' },
   { label: 'Timeline', href: 'timeline' },
-  { label: 'Glossary', href: 'glossary' },
-  { label: 'Data', href: 'data' },
+  { label: 'Blog', href: 'blog' },
+  {
+    label: 'Resources',
+    href: 'glossary',
+    children: [
+      { label: 'Glossary', href: 'glossary' },
+      { label: 'Vendors', href: 'vendors' },
+      { label: 'Open data', href: 'data' },
+    ],
+  },
   { label: 'About', href: 'about' },
 ] as const;

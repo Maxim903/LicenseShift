@@ -1,0 +1,20 @@
+---
+/** Author avatar: portrait if configured, otherwise initials. */
+import { AUTHOR } from '../config';
+import { href } from '../lib/url';
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+}
+const { size = 'md' } = Astro.props;
+const dim = { sm: 'h-8 w-8 text-xs', md: 'h-11 w-11 text-sm', lg: 'h-16 w-16 text-lg' }[size];
+---
+
+{
+  AUTHOR.photo ? (
+    <img src={href(AUTHOR.photo)} alt="" class:list={['shrink-0 rounded-full object-cover', dim]} width="64" height="64" />
+  ) : (
+    <span aria-hidden="true" class:list={['inline-flex shrink-0 items-center justify-center rounded-full bg-ai-100 font-serif font-semibold text-ai-800 ring-1 ring-ai-200 dark:bg-ai-900 dark:text-ai-100 dark:ring-ai-700', dim]}>
+      {AUTHOR.initials}
+    </span>
+  )
+}
