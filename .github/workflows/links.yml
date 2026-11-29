@@ -1,0 +1,22 @@
+name: Check source links
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Reports dead and unreachable sources in the job log; never fails.
+      - run: npm run check:links

@@ -11,7 +11,7 @@ LicenseShift is a free, public, static website that tracks how major vendors lic
 
 Trackers say **what changes**; simulators say **what it costs**. Both rely on the same sourced data.
 
-> Status: early development (phase 4 — trackers and simulators complete; launch polish to come). Example entries are marked `needs_verification: true` until verified.
+> Status: v1 ready for launch — trackers, simulators, open data, search and feeds. Example entries are marked `needs_verification: true` until verified.
 
 ## Principles
 
@@ -78,6 +78,19 @@ src/
 templates/             # YAML templates for new entries
 scripts/               # validation, new-change, link checker
 ```
+
+## Deployment
+
+The site is deployed to GitHub Pages by `.github/workflows/deploy.yml`:
+
+- on every push and pull request: `npm test`, `npm run typecheck` and `npm run build` (data validation included);
+- on `main`: the build runs with `STRICT=1` (entries with `needs_verification: true` fail it), then the site is published. A failing test blocks the deployment.
+
+One-time setup: in the repository settings, **Pages → Build and deployment → Source: GitHub Actions**. The site is then served at `https://<user>.github.io/LicenseShift/`; for a custom domain, set `SITE_URL` and `BASE_PATH=/` in the workflow build step.
+
+`.github/workflows/links.yml` checks every source URL weekly and reports dead links without failing.
+
+Feeds: `/rss.xml` (all changes) and `/rss-ai.xml` (AI only). Open data: `/data/*.json`.
 
 ## Contributing
 

@@ -308,7 +308,7 @@ export default function AiSimulator({ vendors, presets, today }: Props) {
                   <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                     <span class="inline-block h-2.5 w-2.5 rounded-full" style={{ background: SERIES_COLORS[id] }} aria-hidden="true" />
                     {MODEL_LABELS[id]}
-                    {id === cheapest && <span class="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] text-white">Lowest</span>}
+                    {id === cheapest && <span class="rounded-full bg-emerald-800 px-2 py-0.5 text-xs font-semibold normal-case tracking-normal text-white">Lowest</span>}
                   </p>
                   {m.status === 'ok' ? (
                     <>

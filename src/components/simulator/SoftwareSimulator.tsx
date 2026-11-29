@@ -95,7 +95,7 @@ function ResultsPanel({ title, children }: { title: string; children: ComponentC
 function PresetPicker<T>({ list, current, onPick }: { list: { id: string; label: string; description: string }[]; current: string; onPick: (id: string) => void }) {
   return (
     <section class="rounded-lg border border-software-200 bg-software-50 p-4 dark:border-software-700 dark:bg-software-900" aria-label="Examples">
-      <h3 class="text-sm font-semibold">Start from an example</h3>
+      <h2 class="text-sm font-semibold">Start from an example</h2>
       <div class="mt-2 grid gap-2">
         {list.map((p) => (
           <button type="button" onClick={() => onPick(p.id)} aria-pressed={p.id === current}
@@ -456,7 +456,8 @@ export default function SoftwareSimulator({ presets, metrics }: Props) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Simulator modules" class="no-print mb-6 flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800">
+      <div class="no-print mb-6 flex flex-wrap items-end gap-2 border-b border-slate-200 dark:border-slate-800">
+      <div role="tablist" aria-label="Simulator modules" class="flex flex-wrap gap-2">
         {TABS.map((t) => (
           <a
             role="tab"
@@ -473,6 +474,7 @@ export default function SoftwareSimulator({ presets, metrics }: Props) {
             {t.label}
           </a>
         ))}
+      </div>
         <div class="ml-auto pb-2">
           <SelectField id="sw-currency" label="Currency" value={s.currency} onChange={(c) => setS((p) => ({ ...p, currency: c }))}
             options={[{ value: 'USD', label: 'USD' }, { value: 'EUR', label: 'EUR' }]} />
