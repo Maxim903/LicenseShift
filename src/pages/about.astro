@@ -7,7 +7,7 @@ import { href } from '../lib/url';
 const personLd = {
   '@type': 'AboutPage',
   name: `About ${SITE.name}`,
-  author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, ...(AUTHOR.linkedin ? { sameAs: [AUTHOR.linkedin, AUTHOR.website].filter(Boolean) } : {}) },
+  author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, ...(AUTHOR.photo ? { image: new URL(href(AUTHOR.photo), Astro.site).toString() } : {}), ...(AUTHOR.linkedin ? { sameAs: [AUTHOR.linkedin, AUTHOR.website].filter(Boolean) } : {}) },
 };
 ---
 

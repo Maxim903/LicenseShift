@@ -22,7 +22,7 @@ export const AUTHOR = {
   bio: 'Software Contract Manager. I follow how vendors license software and AI, and what it means for the people who buy it.',
   /** Initials shown in the author badge; set `photo` to a file in public/ to show a portrait instead. */
   initials: 'MD',
-  photo: '',
+  photo: 'maxime-djondo.jpg',
   /** Leave empty strings to hide a link. */
   linkedin: 'https://www.linkedin.com/in/maxime-djondo-55a670221/',
   website: 'https://maximedjondo.com/',
