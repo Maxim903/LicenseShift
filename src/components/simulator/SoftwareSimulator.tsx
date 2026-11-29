@@ -119,9 +119,22 @@ export default function SoftwareSimulator({ presets, metrics }: Props) {
 
   useEffect(() => {
     const hash = window.location.hash.slice(1) as SoftwareModule;
-    decodeState<State>(new URLSearchParams(window.location.search).get('s')).then((decoded) => {
+    const params = new URLSearchParams(window.location.search);
+    decodeState<State>(params.get('s')).then((decoded) => {
       setS((cur) => {
-        const base = decoded && decoded.renewal && decoded.cores ? decoded : cur;
+        let base = decoded && decoded.renewal && decoded.cores ? decoded : cur;
+        // Links from change pages: ?preset=<id>#<module>
+        const presetId = params.get('preset');
+        if (!decoded && presetId) {
+          for (const m of TABS.map((t) => t.id)) {
+            const p = (presets[m] as { id: string; input: unknown }[]).find((x) => x.id === presetId);
+            if (p) {
+              const key = m === 'metric-change' ? 'metric' : m;
+              base = { ...base, tab: m, presetIds: { ...base.presetIds, [m]: p.id }, [key]: p.input };
+              break;
+            }
+          }
+        }
         return TABS.some((t) => t.id === hash) ? { ...base, tab: hash } : base;
       });
       setLoaded(true);

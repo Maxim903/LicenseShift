@@ -24,6 +24,8 @@ export interface SoftwarePreset<T> {
   id: string;
   label: string;
   description: string;
+  /** Offers (src/content/offers) this preset applies to; used to pre-fill from a change page. */
+  offers: string[];
   input: T;
   defs: Defs;
 }
@@ -112,6 +114,7 @@ export function buildSoftwarePresets(rules: Rules): SoftwarePresets {
     renewal: [
       {
         id: 'm365-e3', label: 'Microsoft 365 E3 renewal after the July 2026 increase',
+        offers: ['microsoft-365-e3', 'microsoft-365-e5', 'microsoft-365-business-standard'],
         description: '1,000 users, list prices before and after July 1, 2026, 5% fewer users, 3 years, 3% indexation, 2% cap.',
         input: {
           quantity: 1000, currentUnitPrice: e3Now.value, increase: { type: 'newPrice', value: e3New.value },
@@ -121,6 +124,7 @@ export function buildSoftwarePresets(rules: Rules): SoftwarePresets {
       },
       {
         id: 'generic-8pct', label: 'Any renewal with an 8% increase (enter your price)',
+        offers: [],
         description: '500 licences, 8% increase, 1-year term. Enter your current unit price.',
         input: {
           quantity: 500, currentUnitPrice: null, increase: { type: 'percent', value: 0.08 },
@@ -132,6 +136,7 @@ export function buildSoftwarePresets(rules: Rules): SoftwarePresets {
     'metric-change': [
       {
         id: 'java-employee', label: 'Oracle Java: from users to employee count',
+        offers: ['oracle-java-se-universal-subscription'],
         description: `500 Java users today vs ${javaEmployees.toLocaleString('en-US')} employees under the Java SE Universal Subscription.`,
         input: {
           mode: 'metric',
@@ -145,6 +150,7 @@ export function buildSoftwarePresets(rules: Rules): SoftwarePresets {
       },
       {
         id: 'oracle-perpetual-subscription', label: 'Oracle Database: perpetual + support vs subscription (1 Processor)',
+        offers: ['oracle-database-enterprise-edition', 'oracle-database-standard-edition-2'],
         description: 'One Processor licence with annual support, compared with a subscription price from your quote, over 10 years.',
         input: {
           mode: 'perpetual',
@@ -156,22 +162,53 @@ export function buildSoftwarePresets(rules: Rules): SoftwarePresets {
         },
         defs: { licenceCost: oraLic, annualMaintenance: oraSupport, annualSubscription: oraSub },
       },
+      {
+        id: 'metric-generic', label: 'Any change of licensing metric (enter your figures)',
+        offers: [],
+        description: 'Quantities and prices on the current and the new metric, from your contract and quote.',
+        input: {
+          mode: 'metric',
+          change: { before: { metric: null, quantity: 0, unitPrice: null }, after: { metric: null, quantity: 0, unitPrice: null } },
+          perpetual: { licenceCost: null, annualMaintenance: null, maintenanceIncrease: 0, annualSubscription: null, subscriptionIncrease: 0, horizonYears: 10 },
+        },
+        defs: {
+          beforeUnitPrice: NOT_PUBLIC('Enter the current price per unit per year.'),
+          afterUnitPrice: NOT_PUBLIC('Enter the new price per unit per year from your quote.'),
+        },
+      },
+      {
+        id: 'perpetual-generic', label: 'Any move from perpetual licences to subscription (enter your figures)',
+        offers: [],
+        description: 'Licence cost (0 if already owned), annual maintenance and the subscription price from your quote.',
+        input: {
+          mode: 'perpetual',
+          change: { before: { quantity: 0, unitPrice: null }, after: { quantity: 0, unitPrice: null } },
+          perpetual: { licenceCost: 0, annualMaintenance: null, maintenanceIncrease: 0, annualSubscription: null, subscriptionIncrease: 0, horizonYears: 10 },
+        },
+        defs: {
+          annualMaintenance: NOT_PUBLIC('Enter your current annual maintenance.'),
+          annualSubscription: NOT_PUBLIC('Enter the annual subscription price from your quote.'),
+        },
+      },
     ],
     cores: [
       {
         id: 'ws-standard', label: 'Windows Server 2025 Standard, 2 hosts with 6 VMs each',
+        offers: ['windows-server-2025'],
         description: '2 hosts × 2 processors × 8 cores; Standard covers 2 VMs per fully licensed host.',
         input: wsBase(ws('standard_price_per_16_cores'), ws('standard_vms_per_licensed_server')),
         defs: wsDefs(ws('standard_price_per_16_cores'), ws('standard_vms_per_licensed_server')),
       },
       {
         id: 'ws-datacenter', label: 'Windows Server 2025 Datacenter, same hosts',
+        offers: ['windows-server-2025'],
         description: 'Same 2 hosts; Datacenter allows unlimited VMs on a fully licensed host.',
         input: wsBase(ws('datacenter_price_per_16_cores'), null),
         defs: wsDefs(ws('datacenter_price_per_16_cores'), null),
       },
       {
         id: 'sql-enterprise', label: 'SQL Server 2022 Enterprise: license hosts or VMs?',
+        offers: ['sql-server-2022'],
         description: '2 hosts × 2 processors × 12 cores, 5 VMs of 4 vCPUs per host.',
         input: {
           hosts: 2, processorsPerHost: 2, coresPerProcessor: 12, vmsPerHost: 5, vcpusPerVm: 4,
@@ -194,6 +231,7 @@ export function buildSoftwarePresets(rules: Rules): SoftwarePresets {
     harvesting: [
       {
         id: 'm365-e5', label: 'Microsoft 365 E5: reclaim unused and inactive licences',
+        offers: ['microsoft-365-e5'],
         description: '1,200 licences owned, 1,100 assigned, 10% inactive for 90 days, 80% recoverable.',
         input: {
           owned: 1200, assigned: 1100, inactive: { type: 'percent', value: 0.1 }, inactiveThresholdDays: 90,

@@ -81,9 +81,21 @@ export default function AiSimulator({ vendors, presets, today }: Props) {
 
   // Load a shared scenario from ?s=…
   useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get('s');
-    decodeState<Scenario>(param).then((decoded) => {
-      if (decoded && vendors.some((v) => v.id === decoded.vendor) && decoded.input) setS(decoded);
+    const params = new URLSearchParams(window.location.search);
+    decodeState<Scenario>(params.get('s')).then((decoded) => {
+      if (decoded && vendors.some((v) => v.id === decoded.vendor) && decoded.input) {
+        setS(decoded);
+      } else {
+        // Links from change pages: ?vendor=<id> or ?preset=<id>
+        const preset = presets.find((p) => p.id === params.get('preset'));
+        const v = vendors.find((x) => x.id === params.get('vendor'));
+        if (preset) {
+          const pv = vendors.find((x) => x.id === preset.vendor) ?? vendors[0];
+          setS((p) => ({ ...p, vendor: pv.id, unitName: pv.unitName, input: withVendor(pv, { ...DEFAULT_SCENARIO, ...preset.scenario }) }));
+        } else if (v) {
+          setS((p) => ({ ...p, vendor: v.id, unitName: v.unitName, input: withVendor(v, p.input) }));
+        }
+      }
       setLoaded(true);
     });
   }, []);

@@ -1,7 +1,7 @@
 /**
  * Shared types and helpers for the simulator engine.
  *
- * Rules (CLAUDE.md, SPEC §5.10.1):
+ * Rules (project guidelines, SPEC §5.10.1):
  * - pure functions only, no UI or DOM dependency;
  * - a price that is not public is `null`: the engine never guesses it and returns
  *   `{ status: 'missing' }` listing the inputs the user must enter;

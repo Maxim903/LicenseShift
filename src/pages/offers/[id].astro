@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import SourceList from '../../components/SourceList.astro';
 import ChangeGrid from '../../components/ChangeGrid.astro';
 import { TrackBadge, VerificationBadge } from '../../components/ui/Badges.tsx';
-import { getSiteData, metricUrl, toChangeItem, vendorUrl } from '../../lib/data/site';
+import { getSiteData, metricUrl, offerSimulationLink, toChangeItem, vendorUrl } from '../../lib/data/site';
 import type { Offer } from '../../lib/data/schemas';
 import { CATEGORY_LABELS, MODEL_LABELS, ROLE_LABELS } from '../../lib/data/labels';
 import { formatDate, formatMoney, hostname } from '../../lib/format';
@@ -18,6 +18,7 @@ const { offer: o } = Astro.props as { offer: Offer };
 const site = await getSiteData();
 const vendor = site.vendors.get(o.vendor)!;
 const changes = site.changes.filter((c) => c.offers.includes(o.id)).map((c) => toChangeItem(site, c));
+const simHref = offerSimulationLink(site, o.id);
 ---
 
 <BaseLayout title={`${o.name} licensing`} description={`Licensing model, metrics, public list prices and changes for ${o.name}.`}>
@@ -30,6 +31,9 @@ const changes = site.changes.filter((c) => c.offers.includes(o.id)).map((c) => t
     <p class="text-sm">
       <a href={vendorUrl(o.vendor)} class="link">{vendor.name}</a> · Last verified <time datetime={o.verified_on}>{formatDate(o.verified_on)}</time>
     </p>
+    {simHref && (
+      <p><a href={simHref} class:list={['inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white', o.track === 'ai' ? 'bg-ai-600 hover:bg-ai-700' : 'bg-software-600 hover:bg-software-700']}>Estimate the cost →</a></p>
+    )}
   </PageHeader>
 
   <div class="mx-auto max-w-4xl space-y-10 px-4 py-10">

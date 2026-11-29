@@ -22,6 +22,11 @@ const changes = site.changes.filter((c) => c.track === 'software').map((c) => to
   </PageHeader>
 
   <div class="mx-auto max-w-6xl space-y-14 px-4 py-10">
+    <aside class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-software-200 bg-software-50 dark:border-software-700 dark:bg-software-900 p-5" aria-label="Software Cost Simulator">
+      <p class="max-w-2xl"><strong>Software Cost Simulator.</strong> Renewals, metric changes, core-based licensing and unused licences, from sourced list prices and rules.</p>
+      <a href={href('simulators/software')} class="rounded-lg bg-software-600 hover:bg-software-700 px-4 py-2.5 font-semibold text-white">Open the simulator →</a>
+    </aside>
+
     <section aria-labelledby="offers">
       <h2 id="offers" class="section-title mb-4">Software offers</h2>
       {

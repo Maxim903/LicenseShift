@@ -6,6 +6,9 @@ import { getCollection } from 'astro:content';
 import type { Change, GlossaryTerm, Metric, Offer, PricingRule, Vendor } from './schemas.ts';
 import type { ChangeType, Severity, Track, TrackOrBoth, MetricFamily } from './enums.ts';
 import { href } from '../url.ts';
+import { AI_VENDORS } from '../simulator/ai-vendors.ts';
+import { buildSoftwarePresets, type SoftwarePresets } from '../simulator/software-presets.ts';
+import { simulationForChange, type SoftwarePresetRef } from '../simulator/from-change.ts';
 
 export interface SiteData {
   vendors: Map<string, Vendor>;
@@ -215,4 +218,29 @@ export function aiUnits(site: SiteData): Metric[] {
   return [...site.metrics.values()]
     .filter((m) => m.family === 'ai-consumption' && m.vendor !== null)
     .sort((a, b) => vendorName(site, a.vendor).localeCompare(vendorName(site, b.vendor)) || a.name.localeCompare(b.name));
+}
+
+// --- Simulator links (change and offer pages) ------------------------------------------
+
+
+let presetsCache: SoftwarePresets | undefined;
+function softwarePresetRefs(site: SiteData): SoftwarePresetRef[] {
+  presetsCache ??= buildSoftwarePresets(new Map([...site.pricingRules.values()].map((r) => [r.id, r.parameters])));
+  return (Object.entries(presetsCache) as [SoftwarePresetRef['module'], { id: string; offers: string[] }[]][]).flatMap(([module, list]) =>
+    list.map((p) => ({ module, id: p.id, offers: p.offers })),
+  );
+}
+
+/** "Simulate the impact" link for a change, or null when no simulator applies. */
+export function simulationLink(site: SiteData, change: Change): { href: string; simulator: 'ai' | 'software' } | null {
+  const link = simulationForChange(change, AI_VENDORS, softwarePresetRefs(site));
+  return link ? { href: href(link.path), simulator: link.simulator } : null;
+}
+
+/** "Estimate the cost" link for an offer that has a simulator preset. */
+export function offerSimulationLink(site: SiteData, offerId: string): string | null {
+  const vendor = AI_VENDORS.find((v) => v.offer === offerId);
+  if (vendor) return href(`simulators/ai?vendor=${vendor.id}`);
+  const preset = softwarePresetRefs(site).find((p) => p.offers.includes(offerId));
+  return preset ? href(`simulators/software?preset=${preset.id}#${preset.module}`) : null;
 }

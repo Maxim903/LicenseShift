@@ -5,7 +5,7 @@ import ChangeGrid from '../../components/ChangeGrid.astro';
 import MetricMini from '../../components/MetricMini.astro';
 import CopyButton from '../../components/islands/CopyButton.tsx';
 import { SeverityBadge, TrackBadge, TypeBadge, UpcomingBadge, VerificationBadge } from '../../components/ui/Badges.tsx';
-import { getSiteData, offerUrl, toChangeItem, vendorUrl, vendorName, type SiteData } from '../../lib/data/site';
+import { getSiteData, offerUrl, simulationLink, toChangeItem, vendorUrl, vendorName, type SiteData } from '../../lib/data/site';
 import type { Change } from '../../lib/data/schemas';
 import { formatDate, isUpcoming, paragraphs } from '../../lib/format';
 import { SITE } from '../../config';
@@ -30,6 +30,7 @@ const related = site.changes
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const citation = `${SITE.name}. “${c.title}.” ${vendor.name}, effective ${formatDate(c.effective_on)}. ${canonical} (last verified ${formatDate(c.verified_on)}). CC BY 4.0.`;
 const trackHref = c.track === 'ai' ? href('ai') : href('software');
+const sim = simulationLink(site, c);
 ---
 
 <BaseLayout title={c.title} description={c.summary.trim()}>
@@ -93,6 +94,18 @@ const trackHref = c.track === 'ai' ? href('ai') : href('software');
           {paragraphs(c.buyer_impact).map((p) => <p>{p}</p>)}
         </div>
       </section>
+
+      {sim && (
+        <section aria-labelledby="simulate" class:list={['flex flex-wrap items-center justify-between gap-4 rounded-xl p-5', sim.simulator === 'ai' ? 'bg-ai-50 dark:bg-ai-950' : 'bg-software-50 dark:bg-software-900']}>
+          <div>
+            <h2 id="simulate" class="text-lg font-semibold">What will it cost you?</h2>
+            <p class="text-sm text-slate-700 dark:text-slate-300">Open the {sim.simulator === 'ai' ? 'AI' : 'Software'} Cost Simulator pre-filled for this change, then enter your own volumes and prices.</p>
+          </div>
+          <a href={sim.href} class:list={['rounded-lg px-4 py-2.5 font-semibold text-white', sim.simulator === 'ai' ? 'bg-ai-600 hover:bg-ai-700' : 'bg-software-600 hover:bg-software-700']}>
+            Simulate the impact →
+          </a>
+        </section>
+      )}
 
       {c.metric_change && (
         <section aria-labelledby="before-after">

@@ -27,6 +27,11 @@ const changes = site.changes.filter((c) => c.track === 'ai').map((c) => toChange
   </PageHeader>
 
   <div class="mx-auto max-w-6xl space-y-14 px-4 py-10">
+    <aside class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ai-200 bg-ai-50 dark:border-ai-800 dark:bg-ai-950 p-5" aria-label="AI Cost Simulator">
+      <p class="max-w-2xl"><strong>AI Cost Simulator.</strong> Per-user licences, prepaid credits or pay-as-you-go: estimate the cost of your rollout from these sourced prices.</p>
+      <a href={href('simulators/ai')} class="rounded-lg bg-ai-600 hover:bg-ai-700 px-4 py-2.5 font-semibold text-white">Open the simulator →</a>
+    </aside>
+
     <section aria-labelledby="offers">
       <h2 id="offers" class="section-title mb-4">AI offers</h2>
       <OffersTable client:load items={offers} idPrefix="ai-offers" accent="ai" />

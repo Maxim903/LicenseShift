@@ -1,12 +1,166 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import ComingSoon from '../../components/ComingSoon.astro';
+import { getSiteData, offerUrl } from '../../lib/data/site';
+import { SIMULATOR_DISCLAIMER } from '../../lib/simulator/export';
+import { formatDate, hostname } from '../../lib/format';
+import { href } from '../../lib/url';
+
+const site = await getSiteData();
+const rules = [...site.pricingRules.values()].sort((a, b) => a.simulator.localeCompare(b.simulator) || a.id.localeCompare(b.id));
+const offerName = (id: string) => site.offers.get(id)?.name ?? id;
+const toc = [
+  ['principles', 'Principles'],
+  ['ai', 'AI Cost Simulator'],
+  ['renewal', 'Renewal & price increase'],
+  ['metric-change', 'Metric change impact'],
+  ['cores', 'Core-based licensing'],
+  ['harvesting', 'Harvesting & right-sizing'],
+  ['defaults', 'Default values and sources'],
+  ['limits', 'Limits'],
+];
 ---
 
-<BaseLayout title="Simulator methodology" description="Every formula used by the LicenseShift simulators, explained in plain English.">
+<BaseLayout title="Simulator methodology" description="Every formula used by the LicenseShift simulators, explained in plain English, with the sources of all default values.">
   <PageHeader title="Simulator methodology" eyebrow="Simulators">
-    <p>Every formula used by the simulators, explained in plain English, with its default values and their sources.</p>
+    <p>Every formula used by the simulators, in plain English, and the source and date of every default value.</p>
   </PageHeader>
-  <ComingSoon accent="ai">The methodology will be published together with the simulators.</ComingSoon>
+
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[14rem_1fr]">
+    <nav aria-label="On this page" class="text-sm lg:sticky lg:top-4 lg:self-start">
+      <p class="mb-2 font-semibold">On this page</p>
+      <ol class="space-y-1">{toc.map(([id, label]) => <li><a href={`#${id}`} class="hover:underline">{label}</a></li>)}</ol>
+    </nav>
+
+    <div class="method space-y-12 leading-relaxed">
+      <section id="principles" class="scroll-mt-6">
+        <h2 class="section-title">Principles</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li>All calculations run in your browser. Nothing you type is sent to a server or stored; the scenario lives only in the page address.</li>
+          <li>Default prices and counting rules come from public, sourced data (see <a href="#defaults" class="link">Default values</a>). Every default shows its source and date next to the field.</li>
+          <li>A price that is not public is left empty. Results that depend on it are not shown until you enter your own value.</li>
+          <li>Rates are entered as percentages; amounts are in the currency you choose, without conversion.</li>
+          <li>The formulas live in a separate, tested module: every formula is covered by automated tests with results computed by hand.</li>
+          <li>{SIMULATOR_DISCLAIMER}</li>
+        </ul>
+      </section>
+
+      <section id="ai" class="scroll-mt-6">
+        <h2 class="section-title">AI Cost Simulator</h2>
+        <h3 class="mt-4 text-lg font-semibold">Usage</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li><strong>Active users in month m</strong> = eligible users × adoption × ramp share for that month, rounded up. The ramp share is 100% (immediate), m ÷ N capped at 100% (linear over N months), or the share of the last step reached (steps).</li>
+          <li><strong>Actions per active user</strong> = the average of the usage profiles weighted by their share of users.</li>
+          <li><strong>Units per month</strong> = (active users × actions per user + agents × runs per month × actions per run) × units per action. Use 1 unit per action when the vendor prices per action.</li>
+          <li>With a <strong>monthly cap</strong>, billable units are capped; the excess is reported as blocked demand.</li>
+        </ul>
+        <h3 class="mt-4 text-lg font-semibold">Prices in year y (y = 0 for the first 12 months)</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li><strong>Licence price</strong> = price per user per month × (1 − discount) × (1 + yearly increase)<sup>y</sup></li>
+          <li><strong>Prepaid unit price</strong> = unit price × (1 − discount) × (1 + yearly increase)<sup>y</sup></li>
+          <li><strong>Pay-as-you-go unit price</strong> = unit price × (1 − discount) × (1 + pay-as-you-go markup) × (1 + yearly increase)<sup>y</sup></li>
+        </ul>
+        <h3 class="mt-4 text-lg font-semibold">Purchase models (monthly cost)</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li><strong>Per-user licences</strong> = active users × licence price + agent units × pay-as-you-go price. The licence is assumed to cover the users’ own usage; agents are metered.</li>
+          <li><strong>Pay-as-you-go</strong> = billable units × pay-as-you-go price.</li>
+          <li><strong>Prepaid pool</strong>: the yearly pool is bought at the start of each 12-month year at the prepaid price; usage draws from the pool and anything above it is billed at the pay-as-you-go price. Monthly figures spread the yearly purchase evenly. If credits expire, units left at the end of a year are lost (reported as expired); otherwise they carry over.</li>
+          <li><strong>Hybrid</strong> = users of the intensive profile get a licence; other users and agents are billed at the pay-as-you-go price.</li>
+        </ul>
+        <h3 class="mt-4 text-lg font-semibold">Indicators</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li><strong>Break-even</strong> = price per user per month ÷ (units per action × unit price × (1 + markup)): above this number of actions per user per month, a licence costs less than buying the same actions as units. The discount applies to both and cancels out.</li>
+          <li><strong>Sensitivity</strong>: totals recomputed with adoption 50% lower or higher (capped at 100%) and with usage (profile actions and agent runs) 50% lower or higher.</li>
+          <li><strong>Alerts</strong>: prepaid pool below first-year usage, more than 40% of prepaid units expiring, a cap that blocks demand, or no usage in scope.</li>
+          <li><strong>Vendor comparison</strong>: the same users, profiles and agents with each vendor’s own published prices. Units are not equivalent across vendors, and missing prices leave cells empty.</li>
+        </ul>
+      </section>
+
+      <section id="renewal" class="scroll-mt-6">
+        <h2 class="section-title">Renewal & price increase</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li>Unit prices are per licence per year. Monthly list prices are multiplied by 12.</li>
+          <li><strong>Current annual cost</strong> = quantity × current unit price.</li>
+          <li><strong>New net unit price</strong> = (current price × (1 + increase) or the announced new price) × (1 − discount).</li>
+          <li><strong>Cost in year y</strong> (y = 1 to the term) = quantity × new net price × (1 + indexation)<sup>y−1</sup>.</li>
+          <li><strong>Right-size first</strong>: the same with quantity × (1 + planned volume change), rounded up.</li>
+          <li><strong>Multi-year with a cap</strong>: the yearly indexation is the lower of the indexation and the negotiated cap.</li>
+          <li><strong>Extra cost over the term</strong> = total as is − current annual cost × number of years.</li>
+        </ul>
+      </section>
+
+      <section id="metric-change" class="scroll-mt-6">
+        <h2 class="section-title">Metric change impact</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li><strong>Billed quantity</strong> = the larger of the quantity and the contractual minimum, on each side.</li>
+          <li><strong>Annual cost</strong> = billed quantity × unit price per year; the difference is shown in value and in percent of the current cost.</li>
+          <li><strong>Cumulative cost over 3 and 5 years</strong> = the annual cost summed over the years, with each side’s yearly increase.</li>
+          <li><strong>Perpetual vs subscription</strong>: perpetual = licence cost (0 if already owned) + annual maintenance each year; subscription = annual subscription each year, each with its own increase. The <strong>crossover year</strong> is the first year in which the cumulative subscription cost exceeds the cumulative perpetual cost.</li>
+        </ul>
+      </section>
+
+      <section id="cores" class="scroll-mt-6">
+        <h2 class="section-title">Core-based licensing</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li><strong>Whole hosts</strong>: cores per processor = the larger of the actual cores and the minimum per processor; cores per host = the larger of processors × those cores and the minimum per server; licences = cores per host × core factor (1 if none), rounded up; packs = licences ÷ pack size, rounded up.</li>
+          <li>When one host licence covers a limited number of virtual machines (for example two for Windows Server Standard), the host is licensed again for each additional group of VMs.</li>
+          <li><strong>Each VM</strong>: licences per VM = the larger of its vCPUs and the minimum per VM; packs per VM = licences ÷ pack size, rounded up.</li>
+          <li>Cost = packs × price per pack. The lower of the two options is highlighted.</li>
+        </ul>
+      </section>
+
+      <section id="harvesting" class="scroll-mt-6">
+        <h2 class="section-title">Harvesting & right-sizing</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li><strong>Unassigned</strong> = licences owned − licences assigned.</li>
+          <li><strong>Recoverable inactive</strong> = inactive users (number, or percentage of assigned, rounded down) × share actually recoverable, rounded down.</li>
+          <li><strong>Annual saving</strong> = (unassigned + recoverable inactive) × unit price per year; the same amount is saved at the next renewal by buying fewer licences.</li>
+          <li><strong>First-year saving</strong>: unassigned licences save a full year; reclaimed licences save (12 − reassignment delay) months.</li>
+          <li><strong>Cost of inaction over 3 years</strong> = the annual saving over three years, with the yearly price increase.</li>
+        </ul>
+      </section>
+
+      <section id="defaults" class="scroll-mt-6">
+        <h2 class="section-title">Default values and sources</h2>
+        <p class="mt-2 text-slate-700 dark:text-slate-300">Generated from the published data. Empty values are not public and must be entered by the user.</p>
+        {rules.map((r) => (
+          <div class="mt-6">
+            <h3 class="font-semibold">
+              <a href={offerUrl(r.offer)} class="link">{offerName(r.offer)}</a>
+              <span class="ml-2 text-xs font-normal text-slate-500 dark:text-slate-400">{r.simulator === 'ai' ? 'AI simulator' : 'Software simulator'} · verified {formatDate(r.verified_on)}</span>
+            </h3>
+            <div class="mt-2 overflow-x-auto">
+              <table class="rtable w-full text-left text-sm">
+                <thead class="border-b border-slate-300 text-xs uppercase text-slate-600 dark:border-slate-700 dark:text-slate-400">
+                  <tr><th scope="col" class="px-2 py-1">Parameter</th><th scope="col" class="px-2 py-1">Value</th><th scope="col" class="px-2 py-1">As of</th><th scope="col" class="px-2 py-1">Source</th></tr>
+                </thead>
+                <tbody>
+                  {r.parameters.map((p) => (
+                    <tr class="border-b border-slate-200 align-top dark:border-slate-800">
+                      <td data-label="Parameter" class="px-2 py-1.5">{p.label}</td>
+                      <td data-label="Value" class="px-2 py-1.5 tabular-nums">{p.value === null ? <span class="text-amber-800 dark:text-amber-300">Not public</span> : `${p.value.toLocaleString('en-US')} ${p.unit ?? ''}`}</td>
+                      <td data-label="As of" class="px-2 py-1.5">{p.as_of ? formatDate(p.as_of) : '—'}</td>
+                      <td data-label="Source" class="px-2 py-1.5">{p.source ? <a href={p.source} class="link" rel="noopener">{hostname(p.source)}</a> : <span class="text-slate-500 dark:text-slate-400">{p.note}</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+        <p class="mt-6 text-sm text-slate-600 dark:text-slate-400">Example scenarios (users, adoption, volumes) are illustrative assumptions, not vendor data.</p>
+      </section>
+
+      <section id="limits" class="scroll-mt-6">
+        <h2 class="section-title">Limits</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li>Public list prices rarely match what organisations pay: enter your negotiated prices for a realistic estimate.</li>
+          <li>Vendor units (credits, assists, AI Units, tokens) are defined differently and change over time; consumption rates per feature are often not public.</li>
+          <li>Taxes, partner margins, support tiers and currency effects are not modelled.</li>
+          <li>Licensing rules vary by contract, product version and agreement type; check the vendor’s terms that apply to you.</li>
+        </ul>
+        <p class="mt-4"><a href={href('simulators/ai')} class="link">AI Cost Simulator</a> · <a href={href('simulators/software')} class="link-software">Software Cost Simulator</a></p>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
