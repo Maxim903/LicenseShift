@@ -11,10 +11,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "node scripts/validate.ts && astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
-    "validate": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.ts",
     "new:change": "node scripts/new-change.mjs",
     "check:links": "node scripts/check-links.mjs",
     "test": "vitest run --passWithNoTests",
@@ -30,6 +30,7 @@
   },
   "devDependencies": {
     "pagefind": "^1.6.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }

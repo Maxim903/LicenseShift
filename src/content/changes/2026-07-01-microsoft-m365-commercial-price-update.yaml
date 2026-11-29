@@ -1,0 +1,20 @@
+id: 2026-07-01-microsoft-m365-commercial-price-update
+title: Microsoft updates commercial Microsoft 365 suite prices and bundles Copilot Chat
+vendor: microsoft
+offers: []
+track: software
+type: price-increase
+severity: high
+announced_on: 2025-12-04
+effective_on: 2026-07-01
+summary: >
+  Microsoft announced list price changes for several commercial Microsoft 365
+  suites, together with new capabilities including Copilot Chat in the base offer.
+buyer_impact: >
+  Renewals after the effective date are priced on the new list prices. Compare
+  per-suite increases with actual feature use and consider timing renewals or
+  multi-year price protection before the effective date.
+sources:
+  - https://microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update
+verified_on: 2026-11-29
+needs_verification: true

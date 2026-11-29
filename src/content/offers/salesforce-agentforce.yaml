@@ -1,0 +1,22 @@
+id: salesforce-agentforce
+vendor: salesforce
+name: Agentforce
+track: ai
+category: ai-agents
+licensing_models: [consumption, credits]
+metrics:
+  - metric: salesforce-flex-credit
+    role: consumption
+list_prices:
+  - label: Flex Credits, per 100,000 credits
+    metric: salesforce-flex-credit
+    amount: null
+    note: Not yet verified against the vendor's pricing page.
+key_terms:
+  - Agent usage is billed per action through Flex Credits.
+buyer_risks:
+  - The number of actions per agent run drives cost and is set by agent design, not by user count.
+sources:
+  - https://www.salesforce.com/agentforce/pricing/
+verified_on: 2026-11-29
+needs_verification: true

@@ -1,0 +1,20 @@
+# Pricing rules template — SPEC §4.7. File name: src/content/pricing_rules/<offer-id>.yaml
+# Default values of the simulators. No figure is ever hard-coded in the code.
+# value: null = not public; the user must enter their own value (note required).
+id: offer-id
+offer: offer-id                     # id from src/content/offers/
+track: ai                           # ai | software (must match the offer)
+simulator: ai                       # ai | software
+currency: USD
+parameters:
+  - key: price_per_user_month       # snake_case, unique in this file
+    label: Price per user per month
+    value: null                     # number, or null if not public
+    unit: USD per user per month    # required when value is set
+    as_of: null                     # required when value is set
+    source: null                    # required when value is set
+    metric: null                    # optional metric id
+    editable: true
+    note: Not publicly disclosed. Enter the price from your own quote.
+needs_verification: true
+verified_on: YYYY-MM-DD

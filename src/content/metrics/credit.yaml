@@ -1,0 +1,38 @@
+id: credit
+name: Credit (generic)
+vendor: null
+track: ai
+family: ai-consumption
+generic_equivalent: null
+definition: >
+  A prepaid or pay-as-you-go unit of consumption that a vendor converts into
+  usage of its AI features (prompts, agent actions, generated content).
+what_is_counted: >
+  Units consumed by each billable AI event. The conversion rate between an event
+  and a number of credits is set by each vendor and can differ by feature.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: >
+  Agents typically consume credits per action or per run, independently of the
+  number of human users.
+measurement: >
+  Vendor consumption reports in the admin portal. Buyers rarely have an
+  independent way to measure consumption.
+expiry: null
+fungibility: null
+audit_risks: []
+common_pitfalls:
+  - Comparing credit prices across vendors as if one credit bought the same amount of work.
+optimization_levers:
+  - Ask for consumption reports by feature and by agent before sizing a prepaid pool.
+related_metrics: [microsoft-copilot-credit, salesforce-flex-credit]
+history: []
+sources:
+  - https://www.salesforce.com/blog/flex-credits/
+  - https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+verified_on: 2026-11-29
+needs_verification: true

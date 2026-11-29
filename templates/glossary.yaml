@@ -1,0 +1,16 @@
+# Glossary template — SPEC §4.4. File name: src/content/glossary/<id>.yaml
+# Contractual / licensing notions only. Counting and billing units (incl. AI units) go in metrics/.
+id: term-id
+term: Term
+vendor: null                        # vendor id, or null for a generic notion
+track: software                     # ai | software | both
+definition: >
+  TODO: plain-English definition.
+why_it_matters: >
+  TODO: what a buyer should watch.
+related_metrics: []                 # ids from src/content/metrics/
+related_terms: []                   # ids from src/content/glossary/
+sources:
+  - https://
+verified_on: YYYY-MM-DD
+needs_verification: true

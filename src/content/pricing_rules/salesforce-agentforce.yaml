@@ -1,0 +1,26 @@
+id: salesforce-agentforce
+offer: salesforce-agentforce
+track: ai
+simulator: ai
+currency: USD
+parameters:
+  - key: flex_credit_price_per_100k
+    label: Flex Credits, price per 100,000 credits
+    value: null
+    unit: USD per 100k credits
+    as_of: null
+    source: null
+    metric: salesforce-flex-credit
+    editable: true
+    note: Not yet verified against the vendor's pricing page. Enter the price from your own quote.
+  - key: credits_per_action
+    label: Flex Credits consumed per action
+    value: null
+    unit: credits per action
+    as_of: null
+    source: null
+    metric: salesforce-flex-credit
+    editable: true
+    note: Not yet verified against the vendor's documentation. Enter the rate from your own contract.
+needs_verification: true
+verified_on: 2026-11-29

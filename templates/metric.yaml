@@ -1,0 +1,34 @@
+# Metric template — SPEC §4.8. File name: src/content/metrics/<id>.yaml
+# A quantified rule (minimum, factor, pack size) only gets a number when confirmed
+# by the vendor's official documentation; otherwise value: null + needs_verification: true.
+id: vendor-metric
+name: Metric name
+vendor: null                        # vendor id, or null for a generic metric
+track: software                     # ai | software | both
+family: user                        # user | device | capacity | organization | instance | consumption | ai-consumption | other
+generic_equivalent: null            # id of the closest generic metric (vendor: null)
+definition: >
+  TODO: what the metric is.
+what_is_counted: >
+  TODO: who or what must be licensed.
+counting_rules:                     # each rule has its own source
+  - rule: TODO
+    source: https://
+minimums: []                        # - rule: … / value: number|null / unit: … / source: https://…|null
+factors: []                         # e.g. core factors, same shape as minimums
+pack_sizes: []                      # e.g. 2-core packs, same shape as minimums
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null                 # how AI agents / non-human accounts are counted, null if the vendor says nothing
+measurement: null
+expiry: null                        # AI consumption units: do unused units expire?
+fungibility: null                   # AI consumption units: usable across products?
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics: []
+history: []                         # - change: <change-id>
+sources:
+  - https://
+verified_on: YYYY-MM-DD
+needs_verification: true

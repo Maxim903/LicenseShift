@@ -1,0 +1,24 @@
+# Change template — SPEC §4.3. File name: src/content/changes/<id>.yaml
+# id = <effective_on>-<vendor>-<short-slug>. Every fact needs a public https:// source.
+# Unknown or unconfirmed value: null + needs_verification: true. Never estimate.
+id: __ID__
+title: __TITLE__
+vendor: __VENDOR__                  # id from src/content/vendors/
+offers: []                          # ids from src/content/offers/
+track: __TRACK__                    # ai | software
+type: __TYPE__                      # price-increase | price-decrease | new-metric | billing-model-change | new-offer | bundling-change | end-of-sale | end-of-support | audit-policy | contract-terms | agent-access-policy | other
+severity: __SEVERITY__              # low | medium | high (impact for the buyer)
+announced_on: __ANNOUNCED_ON__      # YYYY-MM-DD, or null if unknown
+effective_on: __EFFECTIVE_ON__      # YYYY-MM-DD
+metric_change: null                 # required if type = new-metric:
+#  from: [metric-id]
+#  to: [metric-id]
+summary: >
+  TODO: 2-3 neutral sentences describing what changed.
+buyer_impact: >
+  TODO: 2-4 sentences: what it means for buyers, what to check in contracts,
+  what to do before renewal.
+sources:
+  - __SOURCE__
+verified_on: __TODAY__
+needs_verification: true

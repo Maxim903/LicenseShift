@@ -1,0 +1,32 @@
+id: microsoft-copilot-credit
+name: Copilot Credit
+vendor: microsoft
+track: ai
+family: ai-consumption
+generic_equivalent: credit
+definition: >
+  Microsoft's consumption unit for Copilot agents and advanced AI features,
+  available prepaid or pay-as-you-go.
+what_is_counted: >
+  Credits consumed by agent runs and by AI features billed on consumption.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: >
+  Consumption reports in the Microsoft admin centers.
+expiry: null
+fungibility: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics: [credit, microsoft-per-user-subscription]
+history:
+  - change: 2026-12-01-microsoft-copilot-payg-default
+sources:
+  - https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+verified_on: 2026-11-29
+needs_verification: true

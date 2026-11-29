@@ -1,0 +1,8 @@
+# Vendor template — SPEC §4.1. File name: src/content/vendors/<id>.yaml
+# Names only, no logos.
+id: vendor-id
+name: Vendor
+website: https://
+tracks: [ai, software]              # ai | software
+summary: >
+  TODO: short neutral description of the vendor's licensing landscape.

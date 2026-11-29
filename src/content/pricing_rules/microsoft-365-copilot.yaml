@@ -1,0 +1,26 @@
+id: microsoft-365-copilot
+offer: microsoft-365-copilot
+track: ai
+simulator: ai
+currency: USD
+parameters:
+  - key: price_per_user_month
+    label: Microsoft 365 Copilot, price per user per month
+    value: null
+    unit: USD per user per month
+    as_of: null
+    source: null
+    metric: microsoft-per-user-subscription
+    editable: true
+    note: Not yet verified against the vendor's pricing page. Enter the price from your own quote.
+  - key: copilot_credit_price
+    label: Copilot Credit, price per credit (pay-as-you-go)
+    value: null
+    unit: USD per credit
+    as_of: null
+    source: null
+    metric: microsoft-copilot-credit
+    editable: true
+    note: Not yet verified against the vendor's pricing page. Enter the price from your own quote.
+needs_verification: true
+verified_on: 2026-11-29

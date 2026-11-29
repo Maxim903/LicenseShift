@@ -21,8 +21,8 @@ export const AUTHOR = {
   role: 'Software Contract Manager',
   bio: 'Software Contract Manager. Tracks how vendors license software and AI, and what it means for buyers.',
   /** Leave empty strings to hide a link. */
-  linkedin: '',
-  website: '',
+  linkedin: 'https://www.linkedin.com/in/maxime-djondo-55a670221/',
+  website: 'https://maximedjondo.com/',
 } as const;
 
 export const LINKS = {

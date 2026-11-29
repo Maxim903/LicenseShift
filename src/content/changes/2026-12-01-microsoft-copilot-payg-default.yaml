@@ -1,0 +1,25 @@
+id: 2026-12-01-microsoft-copilot-payg-default
+title: Pay-as-you-go becomes the default for new Microsoft 365 Copilot licences
+vendor: microsoft
+offers: [microsoft-365-copilot]
+track: ai
+type: billing-model-change
+severity: high
+announced_on: 2026-09-25
+effective_on: 2026-12-01
+metric_change:
+  from: [microsoft-per-user-subscription]
+  to: [microsoft-per-user-subscription, microsoft-copilot-credit]
+summary: >
+  Microsoft separates "everyday AI", included in the per-user Copilot subscription,
+  from "advanced AI" and agents, billed in Copilot Credits. Pay-as-you-go billing
+  of credits becomes the default for new licences.
+buyer_impact: >
+  Part of Copilot spend moves from a fixed per-user price to consumption. Before
+  renewal, check which features consume credits, whether a monthly cap per user
+  applies, and how consumption is reported.
+sources:
+  - https://mc.merill.net/message/MC1479276
+  - https://futurumgroup.com/insights/microsoft-splits-the-copilot-pricing-model-into-everyday-and-advanced-ai/
+verified_on: 2026-11-29
+needs_verification: true

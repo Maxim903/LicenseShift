@@ -1,0 +1,24 @@
+id: microsoft-365-copilot
+vendor: microsoft
+name: Microsoft 365 Copilot
+track: ai
+category: ai-assistant
+licensing_models: [per-user, consumption]
+metrics:
+  - metric: microsoft-per-user-subscription
+    role: primary
+  - metric: microsoft-copilot-credit
+    role: consumption
+list_prices:
+  - label: Per user / month (annual)
+    metric: microsoft-per-user-subscription
+    amount: null
+    note: Not yet verified against the vendor's pricing page.
+key_terms:
+  - Per-user subscription combined with consumption-billed Copilot Credits for agents and advanced AI.
+buyer_risks:
+  - Credit consumption is hard to forecast for agent workloads.
+sources:
+  - https://www.microsoft.com/en-us/microsoft-365/copilot/enterprise
+verified_on: 2026-11-29
+needs_verification: true

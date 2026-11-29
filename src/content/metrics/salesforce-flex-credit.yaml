@@ -1,0 +1,31 @@
+id: salesforce-flex-credit
+name: Flex Credit
+vendor: salesforce
+track: ai
+family: ai-consumption
+generic_equivalent: credit
+definition: >
+  Salesforce's consumption unit for Agentforce, billed per action performed by an agent.
+what_is_counted: >
+  Credits consumed by each agent action.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: >
+  Agent actions consume Flex Credits regardless of the number of human users.
+measurement: null
+expiry: null
+fungibility: null
+audit_risks: []
+common_pitfalls: []
+optimization_levers: []
+related_metrics: [credit]
+history: []
+sources:
+  - https://www.salesforce.com/blog/flex-credits/
+  - https://www.salesforce.com/agentforce/pricing/
+verified_on: 2026-11-29
+needs_verification: true

@@ -11,7 +11,7 @@ LicenseShift is a free, public, static website that tracks how major vendors lic
 
 Trackers say **what changes**; simulators say **what it costs**. Both rely on the same sourced data.
 
-> Status: early development (phase 0 — project setup).
+> Status: early development (phase 1 — data model). Example entries are marked `needs_verification: true` until verified.
 
 ## Principles
 
@@ -46,14 +46,31 @@ npm run dev
 | `STRICT=1 npm run build` | Build that rejects unverified entries (used in CI on `main`) |
 | `npm run new:change` | Create a change file from the template |
 | `npm run check:links` | Report dead source URLs |
-| `npm test` | Run the simulator engine tests |
+| `npm test` | Run the unit tests (data validation, simulator engine) |
+
+## Data model
+
+All data lives in YAML files under `src/content/`, one file per entry, validated by Zod schemas (`src/lib/data/schemas.ts`):
+
+| Collection | One file per | Template |
+|---|---|---|
+| `vendors/` | vendor | `templates/vendor.yaml` |
+| `metrics/` | licensing metric (the unit a right of use is counted and billed by) | `templates/metric.yaml` |
+| `offers/` | tracked offer or product, with public list prices attached to a metric | `templates/offer.yaml` |
+| `changes/` | dated licensing change (`YYYY-MM-DD-vendor-slug.yaml`) | `templates/change.yaml` |
+| `glossary/` | contractual or licensing notion | `templates/glossary.yaml` |
+| `pricing_rules/` | set of sourced default values for a simulator | `templates/pricing_rule.yaml` |
+
+`npm run validate` (also run before every build) rejects, among others: an entry without an `https://` source, a reference to an unknown id, a `new-metric` change without `metric_change`, a price without metric, currency, date or source, an invalid date, a leftover `TODO`, and — with `STRICT=1` — any entry still marked `needs_verification: true`.
 
 ## Project layout
 
 ```
 src/
   config.ts            # site name, tagline, author and links
+  content.config.ts    # Astro content collections (schemas from lib/data)
   content/             # YAML data: vendors, offers, changes, glossary, metrics, pricing_rules
+  lib/data/            # schemas, controlled lists and dataset validation
   lib/simulator/       # pure, tested calculation engine
   components/          # UI components and Preact islands
   layouts/  pages/

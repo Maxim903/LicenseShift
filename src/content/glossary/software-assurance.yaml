@@ -1,0 +1,16 @@
+id: software-assurance
+term: Software Assurance
+vendor: microsoft
+track: software
+definition: >
+  Microsoft's maintenance offer attached to perpetual licences, combining rights to
+  new versions with additional benefits and use rights.
+why_it_matters: >
+  Some use rights (for example licence mobility or certain virtualisation rights)
+  depend on active Software Assurance. Letting it lapse can change what is compliant.
+related_metrics: []
+related_terms: [true-up]
+sources:
+  - https://www.microsoft.com/en-us/licensing/licensing-programs/software-assurance-default
+verified_on: 2026-11-29
+needs_verification: true

@@ -1,0 +1,30 @@
+id: microsoft-per-user-subscription
+name: Per user subscription (Microsoft)
+vendor: microsoft
+track: both
+family: user
+generic_equivalent: null
+definition: >
+  A subscription licence assigned to a named user, granting that user the rights
+  to the subscribed service for the subscription term.
+what_is_counted: >
+  Each user to whom a licence is assigned.
+counting_rules: []
+minimums: []
+factors: []
+pack_sizes: []
+virtualization_rules: null
+multiplexing_indirect_access: null
+ai_and_agents: null
+measurement: >
+  Licence assignments in the Microsoft 365 admin center.
+audit_risks: []
+common_pitfalls: []
+optimization_levers:
+  - Review assigned licences against sign-in activity before renewal.
+related_metrics: [microsoft-copilot-credit]
+history: []
+sources:
+  - https://www.microsoft.com/licensing/terms/
+verified_on: 2026-11-29
+needs_verification: true

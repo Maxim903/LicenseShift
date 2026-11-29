@@ -1,0 +1,8 @@
+id: salesforce
+name: Salesforce
+website: https://www.salesforce.com
+tracks: [ai, software]
+summary: >
+  Licenses its CRM clouds per user and edition. Its AI agent platform, Agentforce,
+  is sold through consumption-based models (per conversation, then Flex Credits)
+  alongside per-user add-ons.

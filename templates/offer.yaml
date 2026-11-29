@@ -1,0 +1,28 @@
+# Offer template — SPEC §4.2. File name: src/content/offers/<id>.yaml
+# Public list prices only. Every price is attached to a metric declared in `metrics`.
+# A price that is not public: amount: null (+ note).
+id: vendor-product
+vendor: vendor-id                   # id from src/content/vendors/
+name: Product name
+track: ai                           # ai | software
+category: other                     # ai-assistant | ai-agents | ai-platform | ai-model-api | productivity-suite | database | erp | crm | itsm | virtualization | middleware | runtime | os-server | creative | other
+licensing_models: [per-user]        # per-user | per-device | per-core | per-processor | per-employee | consumption | credits | tokens | subscription | perpetual | enterprise-agreement | hybrid
+metrics:
+  - metric: metric-id               # id from src/content/metrics/
+    role: primary                   # primary | secondary | consumption | minimum
+list_prices:
+  - label: Per user / month (annual)
+    metric: metric-id
+    amount: null                    # number, or null if not public / not confirmed
+    currency: null                  # required when amount is set (USD, EUR…)
+    as_of: null                     # required when amount is set (YYYY-MM-DD)
+    source: null                    # required when amount is set (https://…)
+    note: Not yet verified.
+key_terms:
+  - TODO
+buyer_risks:
+  - TODO
+sources:
+  - https://
+verified_on: YYYY-MM-DD
+needs_verification: true
