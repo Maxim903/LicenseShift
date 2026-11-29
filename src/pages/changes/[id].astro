@@ -49,24 +49,21 @@ const articleLd = {
 
 <BaseLayout title={c.title} description={c.summary.trim()} type="article" image={`og/changes/${c.id}.png`} imageAlt={`${c.title} — ${vendor.name}`} jsonLd={[articleLd]}>
   <article>
-    <header class:list={[
-      'border-b border-slate-200 dark:border-slate-800',
-      c.track === 'ai' ? 'bg-gradient-to-b from-ai-50 to-white dark:from-ai-950 dark:to-slate-950' : 'bg-gradient-to-b from-software-100 to-white dark:from-software-900 dark:to-slate-950',
-    ]}>
+    <header class="border-b border-slate-200 dark:border-slate-800">
       <div class="mx-auto max-w-4xl px-4 py-10">
         <nav aria-label="Breadcrumb" class="mb-4 text-sm text-slate-600 dark:text-slate-400">
           <a href={trackHref} class="hover:underline">{c.track === 'ai' ? 'AI Licensing' : 'Software Licensing'}</a>
           <span aria-hidden="true"> / </span>
           <a href={vendorUrl(c.vendor)} class="hover:underline">{vendor.name}</a>
         </nav>
-        <p class="flex flex-wrap gap-1.5">
+        <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
           <SeverityBadge severity={c.severity} />
           <TypeBadge type={c.type} />
           <TrackBadge track={c.track} />
           <UpcomingBadge show={isUpcoming(c.effective_on)} />
           <VerificationBadge show={c.needs_verification} />
         </p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{c.title}</h1>
+        <h1 class="mt-3 max-w-4xl font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{c.title}</h1>
         <dl class="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
           <div>
             <dt class="font-semibold text-slate-600 dark:text-slate-400">Vendor</dt>

@@ -13,25 +13,23 @@ interface Props {
 
 export function ChangeCard({ item, today, showTrack = true, headingLevel = 'h3' }: Props) {
   const Heading = headingLevel;
-  const accent =
-    item.track === 'ai'
-      ? 'border-l-ai-500 dark:border-l-ai-400'
-      : 'border-l-software-400 dark:border-l-software-500';
   return (
-    <article
-      class={`relative flex h-full flex-col gap-2 rounded-2xl border border-l-[3px] border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgb(28_25_23/0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-12px_rgb(28_25_23/0.18)] focus-within:ring-2 focus-within:ring-ai-500 dark:border-slate-800 dark:bg-slate-900 ${accent}`}
-    >
-      <p class="flex flex-wrap items-center gap-x-2 text-sm text-slate-600 dark:text-slate-400">
-        <time dateTime={item.effective_on}>{formatDate(item.effective_on)}</time>
-        <span aria-hidden="true">·</span>
-        <span class="font-medium text-slate-800 dark:text-slate-200">{item.vendorName}</span>
+    <article class="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-400 focus-within:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600">
+      <p class="flex flex-wrap items-baseline gap-x-2 text-sm">
+        <span class="font-semibold text-slate-900 dark:text-slate-100">{item.vendorName}</span>
+        <time dateTime={item.effective_on} class="text-slate-500 dark:text-slate-400">
+          {formatDate(item.effective_on)}
+        </time>
       </p>
-      <Heading class="font-serif text-lg font-semibold leading-snug">
-        <a href={item.url} class="after:absolute after:inset-0 hover:underline focus:outline-none">
+      <Heading class="mb-4 mt-2 font-serif text-[1.15rem] font-semibold leading-snug">
+        <a
+          href={item.url}
+          class="decoration-slate-400 decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:underline focus:outline-none"
+        >
           {item.title}
         </a>
       </Heading>
-      <p class="mt-auto flex flex-wrap gap-1.5 pt-1">
+      <p class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-100 pt-3 dark:border-slate-800">
         <SeverityBadge severity={item.severity} />
         <TypeBadge type={item.type} />
         {showTrack && <TrackBadge track={item.track} />}

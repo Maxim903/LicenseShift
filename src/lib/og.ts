@@ -24,7 +24,7 @@ export interface OgCard {
   badge?: string;
 }
 
-const ACCENTS = { ai: '#4f46e5', software: '#475569', neutral: '#334155' } as const;
+const ACCENTS = { ai: '#3252a0', software: '#475569', neutral: '#334155' } as const;
 
 export async function ogSvg(card: OgCard, siteName: string, tagline: string): Promise<string> {
   fonts ??= [

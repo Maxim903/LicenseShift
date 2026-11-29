@@ -23,7 +23,7 @@ const vendors = [...site.vendors.values()].map((v) => ({
           <h2 class="text-lg font-semibold">
             <a href={vendorUrl(v.id)} class="after:absolute after:inset-0 hover:underline">{v.name}</a>
           </h2>
-          <p class="flex gap-1.5">{v.tracks.map((t) => <TrackBadge track={t} />)}</p>
+          <p class="flex flex-wrap gap-x-3">{v.tracks.map((t) => <TrackBadge track={t} />)}</p>
           <p class="line-clamp-3 text-sm text-slate-700 dark:text-slate-300">{v.summary}</p>
           <p class="mt-auto text-xs text-slate-600 dark:text-slate-400">
             {v.offers} offer{v.offers === 1 ? '' : 's'} · {v.changes} change{v.changes === 1 ? '' : 's'}

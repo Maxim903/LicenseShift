@@ -49,7 +49,7 @@ const lists = [
 
 <BaseLayout title={m.name} description={m.definition.trim()}>
   <PageHeader title={m.name} eyebrow={`Licensing metric · ${FAMILY_LABELS[m.family]}`} accent={accent}>
-    <p class="flex flex-wrap items-center gap-2 text-sm">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       <TrackBadge track={m.track} />
       <VerificationBadge show={m.needs_verification} />
       {m.vendor ? <a href={vendorUrl(m.vendor)} class="link">{vendorName(site, m.vendor)}</a> : <span>Generic metric</span>}

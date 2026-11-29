@@ -5,7 +5,7 @@
  * Design tokens (SPEC §6)
  * - AI accent (indigo): reserved for the AI tracker and AI simulator.
  * - Software accent (blue-grey): software tracker and software simulator.
- * - Severity: high = red, medium = orange, low = grey.
+ * - Impact: high = brick, medium = ochre, low = stone; upcoming = moss.
  * Dark mode follows the system preference (Tailwind's default `dark:` variant).
  */
 @theme {
@@ -27,17 +27,17 @@
   --color-slate-950: oklch(15.5% 0.005 50);
   --color-paper: oklch(98.9% 0.004 85);
 
-  --color-ai-50: oklch(96.2% 0.018 272.314);
-  --color-ai-100: oklch(93% 0.034 272.788);
-  --color-ai-200: oklch(87% 0.065 274.039);
-  --color-ai-300: oklch(78.5% 0.115 274.713);
-  --color-ai-400: oklch(67.3% 0.182 276.935);
-  --color-ai-500: oklch(58.5% 0.233 277.117);
-  --color-ai-600: oklch(51.1% 0.262 276.966);
-  --color-ai-700: oklch(45.7% 0.24 277.023);
-  --color-ai-800: oklch(39.8% 0.195 277.366);
-  --color-ai-900: oklch(35.9% 0.144 278.697);
-  --color-ai-950: oklch(25.7% 0.09 281.288);
+  --color-ai-50: oklch(96.2% 0.010 260.3);
+  --color-ai-100: oklch(93% 0.019 260.8);
+  --color-ai-200: oklch(87% 0.036 262.0);
+  --color-ai-300: oklch(78.5% 0.063 262.7);
+  --color-ai-400: oklch(67.3% 0.100 264.9);
+  --color-ai-500: oklch(58.5% 0.128 265.1);
+  --color-ai-600: oklch(51.1% 0.144 265.0);
+  --color-ai-700: oklch(45.7% 0.132 265.0);
+  --color-ai-800: oklch(39.8% 0.107 265.4);
+  --color-ai-900: oklch(35.9% 0.079 266.7);
+  --color-ai-950: oklch(25.7% 0.050 269.3);
 
   --color-software-50: oklch(98.4% 0.003 247.858);
   --color-software-100: oklch(96.8% 0.007 247.896);
@@ -51,9 +51,14 @@
   --color-software-900: oklch(20.8% 0.042 265.755);
   --color-software-950: oklch(12.9% 0.042 264.695);
 
-  --color-severity-high: oklch(50.5% 0.213 27.518);
-  --color-severity-medium: oklch(55.3% 0.195 38.402);
-  --color-severity-low: oklch(55.1% 0.027 264.364);
+  /* Impact and status: muted, ink-like tones (brick, ochre, moss) rather than signal colours. */
+  --color-severity-high: oklch(48% 0.12 33);
+  --color-severity-medium: oklch(50% 0.09 68);
+  --color-severity-low: oklch(55% 0.012 60);
+  --color-severity-high-soft: oklch(78% 0.08 33);
+  --color-severity-medium-soft: oklch(82% 0.08 75);
+  --color-moss: oklch(46% 0.07 150);
+  --color-moss-soft: oklch(80% 0.07 150);
 }
 
 @layer base {
@@ -64,8 +69,15 @@
     @apply bg-paper text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
     font-feature-settings: 'kern', 'liga';
   }
+  /* Long words (and machine-translated text) wrap instead of overflowing. */
+  body {
+    overflow-wrap: break-word;
+  }
   h1, h2 {
     text-wrap: balance;
+  }
+  h1, h2, h3 {
+    hyphens: auto;
   }
   p {
     text-wrap: pretty;
@@ -76,6 +88,7 @@
 }
 
 @layer components {
+
   /* Links inside running text */
   .link {
     @apply font-medium text-ai-700 underline decoration-ai-300 underline-offset-2 hover:decoration-ai-700 dark:text-ai-300 dark:decoration-ai-700 dark:hover:decoration-ai-300;
@@ -109,10 +122,10 @@
     @apply text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400;
   }
   .card {
-    @apply rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgb(28_25_23/0.04)] transition dark:border-slate-800 dark:bg-slate-900;
+    @apply rounded-xl border border-slate-200 bg-white transition-colors dark:border-slate-800 dark:bg-slate-900;
   }
   .card-hover {
-    @apply hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_8px_24px_-12px_rgb(28_25_23/0.18)] dark:hover:border-slate-700;
+    @apply hover:border-slate-400 dark:hover:border-slate-600;
   }
 
   /* Definition-style detail rows on entry pages */
@@ -187,4 +200,13 @@
 @media print {
   header, footer, .no-print { display: none !important; }
   .print-break-avoid { break-inside: avoid; }
+}
+
+/* Header: compact menu when the full one would not fit (see Header.astro).
+   Unlayered so it wins over the responsive display utilities. */
+header.is-compact [data-nav-desktop] {
+  display: none;
+}
+header.is-compact [data-nav-mobile] {
+  display: block;
 }

@@ -1,47 +1,62 @@
 /**
- * Small badges shared by Astro pages (rendered to static HTML) and Preact islands.
- * Colors: severity high = red, medium = orange, low = grey; AI = indigo, software = blue-grey.
+ * Small inline labels shared by Astro pages (rendered to static HTML) and Preact islands.
+ * Written as text with a small marker rather than filled pills: they stay quiet next to the
+ * title and wrap naturally when the page is translated into a longer language.
+ * Impact: high = brick, medium = ochre, low = stone. Upcoming = moss.
  */
 import type { ChangeType, Severity, TrackOrBoth } from '../../lib/data/enums.ts';
 import { CHANGE_TYPE_LABELS, SEVERITY_LABELS, TRACK_LABELS } from '../../lib/data/labels.ts';
 
-const base = 'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap';
+const base = 'inline-flex items-center gap-1.5 text-[13px] leading-5';
 
-const SEVERITY_CLASSES: Record<Severity, string> = {
-  high: 'bg-red-100 text-red-800 ring-1 ring-red-200 dark:bg-red-950 dark:text-red-200 dark:ring-red-900',
-  medium: 'bg-orange-100 text-orange-800 ring-1 ring-orange-200 dark:bg-orange-950 dark:text-orange-200 dark:ring-orange-900',
-  low: 'bg-slate-100 text-slate-700 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700',
+const LEVEL: Record<Severity, number> = { low: 1, medium: 2, high: 3 };
+const SEVERITY_TEXT: Record<Severity, string> = {
+  high: 'font-semibold text-severity-high dark:text-severity-high-soft',
+  medium: 'font-semibold text-severity-medium dark:text-severity-medium-soft',
+  low: 'font-medium text-slate-600 dark:text-slate-400',
 };
 
+/** Impact, shown as a three-step gauge followed by the label. */
 export function SeverityBadge({ severity }: { severity: Severity }) {
-  return <span class={`${base} ${SEVERITY_CLASSES[severity]}`}>{SEVERITY_LABELS[severity]}</span>;
+  const level = LEVEL[severity];
+  return (
+    <span class={`${base} ${SEVERITY_TEXT[severity]}`}>
+      <span aria-hidden="true" class="inline-flex items-end gap-[2px]">
+        {[1, 2, 3].map((i) => (
+          <span
+            class={`block w-[3px] rounded-[1px] ${i <= level ? 'bg-current' : 'bg-slate-300 dark:bg-slate-700'}`}
+            style={{ height: `${4 + i * 3}px` }}
+          />
+        ))}
+      </span>
+      {SEVERITY_LABELS[severity]}
+    </span>
+  );
 }
 
-const TRACK_CLASSES: Record<TrackOrBoth, string> = {
-  ai: 'bg-ai-100 text-ai-800 dark:bg-ai-900 dark:text-ai-100',
-  software: 'bg-software-100 text-software-700 dark:bg-software-800 dark:text-software-100',
-  both: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
+const TRACK_SWATCH: Record<TrackOrBoth, string> = {
+  ai: 'bg-ai-600 dark:bg-ai-400',
+  software: 'bg-software-500 dark:bg-software-400',
+  both: 'bg-slate-400',
 };
 
 export function TrackBadge({ track }: { track: TrackOrBoth }) {
-  return <span class={`${base} ${TRACK_CLASSES[track]}`}>{TRACK_LABELS[track]}</span>;
+  return (
+    <span class={`${base} text-slate-700 dark:text-slate-300`}>
+      <span aria-hidden="true" class={`block size-2 rounded-[2px] ${TRACK_SWATCH[track]}`} />
+      {TRACK_LABELS[track]}
+    </span>
+  );
 }
 
 export function TypeBadge({ type }: { type: ChangeType }) {
-  return (
-    <span class={`${base} bg-white text-slate-700 ring-1 ring-slate-300 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700`}>
-      {CHANGE_TYPE_LABELS[type]}
-    </span>
-  );
+  return <span class={`${base} text-slate-600 dark:text-slate-400`}>{CHANGE_TYPE_LABELS[type]}</span>;
 }
 
 export function VerificationBadge({ show = true }: { show?: boolean }) {
   if (!show) return null;
   return (
-    <span
-      class={`${base} bg-amber-100 text-amber-900 ring-1 ring-amber-300 dark:bg-amber-950 dark:text-amber-200 dark:ring-amber-800`}
-      title="This entry has not been verified against its sources yet."
-    >
+    <span class={`${base} font-medium text-severity-medium dark:text-severity-medium-soft`} title="This entry has not been verified against its sources yet.">
       <span aria-hidden="true">⚠</span> Needs verification
     </span>
   );
@@ -50,7 +65,8 @@ export function VerificationBadge({ show = true }: { show?: boolean }) {
 export function UpcomingBadge({ show = true }: { show?: boolean }) {
   if (!show) return null;
   return (
-    <span class={`${base} bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-200 dark:ring-emerald-900`}>
+    <span class={`${base} font-medium italic text-moss dark:text-moss-soft`}>
+      <span aria-hidden="true" class="block size-1.5 rounded-full border border-current" />
       Upcoming
     </span>
   );

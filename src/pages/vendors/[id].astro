@@ -27,7 +27,7 @@ const changes = site.changes.filter((c) => c.vendor === vendor.id).map((c) => to
 <BaseLayout title={`${vendor.name} licensing`} description={vendor.summary.trim()}>
   <PageHeader title={vendor.name} eyebrow="Vendor">
     <p>{vendor.summary}</p>
-    <p class="flex flex-wrap items-center gap-2 text-sm">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       {vendor.tracks.map((t) => <TrackBadge track={t} />)}
       <a href={vendor.website} class="link" rel="noopener">{new URL(vendor.website).hostname}</a>
     </p>

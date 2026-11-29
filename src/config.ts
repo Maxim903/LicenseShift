@@ -61,12 +61,12 @@ export const NAV = [
   },
   { label: 'Software Licensing', href: 'software', accent: 'software' },
   { label: 'Metrics', href: 'metrics' },
-  { label: 'Timeline', href: 'timeline' },
   { label: 'Blog', href: 'blog' },
   {
     label: 'Resources',
     href: 'glossary',
     children: [
+      { label: 'Timeline', href: 'timeline' },
       { label: 'Glossary', href: 'glossary' },
       { label: 'Vendors', href: 'vendors' },
       { label: 'Open data', href: 'data' },

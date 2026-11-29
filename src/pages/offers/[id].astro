@@ -23,7 +23,7 @@ const simHref = offerSimulationLink(site, o.id);
 
 <BaseLayout title={`${o.name} licensing`} description={`Licensing model, metrics, public list prices and changes for ${o.name}.`}>
   <PageHeader title={o.name} eyebrow={`${vendor.name} · ${CATEGORY_LABELS[o.category]}`} accent={o.track}>
-    <p class="flex flex-wrap items-center gap-2 text-sm">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       <TrackBadge track={o.track} />
       <VerificationBadge show={o.needs_verification} />
       <span>Licensing models: {o.licensing_models.map((m) => MODEL_LABELS[m]).join(', ')}</span>

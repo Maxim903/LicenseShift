@@ -114,7 +114,7 @@ export default function MetricCatalog({ items, fields }: Props) {
           const disabled = !checked && selected.length >= MAX_COMPARE;
           return (
             <li class="flex flex-col gap-2 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                 <TrackBadge track={m.track} />
                 <span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   {FAMILY_LABELS[m.family]}
