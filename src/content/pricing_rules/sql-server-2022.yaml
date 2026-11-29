@@ -1,0 +1,48 @@
+id: sql-server-2022
+offer: sql-server-2022
+track: software
+simulator: software
+currency: USD
+parameters:
+  - key: enterprise_price_per_2_cores
+    label: SQL Server 2022 Enterprise, 2-core pack
+    value: 15123
+    unit: USD per 2-core pack
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing
+    metric: microsoft-sql-per-core
+    editable: true
+  - key: standard_price_per_2_cores
+    label: SQL Server 2022 Standard, 2-core pack
+    value: 3945
+    unit: USD per 2-core pack
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing
+    metric: microsoft-sql-per-core
+    editable: true
+  - key: min_cores_per_processor
+    label: Minimum core licences per physical processor
+    value: 4
+    unit: core licences
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+    metric: microsoft-sql-per-core
+    editable: true
+  - key: min_cores_per_vm
+    label: Minimum core licences per virtual machine
+    value: 4
+    unit: core licences
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+    metric: microsoft-sql-per-core
+    editable: true
+  - key: core_pack_size
+    label: Core licences per pack
+    value: 2
+    unit: cores
+    as_of: 2026-11-29
+    source: https://www.microsoft.com/licensing/terms/productoffering/SQLServer/EAEAS
+    metric: microsoft-sql-per-core
+    editable: true
+needs_verification: false
+verified_on: 2026-11-29

@@ -1,0 +1,41 @@
+id: oracle-database-enterprise-edition
+offer: oracle-database-enterprise-edition
+track: software
+simulator: software
+currency: USD
+parameters:
+  - key: processor_licence
+    label: Oracle Database Enterprise Edition, Processor licence
+    value: 47500
+    unit: USD per Processor licence
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+    metric: oracle-processor
+    editable: true
+  - key: processor_support_per_year
+    label: Software Update License & Support, per Processor per year
+    value: 10450
+    unit: USD per Processor per year
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+    metric: oracle-processor
+    editable: true
+  - key: nup_licence
+    label: Named User Plus licence
+    value: 950
+    unit: USD per Named User Plus
+    as_of: 2026-09-15
+    source: https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+    metric: oracle-named-user-plus
+    editable: true
+  - key: subscription_per_processor_year
+    label: Equivalent subscription, per Processor per year
+    value: null
+    unit: USD per Processor per year
+    as_of: null
+    source: null
+    metric: oracle-processor
+    editable: true
+    note: No public subscription price for this comparison. Enter the subscription price from your quote.
+needs_verification: false
+verified_on: 2026-11-29

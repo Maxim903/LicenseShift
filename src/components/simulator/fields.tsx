@@ -26,7 +26,8 @@ const hostname = (url: string) => {
 export function SourceNote({ value, def, onReset }: { value: number | null; def?: FieldDefault; onReset?: () => void }) {
   if (!def) return null;
   if (def.value === null) {
-    return <p class="mt-1 text-xs text-amber-800 dark:text-amber-300">{def.note ?? 'Not public: enter your own value.'}</p>;
+    const tone = value === null ? 'text-amber-800 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400';
+    return <p class={`mt-1 text-xs ${tone}`}>{def.note ?? 'Not public: enter your own value.'}</p>;
   }
   const isDefault = value === def.value;
   return (

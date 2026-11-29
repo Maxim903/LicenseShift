@@ -16,6 +16,8 @@ interface Props {
   series: Series[];
   format: (v: number) => string;
   title: string;
+  /** Axis unit: months (default) or years. */
+  period?: 'month' | 'year';
 }
 
 const W = 640;
@@ -28,7 +30,9 @@ function niceMax(v: number): number {
   return [1, 2, 2.5, 5, 10].map((k) => k * p).find((x) => x >= v) ?? 10 * p;
 }
 
-export default function CostChart({ series, format, title }: Props) {
+export default function CostChart({ series, format, title, period = 'month' }: Props) {
+  const prefix = period === 'year' ? 'Y' : 'M';
+  const periodName = period === 'year' ? 'Year' : 'Month';
   const [hover, setHover] = useState<number | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const months = series[0]?.values.length ?? 0;
@@ -38,7 +42,7 @@ export default function CostChart({ series, format, title }: Props) {
   const x = (i: number) => M.left + (months <= 1 ? iw / 2 : (i * iw) / (months - 1));
   const y = (v: number) => M.top + ih - (v / max) * ih;
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((k) => k * max);
-  const xTicks = Array.from({ length: months }, (_, i) => i).filter((i) => i === 0 || (i + 1) % (months > 12 ? 6 : 3) === 0);
+  const xTicks = Array.from({ length: months }, (_, i) => i).filter((i) => period === 'year' || i === 0 || (i + 1) % (months > 12 ? 6 : 3) === 0);
 
   // Direct labels at the end of each line, spread to avoid collisions (min 14px apart).
   const labels = useMemo(() => {
@@ -93,7 +97,7 @@ export default function CostChart({ series, format, title }: Props) {
             </g>
           ))}
           {xTicks.map((i) => (
-            <text x={x(i)} y={H - 10} text-anchor="middle" font-size="11" fill="var(--viz-text-2)">M{i + 1}</text>
+            <text x={x(i)} y={H - 10} text-anchor="middle" font-size="11" fill="var(--viz-text-2)">{prefix}{i + 1}</text>
           ))}
           {series.map((s) => (
             <polyline
@@ -125,7 +129,7 @@ export default function CostChart({ series, format, title }: Props) {
             style={{ left: `${(x(hover) / W) * 100}%`, transform: x(hover) > W / 2 ? 'translateX(calc(-100% - 12px))' : 'translateX(12px)' }}
             role="status"
           >
-            <p class="mb-1 font-semibold">Month {hover + 1}</p>
+            <p class="mb-1 font-semibold">{periodName} {hover + 1}</p>
             {series.map((s) => (
               <p class="flex items-center justify-between gap-4">
                 <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />{s.label}</span>
@@ -141,7 +145,7 @@ export default function CostChart({ series, format, title }: Props) {
           <table class="w-full text-right text-xs tabular-nums">
             <thead>
               <tr>
-                <th scope="col" class="p-1 text-left">Month</th>
+                <th scope="col" class="p-1 text-left">{periodName}</th>
                 {series.map((s) => <th scope="col" class="p-1">{s.label}</th>)}
               </tr>
             </thead>

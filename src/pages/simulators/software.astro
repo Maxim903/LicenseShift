@@ -1,12 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import ComingSoon from '../../components/ComingSoon.astro';
+import SoftwareSimulator, { type MetricOption } from '../../components/simulator/SoftwareSimulator.tsx';
+import { getSiteData, metricUrl, vendorName } from '../../lib/data/site';
+import { buildSoftwarePresets } from '../../lib/simulator/software-presets';
+import { href } from '../../lib/url';
+
+const site = await getSiteData();
+const presets = buildSoftwarePresets(new Map([...site.pricingRules.values()].map((r) => [r.id, r.parameters])));
+const metrics: MetricOption[] = [...site.metrics.values()]
+  .filter((m) => m.track !== 'ai')
+  .map((m) => ({
+    id: m.id,
+    name: m.name,
+    vendorName: vendorName(site, m.vendor),
+    url: metricUrl(m.id),
+    countingRules: m.counting_rules.map((r) => r.rule),
+    minimums: m.minimums.map((r) => (r.value === null ? r.rule : `${r.rule} (${r.value}${r.unit ? ` ${r.unit}` : ''})`)),
+  }))
+  .sort((a, b) => (a.vendorName === 'Generic' ? -1 : 0) - (b.vendorName === 'Generic' ? -1 : 0) || a.name.localeCompare(b.name));
 ---
 
-<BaseLayout title="Software Cost Simulator" description="Renewals and price increases, metric changes, core-based licensing and harvesting unused licences.">
+<BaseLayout title="Software Cost Simulator" description="Estimate renewals and price increases, metric changes, core-based licensing and the savings from reclaiming unused licences.">
   <PageHeader title="Software Cost Simulator" eyebrow="Simulators" accent="software">
-    <p>Renewals and price increases, metric changes, core-based licensing and unused licences.</p>
+    <p>Renewals and price increases, metric changes, core-based licensing and unused licences. Defaults come from public, sourced list prices and licensing rules; replace them with your own contract values.</p>
+    <p class="text-sm"><strong>Your inputs never leave your browser.</strong> The scenario is stored only in the page address, so you can share it. <a href={href('simulators/methodology')} class="link-software">How it is calculated</a></p>
   </PageHeader>
-  <ComingSoon accent="software">Four modules are being built: renewal & price increase, metric change impact, core-based licensing and harvesting & right-sizing.</ComingSoon>
+  <div class="mx-auto max-w-7xl px-4 py-8">
+    <noscript><p class="mb-4 rounded-md bg-amber-50 p-3 text-sm text-amber-900">The simulator needs JavaScript to calculate results in your browser.</p></noscript>
+    <SoftwareSimulator client:load presets={presets} metrics={metrics} />
+  </div>
 </BaseLayout>
