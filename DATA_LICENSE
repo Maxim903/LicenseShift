@@ -1,0 +1,34 @@
+LicenseShift data — Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Maxime DJONDO
+
+Scope
+-----
+This license applies to the data files of LicenseShift, namely everything under
+src/content/ (vendors, offers, changes, glossary, metrics, pricing_rules) and the
+JSON exports published on the website under /data/.
+
+The source code of the website is licensed separately under the MIT License
+(see LICENSE).
+
+License
+-------
+You are free to share (copy and redistribute the material in any medium or
+format) and adapt (remix, transform, and build upon the material) for any
+purpose, even commercially, under the following term:
+
+  Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made.
+
+Suggested attribution:
+
+  "Source: LicenseShift (https://maxim903.github.io/LicenseShift/), CC BY 4.0"
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Notes
+-----
+- The data only contains publicly available information and links to public
+  sources. Vendor names and product names are trademarks of their respective
+  owners; no trademark rights are granted by this license.
+- Not legal or procurement advice. Public list prices only.
