@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/validate.ts && astro build && pagefind --site dist",
+    "build": "node scripts/validate.ts && astro build --force && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "validate": "node scripts/validate.ts",
