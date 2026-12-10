@@ -66,6 +66,7 @@ export const NAV = [
     label: 'Resources',
     href: 'glossary',
     children: [
+      { label: 'Price history', href: 'prices' },
       { label: 'Timeline', href: 'timeline' },
       { label: 'Glossary', href: 'glossary' },
       { label: 'Vendors', href: 'vendors' },

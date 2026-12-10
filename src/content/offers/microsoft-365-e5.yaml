@@ -22,6 +22,19 @@ list_prices:
     currency: USD
     as_of: 2026-07-01
     source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+price_history:
+  - id: e5-per-user-month
+    label: Microsoft 365 E5, per user / month (with Teams)
+    metric: microsoft-per-user-subscription
+    currency: USD
+    points:
+      - date: 2025-12-04
+        amount: 57
+        source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+        note: List price stated when the July 2026 update was announced.
+      - date: 2026-07-01
+        amount: 60
+        source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
 key_terms:
   - Includes a monthly Security Copilot allocation for eligible customers.
 buyer_risks:

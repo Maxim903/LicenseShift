@@ -195,6 +195,17 @@ export function validateDataset(raw: RawDataset, options: ValidateOptions = {}):
         });
       }
     });
+    const seriesIds = new Set<string>();
+    o.price_history.forEach((h, i) => {
+      ref('offers', file, `price_history[${i}].metric`, 'metrics', h.metric);
+      if (!declared.has(h.metric)) {
+        errors.push({ collection: 'offers', file, path: `price_history[${i}].metric`, message: `metric "${h.metric}" is not declared in this offer's metrics` });
+      }
+      if (seriesIds.has(h.id)) {
+        errors.push({ collection: 'offers', file, path: `price_history[${i}].id`, message: `duplicate price history id "${h.id}"` });
+      }
+      seriesIds.add(h.id);
+    });
   }
 
   for (const { file, data: c } of parsed.changes.values()) {

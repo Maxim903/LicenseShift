@@ -22,11 +22,28 @@ list_prices:
     currency: USD
     as_of: 2026-07-01
     source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+price_history:
+  - id: e3-per-user-month
+    label: Microsoft 365 E3, per user / month (with Teams)
+    metric: microsoft-per-user-subscription
+    currency: USD
+    points:
+      - date: 2021-08-19
+        amount: 32
+        source: https://www.microsoft.com/en-us/microsoft-365/blog/2021/08/19/new-pricing-for-microsoft-365/
+        note: List price stated when the March 2022 update was announced.
+      - date: 2022-03-01
+        amount: 36
+        source: https://www.microsoft.com/en-us/microsoft-365/blog/2021/08/19/new-pricing-for-microsoft-365/
+      - date: 2026-07-01
+        amount: 39
+        source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
 key_terms:
   - The 2026 update adds Defender for Office 365 Plan 1 and Intune features to the suite.
 buyer_risks:
   - Suites without Teams increase by an equivalent dollar amount.
 sources:
   - https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
-verified_on: 2026-11-29
+  - https://www.microsoft.com/en-us/microsoft-365/blog/2021/08/19/new-pricing-for-microsoft-365/
+verified_on: 2026-12-10
 needs_verification: false

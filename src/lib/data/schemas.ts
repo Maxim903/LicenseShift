@@ -190,6 +190,37 @@ const listPriceSchema = z
     }
   });
 
+/**
+ * Documented list price history of one SKU (SPEC §4.2, price history).
+ * Each point is a list price in effect from `date`, with its own public source.
+ * Only prices stated by the vendor; never interpolated or derived.
+ */
+const pricePointSchema = z.strictObject({
+  date: isoDate,
+  amount: z.number().nonnegative(),
+  source: httpsUrl,
+  note: nullableText.optional(),
+});
+
+const priceSeriesSchema = z
+  .strictObject({
+    id: idSchema,
+    label: text,
+    metric: idSchema,
+    currency: currencySchema,
+    points: z.array(pricePointSchema).min(2, 'a price history needs at least two documented prices'),
+    /** false when the last price is no longer the current one (plan renamed, retired…): the line stops at the last point. */
+    still_current: z.boolean().default(true),
+    note: nullableText.optional(),
+  })
+  .superRefine((s, ctx) => {
+    for (let i = 1; i < s.points.length; i++) {
+      if (s.points[i].date <= s.points[i - 1].date) {
+        ctx.addIssue({ code: 'custom', path: ['points', i, 'date'], message: 'price points must be in strictly increasing date order' });
+      }
+    }
+  });
+
 export const offerSchema = z.strictObject({
   id: idSchema,
   vendor: idSchema,
@@ -199,6 +230,7 @@ export const offerSchema = z.strictObject({
   licensing_models: z.array(z.enum(LICENSING_MODELS)).min(1),
   metrics: z.array(offerMetricSchema).min(1, 'an offer must list at least one metric'),
   list_prices: z.array(listPriceSchema).default([]),
+  price_history: z.array(priceSeriesSchema).default([]),
   key_terms: z.array(text).default([]),
   buyer_risks: z.array(text).default([]),
   sources: sourcesSchema,

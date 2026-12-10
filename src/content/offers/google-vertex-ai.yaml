@@ -34,6 +34,31 @@ list_prices:
     currency: USD
     as_of: 2027-01-01
     source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+price_history:
+  - id: gemini-3-8-flash-input
+    label: Vertex AI Gemini 3.8 Flash, input per 1M tokens
+    metric: google-vertex-token
+    currency: USD
+    points:
+      - date: 2026-11-29
+        amount: 0.75
+        source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+        note: Introductory price, until 2026-12-31.
+      - date: 2027-01-01
+        amount: 1.5
+        source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  - id: gemini-3-8-flash-output
+    label: Vertex AI Gemini 3.8 Flash, output per 1M tokens
+    metric: google-vertex-token
+    currency: USD
+    points:
+      - date: 2026-11-29
+        amount: 3.75
+        source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+        note: Introductory price, until 2026-12-31.
+      - date: 2027-01-01
+        amount: 7.5
+        source: https://cloud.google.com/vertex-ai/generative-ai/pricing
 key_terms:
   - Standard, Priority and Batch tiers; long-context rates above 200,000 input tokens.
 buyer_risks:

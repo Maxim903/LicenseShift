@@ -22,6 +22,19 @@ list_prices:
     currency: USD
     as_of: 2026-07-01
     source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+price_history:
+  - id: business-standard-per-user-month
+    label: Microsoft 365 Business Standard, per user / month (with Teams)
+    metric: microsoft-per-user-subscription
+    currency: USD
+    points:
+      - date: 2025-12-04
+        amount: 12.5
+        source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
+        note: List price stated when the July 2026 update was announced.
+      - date: 2026-07-01
+        amount: 14
+        source: https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/
 key_terms:
   - Business plans are limited to 300 users.
 buyer_risks:

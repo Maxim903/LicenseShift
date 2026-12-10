@@ -9,6 +9,7 @@ import { href } from '../url.ts';
 import { AI_VENDORS } from '../simulator/ai-vendors.ts';
 import { buildSoftwarePresets, type SoftwarePresets } from '../simulator/software-presets.ts';
 import { simulationForChange, type SoftwarePresetRef } from '../simulator/from-change.ts';
+import type { PriceSeries } from '../simulator/price-history.ts';
 
 export interface SiteData {
   vendors: Map<string, Vendor>;
@@ -218,6 +219,52 @@ export function aiUnits(site: SiteData): Metric[] {
   return [...site.metrics.values()]
     .filter((m) => m.family === 'ai-consumption' && m.vendor !== null)
     .sort((a, b) => vendorName(site, a.vendor).localeCompare(vendorName(site, b.vendor)) || a.name.localeCompare(b.name));
+}
+
+// --- Price history (home page and /prices/) ----------------------------------------
+
+/** Every documented price history, ordered by vendor then label. The order also fixes each line's colour. */
+export function priceSeries(site: SiteData): PriceSeries[] {
+  const out: PriceSeries[] = [];
+  for (const o of site.offers.values()) {
+    for (const h of o.price_history) {
+      out.push({
+        key: `${o.id}/${h.id}`,
+        label: h.label,
+        vendorName: vendorName(site, o.vendor),
+        offerName: o.name,
+        offerUrl: offerUrl(o.id),
+        currency: h.currency,
+        points: h.points.map((p) => ({ date: p.date, amount: p.amount, source: p.source, note: p.note ?? null })),
+        stillCurrent: h.still_current,
+        note: h.note ?? null,
+      });
+    }
+  }
+  return out.sort((a, b) => a.vendorName.localeCompare(b.vendorName) || a.label.localeCompare(b.label));
+}
+
+export interface CurrentPriceItem {
+  offerName: string;
+  offerUrl: string;
+  vendorName: string;
+  label: string;
+  amount: number;
+  currency: string;
+  asOf: string;
+}
+
+/** Public list prices of offers that have no documented history yet (a single known price). */
+export function currentOnlyPrices(site: SiteData): CurrentPriceItem[] {
+  const out: CurrentPriceItem[] = [];
+  for (const o of site.offers.values()) {
+    if (o.price_history.length > 0) continue;
+    for (const p of o.list_prices) {
+      if (p.amount === null || !p.currency || !p.as_of) continue;
+      out.push({ offerName: o.name, offerUrl: offerUrl(o.id), vendorName: vendorName(site, o.vendor), label: p.label, amount: p.amount, currency: p.currency, asOf: p.as_of });
+    }
+  }
+  return out.sort((a, b) => a.vendorName.localeCompare(b.vendorName) || a.offerName.localeCompare(b.offerName));
 }
 
 // --- Simulator links (change and offer pages) ------------------------------------------
