@@ -6,6 +6,7 @@ import {
   niceStep,
   niceTicks,
   pctChange,
+  placeLabels,
   priceAt,
   seriesEnd,
   seriesSegments,
@@ -143,5 +144,51 @@ describe('formatting', () => {
   it('counts days in UTC', () => {
     expect(dayNumber('1970-01-02')).toBe(1);
     expect(dayNumber('2022-03-01') - dayNumber('2022-02-28')).toBe(1);
+  });
+});
+
+describe('placeLabels', () => {
+  const bounds = { x0: 0, y0: 0, x1: 200, y1: 100 };
+  // charWidth 6, height 10, gap 5: "$36" is 18 px wide.
+  const opts = { charWidth: 6, height: 10, gap: 5 };
+
+  it('puts a label above and to the right of its point', () => {
+    // box: x 55–73, y 50−5−10 = 35 to 45; baseline 45 − 2 = 43
+    expect(placeLabels([{ key: 'a', text: '$36', x: 50, y: 50 }], bounds, opts)).toEqual([
+      { key: 'a', text: '$36', x: 55, y: 43, anchor: 'start' },
+    ]);
+  });
+
+  it('tries below, then the left side, and drops a label that fits nowhere', () => {
+    const placed = placeLabels(
+      [
+        { key: 'a', text: '$36', x: 50, y: 50 }, // right above: x 55–73, y 35–45
+        { key: 'b', text: '$39', x: 52, y: 50 }, // right above overlaps a → right below: y 55–65, baseline 63
+        { key: 'c', text: '$40', x: 54, y: 50 }, // right taken → left above: x 54−5−18 = 31 to 49, baseline 43
+        { key: 'd', text: '$41', x: 53, y: 50 }, // right taken, left above overlaps c → left below: x 30–48, baseline 63
+        { key: 'e', text: '$42', x: 52, y: 50 }, // every position taken → dropped
+      ],
+      bounds,
+      opts,
+    );
+    expect(placed.map((p) => [p.key, p.anchor, p.x, p.y])).toEqual([
+      ['a', 'start', 55, 43],
+      ['b', 'start', 57, 63],
+      ['c', 'end', 49, 43],
+      ['d', 'end', 48, 63],
+    ]);
+  });
+
+  it('flips to the left near the right edge', () => {
+    // right: 195 + 5 + 18 = 218 > 200 → anchor end at 190
+    const [p] = placeLabels([{ key: 'a', text: '$36', x: 195, y: 50 }], bounds, opts);
+    expect(p.anchor).toBe('end');
+    expect(p.x).toBe(190);
+  });
+
+  it('uses the space below at the top edge', () => {
+    // above would start at 2 − 5 − 10 = −13 < 0 → below: 7 to 17, baseline 15
+    const [p] = placeLabels([{ key: 'a', text: '$36', x: 50, y: 2 }], bounds, opts);
+    expect(p.y).toBe(15);
   });
 });

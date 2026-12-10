@@ -142,3 +142,68 @@ export function formatPct(pct: number): string {
   const s = Number.isInteger(r) ? String(Math.abs(r)) : Math.abs(r).toFixed(1);
   return `${r > 0 ? '+' : '−'}${s}%`;
 }
+
+// --- Price labels on the chart ---------------------------------------------------------
+
+export interface LabelCandidate {
+  key: string;
+  text: string;
+  /** Point position in pixels. */
+  x: number;
+  y: number;
+}
+
+export interface PlacedLabel {
+  key: string;
+  text: string;
+  x: number;
+  y: number;
+  anchor: 'start' | 'end';
+}
+
+interface Box {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+
+/**
+ * Places price labels next to their points without overlaps. Candidates are tried in the
+ * given order (put the most useful first); each tries above then below the point, on the
+ * right first, then on the left. A label that fits nowhere is dropped:
+ * its price stays available in the tooltip and the table.
+ * `charWidth` and `height` approximate the label size in pixels; `bounds` is the plot area.
+ * `obstacles` are boxes labels must avoid (e.g. the points themselves).
+ */
+export function placeLabels(
+  candidates: LabelCandidate[],
+  bounds: Box,
+  { charWidth = 6.6, height = 13, gap = 6, obstacles = [] as Box[] } = {},
+): PlacedLabel[] {
+  const taken: Box[] = [...obstacles];
+  const placed: PlacedLabel[] = [];
+  for (const c of candidates) {
+    const w = c.text.length * charWidth;
+    const sides: ('start' | 'end')[] = c.x + gap + w <= bounds.x1 ? ['start', 'end'] : ['end'];
+    let done = false;
+    for (const anchor of sides) {
+      const x0 = anchor === 'start' ? c.x + gap : c.x - gap - w;
+      for (const top of [c.y - gap - height, c.y + gap]) {
+        // top edge of the box: above the point, then below it
+        const box = { x0, y0: top, x1: x0 + w, y1: top + height };
+        if (box.x0 < bounds.x0 || box.y0 < bounds.y0 || box.y1 > bounds.y1) continue;
+        if (taken.some((t) => overlaps(t, box))) continue;
+        taken.push(box);
+        // y is the text baseline: bottom of the box, minus a little descent room.
+        placed.push({ key: c.key, text: c.text, x: anchor === 'start' ? c.x + gap : c.x - gap, y: top + height - 2, anchor });
+        done = true;
+        break;
+      }
+      if (done) break;
+    }
+  }
+  return placed;
+}

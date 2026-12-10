@@ -10,6 +10,7 @@ import {
   chartDomain,
   dayNumber,
   formatPct,
+  placeLabels,
   priceAt,
   seriesEnd,
   seriesSegments,
@@ -110,6 +111,17 @@ export function PriceHistoryChart({ series, today, defaultKeys, compact = false,
     return { solid: solid.join(''), dashed: dashed.join('') };
   };
 
+  // Price next to each documented price: the current price of each line first, then the first one, then the rest.
+  const labelCandidates = shown.flatMap((s) => {
+    const segs = seriesSegments(s, today);
+    const order = segs.map((_, i) => i).sort((a, b) => (b === segs.length - 1 ? 1 : 0) - (a === segs.length - 1 ? 1 : 0) || a - b);
+    return order.map((i) => ({ key: `${s.key}@${segs[i].from}`, text: formatMoney(segs[i].amount, s.currency), x: x(segs[i].from), y: y(segs[i].pct), rank: i === segs.length - 1 ? 0 : i === 0 ? 1 : 2 }));
+  }).sort((a, b) => a.rank - b.rank);
+  const pointBoxes = labelCandidates.map((c) => ({ x0: c.x - 5, y0: c.y - 5, x1: c.x + 5, y1: c.y + 5 }));
+  const priceLabels = domain
+    ? placeLabels(labelCandidates, { x0: PAD.left, y0: 0, x1: width - 2, y1: height - PAD.bottom }, { charWidth: 6.4, height: 13, gap: 6, obstacles: pointBoxes })
+    : [];
+
   const hoverRows = hover
     ? shown.map((s) => ({ s, seg: priceAt(s, hover, today) })).filter((r) => r.seg !== null)
     : [];
@@ -199,7 +211,6 @@ export function PriceHistoryChart({ series, today, defaultKeys, compact = false,
                 {today < domain.xMax && (
                   <g>
                     <line x1={x(today)} x2={x(today)} y1={PAD.top} y2={height - PAD.bottom} stroke="var(--viz-text-2)" stroke-dasharray="2 3" />
-                    <text x={x(today) - 4} y={PAD.top + 10} text-anchor="end" font-size="11" fill="var(--viz-text-2)">Today</text>
                   </g>
                 )}
                 {/* lines */}
@@ -217,6 +228,12 @@ export function PriceHistoryChart({ series, today, defaultKeys, compact = false,
                     </g>
                   );
                 })}
+                {/* prices */}
+                {priceLabels.map((l) => (
+                  <text key={l.key} x={l.x} y={l.y} text-anchor={l.anchor} font-size="11" font-weight="600" fill="var(--viz-text)" stroke="var(--viz-surface)" stroke-width={3} paint-order="stroke" class="tabular-nums">
+                    {l.text}
+                  </text>
+                ))}
                 {/* crosshair */}
                 {hover && hoverRows.length > 0 && (
                   <line x1={tipLeft} x2={tipLeft} y1={PAD.top} y2={height - PAD.bottom} stroke="var(--viz-text)" stroke-width={1} opacity={0.4} />
@@ -258,7 +275,9 @@ export function PriceHistoryChart({ series, today, defaultKeys, compact = false,
                   <li key={s.key} class="flex items-center gap-2">
                     <span aria-hidden="true" class="block h-[3px] w-4 rounded-full" style={{ background: `var(--series-${slot.get(s.key)})` }} />
                     <span class="text-slate-700 dark:text-slate-300">{s.label}</span>
-                    <span class="tabular-nums text-slate-500 dark:text-slate-400">{formatPct(last.pct)}</span>
+                    <span class="tabular-nums text-slate-500 dark:text-slate-400">
+                      {formatMoney(last.amount, s.currency)} · {formatPct(last.pct)}
+                    </span>
                   </li>
                 );
               })}
@@ -266,7 +285,7 @@ export function PriceHistoryChart({ series, today, defaultKeys, compact = false,
           )}
 
           <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Public list prices in USD, before any discount. Each line starts at 0% on the license’s earliest documented price and changes only when the vendor published a new price. Dashed: announced, not yet in effect. A ring marks a price that is no longer current.
+            Public list prices in USD, before any discount; the price is shown where it changes. Each line starts at 0% on the license’s earliest documented price and changes only when the vendor published a new price. Dotted vertical line: today. Dashed: announced, not yet in effect. A ring marks a price that is no longer current.
           </p>
 
           {compact && linkWithSelection && (
