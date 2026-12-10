@@ -82,12 +82,13 @@ scripts/               # validation, new-change, link checker
 
 ## Deployment
 
-The site is deployed to GitHub Pages by `.github/workflows/deploy.yml`:
+The site is static (`dist/`) and can be hosted on Vercel or GitHub Pages.
 
-- on every push and pull request: `npm test`, `npm run typecheck` and `npm run build` (data validation included);
-- on `main`: the build runs with `STRICT=1` (entries with `needs_verification: true` fail it), then the site is published. A failing test blocks the deployment.
+**Vercel.** Import the repository as a new project; `vercel.json` sets the build. Vercel is detected at build time, so the site is served from the root of the project's production domain with no extra setting. Production builds (`main`) run with `STRICT=1`; preview builds of other branches do not, so a `veille/*` branch can be reviewed before it is merged.
 
-One-time setup: in the repository settings, **Pages → Build and deployment → Source: GitHub Actions**. The site is then served at `https://<user>.github.io/LicenseShift/`; for a custom domain, set `SITE_URL` and `BASE_PATH=/` in the workflow build step.
+**GitHub Pages.** `.github/workflows/deploy.yml` runs on every push and pull request (`npm test`, `npm run typecheck`, `npm run build` with data validation). On `main` the build runs with `STRICT=1` (entries with `needs_verification: true` fail it), then the site is published to `https://<user>.github.io/LicenseShift/`. One-time setup: **Settings → Pages → Source: GitHub Actions**.
+
+For a custom domain on either host, set `SITE_URL` (e.g. `https://example.com`) and `BASE_PATH=/`.
 
 `.github/workflows/links.yml` checks every source URL weekly and reports dead links without failing.
 
